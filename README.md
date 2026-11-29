@@ -1,13 +1,16 @@
 # γ(Q₃₅) = 19, γ(Q₄₇) = 25 and queen domination numbers up to n = 47
 
-This repository accompanies two papers. The [first paper](paper/queen-domination.pdf) develops the frame
-method, proves γ(Q₃₅) = 19, and certifies values through n = 46. The [follow-up](paper/q47-domination.pdf)
-extends the method to prove γ(Q₄₇) = 25. Each paper has its own verifier.
+This repository accompanies two papers on Hexagon. The first,
+[γ(Q₃₅) = 19 and certified queen domination numbers up to n = 46](https://hexagonmath.org/2611.00830v1)
+(hexagon:2611.00830), develops the frame method, proves γ(Q₃₅) = 19, and certifies values through n = 46.
+The follow-up, [γ(Q₄₇) = 25 and bounds for queen domination on odd boards](https://hexagonmath.org/2611.01246v1)
+(hexagon:2611.01246), extends the method to prove γ(Q₄₇) = 25. Each paper has its own verifier.
 
 ## γ(Q₄₇) = i(Q₄₇) = 25 (27 November 2026)
 
 Twenty-four queens cannot occupy or attack every square of a 47 × 47 board. Since Östergård and Weakley
-(2001), the known bounds had allowed either 24 or 25. [Paper](paper/q47-domination.pdf) ·
+(2001), the known bounds had allowed either 24 or 25.
+[Hexagon 2611.01246v1](https://hexagonmath.org/2611.01246v1) · [PDF](paper/q47-domination.pdf) ·
 [LaTeX source](paper/q47-domination.tex)
 
 - **Upper bound.** In zero-based (column, row) coordinates, a set of 24 queens in the even columns leaves
@@ -109,8 +112,9 @@ verification receipt. Fresh replay generates and checks new proofs from the comm
 ## γ(Q₃₅) = i(Q₃₅) = 19 and certified values through n = 46
 
 The first paper proves that eighteen queens cannot occupy or attack every square of a 35 × 35
-board, and nineteen can. [Paper](paper/queen-domination.pdf) · [LaTeX source](paper/queen-domination.tex) ·
-[OEIS A075458](https://oeis.org/A075458)
+board, and nineteen can.
+[Hexagon 2611.00830v1](https://hexagonmath.org/2611.00830v1) · [PDF](paper/queen-domination.pdf) ·
+[LaTeX source](paper/queen-domination.tex) · [OEIS A075458](https://oeis.org/A075458)
 
 Östergård and Weakley (2001) had narrowed γ(Q₃₅) to 18 or 19. Their independent 19-queen set also
 gives i(Q₃₅) = 19 once the lower bound is proved. Corollary 1.2 of the first paper shows that 35
