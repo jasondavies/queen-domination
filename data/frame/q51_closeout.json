@@ -1,0 +1,38 @@
+{
+  "board": 51,
+  "domination_number": 27,
+  "independent_domination_number": 27,
+  "upper_bound_witness_size": 27,
+  "orthodox_excluded": true,
+  "orthodox_check_seconds": 0.749,
+  "census": {
+    "total_admissible_on_canonical_frames": 497201,
+    "prop21_excluded": 369337,
+    "tight_excluded": 381385,
+    "symmetry_mapped_noncanonical": 7914,
+    "canonical_surviving": 107902
+  },
+  "canonical_roots_closed": 107902,
+  "canonical_roots_open": 0,
+  "selected_verified_leaves": 135652,
+  "max_cube_depth": 5,
+  "leaf_depth_histogram": {
+    "0": 106516,
+    "1": 21850,
+    "2": 5102,
+    "3": 1801,
+    "4": 367,
+    "5": 16
+  },
+  "selected_solve_cpu_hours": 97.92,
+  "selected_check_cpu_hours": 32.88,
+  "selected_total_cpu_hours": 130.8,
+  "selected_proof_gb": 397.67,
+  "all_attempts_total_cpu_hours": 153.51,
+  "all_attempt_counts": {
+    "UNSAT": 135652,
+    "TIMEOUT": 2454
+  },
+  "rehashed_leaves_verified": 583,
+  "replayed_drat_leaves_verified": 28
+}

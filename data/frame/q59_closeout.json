@@ -1,0 +1,46 @@
+{
+  "n": 59,
+  "result": "gamma(Q_59) = i(Q_59) = 31",
+  "witness_independent_size": 31,
+  "orthodox_excluded": true,
+  "orthodox_seconds": 1.063,
+  "source_hashes_verified": 16,
+  "census": {
+    "total_admissible_on_canonical_frames": 849031,
+    "prop21_excluded": 641849,
+    "tight_excluded": 659256,
+    "symmetry_mapped_noncanonical": 11520,
+    "canonical_surviving": 178255
+  },
+  "arith_excluded_roots": 17104,
+  "sat_closed_roots": 161151,
+  "selected_verified_sat_leaves": 198678,
+  "selected_encodings": {
+    "colour-q59": 129235,
+    "frame-q59": 69440,
+    "arith-colour-q59": 17104,
+    "colour-q59-diagrep": 3
+  },
+  "selected_depth_histogram": {
+    "L0": 156620,
+    "L1": 9216,
+    "L2": 256,
+    "dL0": 14952,
+    "dL1": 13625,
+    "dL2": 3147,
+    "dL3": 575,
+    "dL4": 271,
+    "dL5": 16
+  },
+  "selected_cpu_h": 178.81,
+  "selected_solve_h": 118.35,
+  "selected_check_h": 60.45,
+  "all_attempts_cpu_h": 206.24,
+  "all_records": {
+    "ARITH_EXCLUDED": 17104,
+    "UNSAT": 199665,
+    "TIMEOUT": 1475
+  },
+  "rehashed_leaves": 333,
+  "replayed_and_drat_checked_leaves": 33
+}

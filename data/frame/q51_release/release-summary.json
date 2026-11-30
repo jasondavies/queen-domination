@@ -1,0 +1,93 @@
+{
+  "board": 51,
+  "domination_number": 27,
+  "independent_domination_number": 27,
+  "witness_file": "data/frame/q51_independent_27.json",
+  "witness_sha256": "db5c15717fef02953bca3e55b7646d30fb02f5e1602445f410d093b8d0afa535",
+  "orthodox_exclusion": {
+    "n": 51,
+    "k": 26,
+    "EE": {
+      "hits": 0,
+      "sample": [],
+      "seconds": 0.113
+    },
+    "EO_0": {
+      "hits": 0,
+      "sample": [],
+      "seconds": 0.073
+    },
+    "EO_1": {
+      "hits": 0,
+      "sample": [],
+      "seconds": 0.013
+    },
+    "OO_0": {
+      "hits": 0,
+      "sample": [],
+      "seconds": 0.006
+    },
+    "OO_1": {
+      "hits": 0,
+      "sample": [],
+      "seconds": 0.005
+    },
+    "OO_2": {
+      "hits": 0,
+      "sample": [],
+      "seconds": 0.311
+    },
+    "total_seconds": 0.522,
+    "orthodox_excluded": true
+  },
+  "census": {
+    "admissible_on_canonical_frames": 497201,
+    "excluded_prop21": 369337,
+    "excluded_tight_total": 381385,
+    "surviving_on_canonical_frames": 115816,
+    "canonical_representatives": 107902,
+    "symmetry_references": 7914
+  },
+  "index": {
+    "file": "proof-index.jsonl.zst",
+    "compressed_bytes": 9819377,
+    "uncompressed_bytes": 31385049,
+    "sha256": "99ae9ab0fac045b6fba7464af092e13beb0dbf8c4ecdca179f1f2f7b398cd8e7",
+    "total_rows": 115816,
+    "selected_leaves": 135652,
+    "leaves_by_rule": {
+      "colour-opt": 62402,
+      "frame-opt": 73250
+    },
+    "max_cube_depth": 5,
+    "depth_histogram": {
+      "0": 106516,
+      "1": 21850,
+      "2": 5102,
+      "3": 1801,
+      "4": 367,
+      "5": 16
+    }
+  },
+  "recorded_compute": {
+    "selected_solve_cpu_hours": 97.92,
+    "selected_check_cpu_hours": 32.88,
+    "selected_total_cpu_hours": 130.8,
+    "selected_drat_proof_gb": 397.67
+  },
+  "source_hashes": {
+    "enc.py": "1b1ee48b8432a7442d3ab8fbc56dbd12e3334ed4dafbb3f73b24a16569c14f86",
+    "geom.py": "ba0cac1ff5183dd06f4f373786edda1f79d77213cf8ea28c09c1d8338325e692",
+    "hard_test.py": "41a579d0bb102b1f0045d5ec752dd1c20a6fb922f72b8efd1ade468e7c08a7ca",
+    "odd_census.py": "5db6617df5fdd5fd433181da43efae65a10bab72f49c2d1fac07fd27dca1728b",
+    "odd_enc_opt.py": "4f039a580a16c8319eb0444f51348b83c9295e65c714b4a955126bd565fe58ed",
+    "odd_margin_bounds.py": "1a9a5adc5d8d6dddb9b4290259e619284e078c0ff7a66d7da654cc7b554549b8",
+    "odd_orthodox_moments.py": "6afe80ab62fc9ef4b7d3a7d34758f8eef06282c8dc2b261acc8a2c81c949ba42",
+    "odd_square_profile.py": "2b269f17429b7834ac0ab9823df117352d994d87dec836916aff5e3cffc7b3ae",
+    "q47_batch.py": "f3cafec2e3c7762ddf3fdf0443113fa9d8f1d73c0b6aedac2fb6bad1726c9b1b",
+    "q51_batch.py": "f6440560933954c5d40df69495e3578282c402a216d358671db26c80b6ed529c",
+    "run_hard.py": "67f9be00bc6b84f029fb7e6f32eefac20b90f147645c3b72280623c3b8a6d50c",
+    "cadical": "d5bd1ba36091716fefebea77db9c43a6f3d6ce402f202b2291bafe44d62a65fa",
+    "drat-trim": "890a7f1d66f482265518096a433a07cc949fdfba3595602755a018ca20ce2fdc"
+  }
+}

@@ -1,10 +1,181 @@
-# γ(Q₃₅) = 19, γ(Q₄₇) = 25 and queen domination numbers up to n = 47
+# γ(Q₃₅) = 19, γ(Q₄₇) = 25, γ(Q₅₁) = 27, γ(Q₅₉) = 31 and queen domination numbers up to n = 62
 
-This repository accompanies two papers on Hexagon. The first,
-[γ(Q₃₅) = 19 and certified queen domination numbers up to n = 46](https://hexagonmath.org/2611.00830v1)
-(hexagon:2611.00830), develops the frame method, proves γ(Q₃₅) = 19, and certifies values through n = 46.
-The follow-up, [γ(Q₄₇) = 25 and bounds for queen domination on odd boards](https://hexagonmath.org/2611.01246v1)
-(hexagon:2611.01246), extends the method to prove γ(Q₄₇) = 25. Each paper has its own verifier.
+This repository accompanies two papers and follow-up computations for Q₅₁ and Q₅₉. The
+[first paper](paper/queen-domination.pdf) develops the frame method, proves γ(Q₃₅) = 19, and certifies
+values through n = 46. The [follow-up](paper/q47-domination.pdf) extends the method to prove
+γ(Q₄₇) = 25. Building on those reductions, optimised frame pipelines certify γ(Q₅₁) = i(Q₅₁) = 27 and
+γ(Q₅₉) = i(Q₅₉) = 31. Each result has its own standalone verifier.
+
+## γ(Q₅₉) = i(Q₅₉) = 31 (30 November 2026)
+
+Thirty queens cannot occupy or attack every square of a 59 × 59 board, while 31 pairwise
+nonattacking queens can.
+
+- **Upper bound.** A centrally symmetric, monochromatic, interior-only (`[1..57]²`) independent
+  31-queen placement occupies 31 distinct rows, columns, difference diagonals and sum diagonals, and
+  dominates all 3,481 squares, giving γ(Q₅₉) ≤ i(Q₅₉) ≤ 31. The verifier
+  [replay_q59_archive.py](code/frame/replay_q59_archive.py) checks the placement directly.
+  [Independent 31-queen placement](data/frame/q59_independent_31.json)
+- **Lower bound.**
+  1. *Global orthodox exclusion.* Every orthodox 30-queen cover falls into one of six exhaustive
+     profiles (`EE`, `EO_0`, `EO_1`, `OO_0`, `OO_1`, `OO_2`). Both independent diagonal-moment
+     enumerators ([odd_orthodox_moments.py](code/frame/odd_orthodox_moments.py) and
+     [check_q51_orthodox_independent.py](code/frame/check_q51_orthodox_independent.py)) find zero
+     compatible moment keys in ~1–1.7 s. Every remaining 30-queen cover is therefore nonorthodox and
+     has colour split 14 + 16 or 15 + 15.
+  2. *Tightened census and whole-root symmetry.* Of the 849,031 admissible cases on canonical frame
+     rectangles, Proposition 2.1 excludes 641,849 and the distinct-missing-diagonal / corner-capacity
+     refinement ([odd_census.py](code/frame/odd_census.py)) excludes a further 17,407 (659,256 total),
+     leaving 189,775 survivors. Full 8-parameter symmetry maps 11,520 cases to **178,255** canonical
+     representatives.
+  3. *Arithmetic exclusions and SAT refutations.* Of the 178,255 representatives, **17,104**
+     non-square `d4` cases have empty colour-perimeter split sets (`is_colour_arith_excluded` in
+     [odd_enc_q59.py](code/frame/odd_enc_q59.py)) and close purely arithmetically with zero SAT calls.
+     The remaining **161,151** representatives are closed by **198,678** DRAT-verified SAT leaves
+     (maximum cube depth `dL5`) using sound `atmost`-only `ITotalizer` base counters, colour-split
+     square profile + forced corner-waste bounds, collapsed `d0` branches, 4-way box-diagonal
+     splitting on square frames, and diagonal-repeat bounds ([odd_diag_repeats.py](code/frame/odd_diag_repeats.py))
+     on three `(0,m,0,m,0,0,1,1)` roots. Recorded compute for the selected leaves is **118.35 CPU-hours**
+     solving and **60.45 CPU-hours** checking (**178.81 CPU-hours** total; 206.24 CPU-hours including
+     timeouts)—44% less CPU than Q₄₇ despite 82% more canonical roots.
+- **Context.** Combined with Q₄₇, Q₅₁, Đukić’s γ(Q₄₈) = 25, Östergård and Weakley’s odd values,
+  Neuhaus’s odd constructions, and E. Chan’s even boards through Q₆₄, this determines γ(Q_n) for
+  every **n ≤ 62**. The smallest open case is now **n = 63**.
+
+### Verify the Q₅₉ result
+
+Install the dependencies and pinned tools following the [Q₅₉ verification guide](data/frame/q59_release/README.md).
+From the repository root, this quick check (~15 s) verifies the independent 31-queen placement, runs
+both independent orthodox moment checkers, reconstructs the 849,031-case census and 189,775 survivors,
+verifies all 17,104 arithmetic colour exclusions, and checks all 11,520 symmetry references and
+161,151 exact hybrid cube partitions:
+
+```sh
+.venv/bin/python code/frame/replay_q59_archive.py data/frame/q59_release/proof-index.jsonl.zst --index-only
+```
+
+Full verification rebuilds all 198,678 SAT leaf CNFs, checks every SHA-256 digest against the index,
+generates fresh DRAT proofs with CaDiCaL, and verifies each proof with drat-trim (~22 hours on eight
+cores; rerun with the same `--record` path to resume):
+
+```sh
+.venv/bin/python code/frame/replay_q59_archive.py data/frame/q59_release/proof-index.jsonl.zst --regenerate --workers 8 \
+  --record build/q59-replay.jsonl
+```
+
+### What the Q₅₉ proof relies on
+
+The 13.8 MB portable index records 17,104 arithmetic exclusions and 198,678 DRAT-verified SAT leaves:
+
+| Index rule | Count | How the branch is closed |
+| --- | ---: | --- |
+| `arith-colour-q59` | 17,104 roots | Colour-specific perimeter waste balance has zero feasible splits (checked directly in Python; zero SAT calls). |
+| `colour-q59` | 129,235 leaves | Product-AMO + `atmost`-only `ITotalizer` base, generalised `ITotalizer` colour-specific perimeter waste budgets, colour-split square profile + forced corner-waste bounds, and nonorthodox colour split (`z₀ ∈ {14, 15, 16}`). |
+| `frame-q59` | 69,440 leaves | Product-AMO + `atmost`-only `ITotalizer` frame formula without colour-specific waste totalizers (zero-short-side-waste non-square cases). |
+| `colour-q59-diagrep` | 3 leaves | `colour-q59` plus sound diagonal-repeat bounds (`c(line) <= 1 + d_L` and at most `d_L` repeated lines), closing the `d11` branches of `(0,6,0,6)`, `(0,7,0,7)`, `(0,8,0,8)` with `dT = dS = 1`. |
+
+Soundness of [odd_enc_q59.py](code/frame/odd_enc_q59.py) and [odd_diag_repeats.py](code/frame/odd_diag_repeats.py)
+is checked by [test_odd_enc_q59.py](code/frame/test_odd_enc_q59.py) against 187 positive dominating
+sets (Q₅, Q₇, Q₉ and Neuhaus’s Q₄₃) and a complete DRAT-verified refutation of all 2,702 canonical
+cases of Q₁₅ (including SAT+DRAT cross-checking of all 175 arithmetically excluded cases).
+
+### Files for the Q₅₉ result
+
+- The [Q₅₉ release directory](data/frame/q59_release/) contains the 13.8 MB portable proof index
+  ([proof-index.jsonl.zst](data/frame/q59_release/proof-index.jsonl.zst)),
+  [release-summary.json](data/frame/q59_release/release-summary.json), and replay instructions.
+- [odd_enc_q59.py](code/frame/odd_enc_q59.py) and [odd_diag_repeats.py](code/frame/odd_diag_repeats.py)
+  implement the Q₅₉ SAT encoder, colour-split square profile, arithmetic colour-split filter, and
+  diagonal-repeat bounds; [test_odd_enc_q59.py](code/frame/test_odd_enc_q59.py) validates soundness.
+- [q59_batch.py](code/frame/q59_batch.py), [q59_closeout.py](code/frame/q59_closeout.py),
+  [modal_q59_frame.py](code/modal_q59_frame.py), [check_q59_closeout.py](code/frame/check_q59_closeout.py),
+  [build_q59_release.py](code/frame/build_q59_release.py), and
+  [replay_q59_archive.py](code/frame/replay_q59_archive.py) implement solving, closeout auditing
+  ([q59_closeout.json](data/frame/q59_closeout.json)), release packaging, and clean-checkout replay.
+
+## γ(Q₅₁) = i(Q₅₁) = 27 (30 November 2026)
+
+Twenty-six queens cannot occupy or attack every square of a 51 × 51 board, while 27 pairwise
+nonattacking queens can.
+
+- **Upper bound.** A centrally symmetric independent 27-queen placement occupies 27 distinct rows,
+  columns, difference diagonals and sum diagonals, and dominates all 2,601 squares, giving
+  γ(Q₅₁) ≤ i(Q₅₁) ≤ 27. The verifier [replay_q51_archive.py](code/frame/replay_q51_archive.py) checks
+  the placement directly. [Independent 27-queen placement](data/frame/q51_independent_27.json)
+- **Lower bound.**
+  1. *Global orthodox exclusion.* Every orthodox 26-queen cover (occupying all 26 even lines or all 25
+     odd lines on each axis) falls into one of six exhaustive profiles (`EE`, `EO_0`, `EO_1`, `OO_0`,
+     `OO_1`, `OO_2`). Two separately written diagonal-moment enumerators—branching on omitted
+     differences ([odd_orthodox_moments.py](code/frame/odd_orthodox_moments.py)) and closure unions
+     from omitted sums ([check_q51_orthodox_independent.py](code/frame/check_q51_orthodox_independent.py))—both
+     find zero compatible moment keys in ~0.5 s. Every remaining 26-queen cover is therefore
+     nonorthodox and has colour split 12 + 14 or 13 + 13.
+  2. *Tightened census and whole-root symmetry.* Of the 497,201 admissible cases on canonical frame
+     rectangles, Proposition 2.1 excludes 369,337 and the distinct-missing-diagonal / corner-capacity
+     refinement ([odd_census.py](code/frame/odd_census.py)) excludes a further 12,048 (381,385 total),
+     leaving 115,816 survivors. Full 8-parameter symmetry maps 7,914 cases to **107,902** canonical
+     representatives.
+  3. *SAT refutations.* All 107,902 representatives are closed by **135,652** DRAT-verified SAT leaves
+     (maximum cube depth 5) using 2D product at-most-one encoding and generalised colour-specific
+     perimeter budgets across square and non-square frames ([odd_enc_opt.py](code/frame/odd_enc_opt.py)).
+     Recorded compute for the selected leaves is **97.92 CPU-hours** solving and **32.88 CPU-hours**
+     checking (**130.80 CPU-hours** total; 153.51 CPU-hours including Pass-1 timeouts)—less than half
+     the SAT cost of Q₄₇ despite the larger board.
+- **Context.** Combined with Q₄₇, Đukić’s γ(Q₄₈) = 25, Östergård and Weakley’s odd values, and
+  E. Chan’s even boards through Q₆₄, this determined γ(Q_n) for every n ≤ 58 (with n = 59 subsequently
+  resolved above).
+
+### Verify the Q₅₁ result
+
+Install the dependencies and pinned tools following the [Q₅₁ verification guide](data/frame/q51_release/README.md).
+From the repository root, this quick check (~7 s) verifies the independent 27-queen placement, runs
+both independent orthodox moment checkers, reconstructs the 497,201-case census and 115,816 survivors,
+and checks all 7,914 symmetry references and 107,902 binary-cube partitions:
+
+```sh
+.venv/bin/python code/frame/replay_q51_archive.py data/frame/q51_release/proof-index.jsonl.zst --index-only
+```
+
+Full verification rebuilds all 135,652 leaf CNFs, checks every SHA-256 digest against the index,
+generates fresh DRAT proofs with CaDiCaL, and verifies each proof with drat-trim (~16 hours on eight
+cores; rerun with the same `--record` path to resume):
+
+```sh
+.venv/bin/python code/frame/replay_q51_archive.py data/frame/q51_release/proof-index.jsonl.zst --regenerate --workers 8 \
+  --record build/q51-replay.jsonl
+```
+
+### What the Q₅₁ proof relies on
+
+The 135,652 leaves in the 9.8 MB portable index use only two uniform SAT encodings (no legacy rules,
+reused core bundles, or per-branch arithmetic patches):
+
+| Index rule | Leaves | How the branch is closed |
+| --- | ---: | --- |
+| `colour-opt` | 62,402 | Product-AMO frame formula with generalised `ITotalizer` colour-specific perimeter waste budgets and nonorthodox colour bounds (`z₀ ∈ {12, 13, 14}`). |
+| `frame-opt` | 73,250 | Product-AMO frame formula without colour-specific waste totalizers (used on zero-short-side-waste high-deficit cases). |
+
+Soundness of the tightened margin bound and optimised encoder is checked by
+[test_odd_enc_opt.py](code/frame/test_odd_enc_opt.py) against 187 positive dominating sets (Q₅, Q₇,
+Q₉ and Neuhaus’s Q₄₃) and a complete DRAT-verified refutation of all 2,702 canonical cases of Q₁₅.
+Both orthodox moment checkers are validated on Q₇ through Q₅₁ (correctly returning hits on every
+order with γ(Q_n) = (n+1)/2, including Neuhaus’s Q₄₃, and zero hits on Q₁₅, Q₃₅, Q₄₇ and Q₅₁).
+
+### Files for the Q₅₁ result
+
+- The [Q₅₁ release directory](data/frame/q51_release/) contains the 9.8 MB portable proof index
+  ([proof-index.jsonl.zst](data/frame/q51_release/proof-index.jsonl.zst)),
+  [release-summary.json](data/frame/q51_release/release-summary.json), and replay instructions.
+- [odd_orthodox_moments.py](code/frame/odd_orthodox_moments.py) and
+  [check_q51_orthodox_independent.py](code/frame/check_q51_orthodox_independent.py) implement the two
+  independent global orthodox exclusions.
+- [odd_census.py](code/frame/odd_census.py) implements the canonical 8-tuple census and tightened
+  missing-diagonal / corner-capacity filter; [odd_enc_opt.py](code/frame/odd_enc_opt.py) implements the
+  product-AMO and generalised colour-perimeter encoder.
+- [q51_batch.py](code/frame/q51_batch.py), [q51_closeout.py](code/frame/q51_closeout.py),
+  [check_q51_closeout.py](code/frame/check_q51_closeout.py), and
+  [replay_q51_archive.py](code/frame/replay_q51_archive.py) implement solving, closeout auditing
+  ([q51_closeout.json](data/frame/q51_closeout.json)), and clean-checkout replay.
 
 ## γ(Q₄₇) = i(Q₄₇) = 25 (27 November 2026)
 
