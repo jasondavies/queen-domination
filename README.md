@@ -1,10 +1,94 @@
-# γ(Q₃₅) = 19, γ(Q₄₇) = 25, γ(Q₅₁) = 27, γ(Q₅₉) = 31, γ(Q₆₃) = 33 and queen domination numbers up to n = 65
+# γ(Q₃₅) = 19, γ(Q₄₇) = 25, γ(Q₅₁) = 27, γ(Q₅₉) = 31, γ(Q₆₃) = 33, γ(Q₆₆) = 34 and queen domination numbers up to n = 66
 
-This repository accompanies two papers and follow-up computations for Q₅₁, Q₅₉ and Q₆₃. The
+This repository accompanies two papers and follow-up computations for Q₅₁, Q₅₉, Q₆₃ and Q₆₆. The
 [first paper](paper/queen-domination.pdf) develops the frame method, proves γ(Q₃₅) = 19, and certifies
 values through n = 46. The [follow-up](paper/q47-domination.pdf) extends the method to prove
 γ(Q₄₇) = 25. Building on those reductions, optimised frame pipelines certify γ(Q₅₁) = i(Q₅₁) = 27,
-γ(Q₅₉) = i(Q₅₉) = 31, and γ(Q₆₃) = i(Q₆₃) = 33. Each result has its own standalone verifier.
+γ(Q₅₉) = i(Q₅₉) = 31, γ(Q₆₃) = i(Q₆₃) = 33, and γ(Q₆₆) = i(Q₆₆) = 34. Each result has its own
+standalone verifier.
+
+## γ(Q₆₆) = i(Q₆₆) = 34 (1 December 2026)
+
+Thirty-three queens cannot occupy or attack every square of a 66 × 66 board, while 34 pairwise
+nonattacking queens can.
+
+- **Upper bound.** A monochromatic independent 34-queen placement (33 independent off-diagonal queens
+  on `{0,2,…,64}²` plus the corner `(65,65)`) occupies 34 distinct rows, columns, difference diagonals
+  and sum diagonals, and dominates all 4,356 squares, giving γ(Q₆₆) ≤ i(Q₆₆) ≤ 34. The verifier
+  [replay_q66_archive.py](code/frame/replay_q66_archive.py) checks the placement directly.
+  [Independent 34-queen placement](data/frame/q66_independent_34.json)
+- **Lower bound.**
+  1. *Tightened even census and whole-root symmetry.* Of the 151,793 admissible 8-tuples on canonical
+     frame rectangles, the distinct-missing-diagonal / corner-capacity refinement
+     ([even_census.py](code/frame/even_census.py)) excludes 122,210 (80.5%), leaving 29,583
+     survivors. Full 8-parameter symmetry maps 171 cases to **29,412** canonical representatives.
+  2. *Arithmetic colour-parity exclusions.* Without any orthodox assumption, exact colour-specific
+     perimeter waste balance (`is_even_arith_excluded` in [even_enc_opt.py](code/frame/even_enc_opt.py))
+     eliminates **17,265** canonical representatives purely arithmetically with zero SAT calls
+     (including every non-square frame with odd maximum span on $n = 4m+2$, which forces $2z_0 = 33$),
+     leaving **12,147** SAT roots.
+  3. *Odd-line monochromatic moment exclusion.* Any 33-queen cover occupying all 33 odd rows and all
+     33 odd columns ($\mathrm{oR} = \mathrm{oC} = \{1,3,\dots,65\}$, the exact shape of Weakley’s
+     15-queen cover of Q₃₀) must satisfy exact integer 1st and 2nd diagonal-moment identities with at
+     most two remainder diagonals. Both independent moment enumerators
+     ([even_monochromatic_moments.py](code/frame/even_monochromatic_moments.py) and
+     [check_q66_closeout.py](code/frame/check_q66_closeout.py)) find zero compatible moment keys for
+     Q₆₆ (while recovering Weakley’s unique Q₃₀ key and matching direct SAT on Q₆–Q₂₆).
+  4. *DRAT-verified SAT refutations.* All **12,147** SAT roots are closed by **12,162** DRAT-verified
+     UNSAT leaves (12,142 at `L0`, 20 at `dL0`; maximum cube depth `dL0`) using sound `atmost`-only
+     `ITotalizer` base counters, colour-specific waste budgets, colour-split square profile + forced
+     corner-waste bounds, and the single 66-literal odd-line exclusion clause on the five
+     `(0,1,0,1,0,0,dT,dS)` `d11` leaves ($d_T + d_S \le 2$). Recorded compute for the selected leaves
+     is **1.65 CPU-hours** solving and **0.89 CPU-hours** checking (**2.54 CPU-hours** total; 7.17 GB
+     of uncompressed DRAT proofs verified and discarded), completed entirely on a single local machine.
+- **Context.** Combined with Q₆₃ and earlier results, this determines γ(Q_n) for every **n ≤ 66**.
+  The smallest open board is now **n = 67**.
+
+### Verify the Q₆₆ result
+
+Install the dependencies and pinned tools following the [Q₆₆ verification guide](data/frame/q66_release/README.md).
+From the repository root, this quick check (~2 s) verifies the independent 34-queen placement, runs
+both independent odd-line monochromatic moment checkers, reconstructs all 151,793 admissible cases and
+29,583 survivors, verifies all 17,265 arithmetic colour exclusions, and checks all 171 symmetry
+references and 12,147 exact hybrid cube partitions:
+
+```sh
+.venv/bin/python code/frame/replay_q66_archive.py data/frame/q66_release/proof-index.jsonl.zst --index-only
+```
+
+Full verification rebuilds all 12,162 SAT leaf CNFs, checks every SHA-256 digest against the index,
+generates fresh DRAT proofs with CaDiCaL, and verifies each proof with drat-trim (~20 min on eight
+cores; rerun with the same `--record` path to resume):
+
+```sh
+.venv/bin/python code/frame/replay_q66_archive.py data/frame/q66_release/proof-index.jsonl.zst --regenerate --workers 8 \
+  --record build/q66-replay.jsonl
+```
+
+### What the Q₆₆ proof relies on
+
+The 913 KB portable index records 17,265 arithmetic exclusions and 12,162 DRAT-verified SAT leaves:
+
+| Index rule | Count | How the branch is closed |
+| --- | ---: | --- |
+| `arith-colour-even` | 17,265 roots | Colour-specific perimeter waste balance has zero feasible splits (checked directly in Python; zero SAT calls). |
+| `frame-even` | 10,068 leaves | Product-AMO + `atmost`-only `ITotalizer` even-board frame formula (non-square cases). |
+| `colour-even` | 2,089 leaves | `frame-even` plus colour-specific `ITotalizer` perimeter waste budgets, colour-split square profile, and forced corner-waste bounds (square frames). |
+| `colour-even-no-odd-perm` | 5 leaves | `colour-even` plus the single 66-literal clause forbidding $\mathrm{oR} = \mathrm{oC} = \{1,3,\dots,65\}$ ([even_monochromatic_moments.py](code/frame/even_monochromatic_moments.py)), closing the `d11` branches of `(0,1,0,1,0,0,dT,dS)` ($d_T + d_S \le 2$). |
+
+### Files for the Q₆₆ result
+
+- The [Q₆₆ release directory](data/frame/q66_release/) contains the 913 KB portable proof index
+  ([proof-index.jsonl.zst](data/frame/q66_release/proof-index.jsonl.zst)),
+  [release-summary.json](data/frame/q66_release/release-summary.json), and replay instructions.
+- [even_census.py](code/frame/even_census.py), [even_enc_opt.py](code/frame/even_enc_opt.py),
+  [even_monochromatic_moments.py](code/frame/even_monochromatic_moments.py),
+  [test_even_enc_opt.py](code/frame/test_even_enc_opt.py), [even_batch.py](code/frame/even_batch.py),
+  [check_q66_closeout.py](code/frame/check_q66_closeout.py),
+  [build_q66_release.py](code/frame/build_q66_release.py), and
+  [replay_q66_archive.py](code/frame/replay_q66_archive.py) implement enumeration, optimised encoding,
+  moment exclusion, soundness testing, solving, closeout auditing
+  ([q66_closeout.json](data/frame/q66_closeout.json)), release packaging, and clean-checkout replay.
 
 ## γ(Q₆₃) = i(Q₆₃) = 33 (1 December 2026)
 
@@ -41,7 +125,7 @@ nonattacking queens can.
      roots.
 - **Context.** Combined with Q₄₇, Q₅₁, Q₅₉, Đukić’s γ(Q₄₈) = 25, Östergård and Weakley’s odd values,
   Neuhaus’s odd constructions, and E. Chan’s even boards through Q₆₄, this determines γ(Q_n) for
-  every **n ≤ 65**. The smallest open board is now **n = 66** (and **n = 67** among odd boards).
+  every **n ≤ 65** (with **n = 66** subsequently resolved above).
 
 ### Verify the Q₆₃ result
 
