@@ -34,15 +34,18 @@ Combined with previously established values, this completes the
 determination of $\gamma(Q_n)$ for every $n\le 74$, leaving $Q_{75}$ as
 the smallest open board.
 Each lower bound is certified by an exhaustive frame reduction combining
-four ingredients:
+four ingredients---every pre-SAT mathematical pruning layer of which is
+formally verified in pure Lean~4 core (16 modules, no Mathlib, zero
+\texttt{sorry}, zero \texttt{native\_decide}):
 (i) a corner-capacity refinement of the exterior-queen bound using
 distinct missing diagonals;
-(ii) global arithmetic exclusion of orthodox covers on odd boards via
-two independent diagonal-moment enumerators, supplemented at $Q_{67}$ by
-a Lean~4-formalised sum-of-maxima contradiction ($576<578$) and an
-independent DRAT-verified 28-queen SAT certificate closing the two
-mirror-symmetric even-axis moment candidates, together with an analogous
-odd-line monochromatic moment exclusion for even boards;
+(ii) complete kernel-verified global arithmetic exclusion of orthodox
+covers across all six profiles on $Q_{47},Q_{51},Q_{59},Q_{63},Q_{67}$
+(backed by two independent Python diagonal-moment enumerators and, at
+$Q_{67}$, both a Lean~4-formalised sum-of-maxima contradiction
+$576<578$ and an independent DRAT-verified 28-queen SAT certificate),
+together with an analogous kernel-verified odd-line monochromatic moment
+exclusion for $Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$;
 (iii) arithmetic colour-perimeter elimination, forced corner-waste
 bounds, colour-split square profiles, box-diagonal splitting, and
 diagonal-repeat cardinality bounds; and
@@ -273,7 +276,12 @@ dihedral group $D_4$ of board symmetries, we canonicalise the full
 upfront, taking its lexicographically least image under all eight board
 symmetries. Transforming a dominating set transforms its frame and
 permutes its four deficits, so every noncanonical survivor reduces as a
-whole root to its canonical representative. Table~\ref{tab:census}
+whole root to its canonical representative. Both the odd and even
+corner-capacity predicates of Proposition~\ref{prop:cornercap} are
+formally proved sound in pure Lean~4 core in
+\file{lean/QueenDom/CensusTight.lean}
+(\texttt{excludedTightOdd\_sound} and
+\texttt{excludedTightEven\_sound}). Table~\ref{tab:census}
 records the resulting reductions across all nine boards.
 
 \begin{table}[htbp]
@@ -468,7 +476,7 @@ modulo-$4$ assumptions); CaDiCaL refutes it in $24.1\,\mathrm{s}$ and
 \texttt{drat-trim} verifies the DRAT proof in $27.9\,\mathrm{s}$.
 
 \begin{corollary}\label{cor:nonortho}
-For $n\in\{51,59,63,67\}$, no orthodox $(n+1)/2$-queen cover of $Q_n$
+For $n\in\{47,51,59,63,67\}$, no orthodox $(n+1)/2$-queen cover of $Q_n$
 exists. Consequently, by Theorem~2.3 of \cite{Davies47}, every
 $(n+1)/2$-queen cover has colour class sizes $(m-1,m+1)$ or $(m,m)$,
 and has equal colour split $(m,m)$ whenever $\delta_R+\delta_C>2$ or
@@ -476,6 +484,28 @@ $\delta_R+\delta_C=2$ with $\delta_R\ne\delta_C$, uniformly across all
 frames including the orthodox-capable frames with
 $(m_l,m_r),(m_b,m_t)\in\{(0,0),(0,2),(2,0),(1,1)\}$.
 \end{corollary}
+
+The entire six-profile global orthodox exclusion of
+Corollary~\ref{cor:nonortho}---from the definition of a dominating set
+through the six-profile classification, the Combinatorial
+Nullstellensatz forcing of $(x_0,y_0)\in D$ in $\mathrm{OO}_2$, the
+exact first- and second-moment checkers for all six profiles, and the
+composition of the $Q_{67}$ $\mathrm{EE}$ survivor check with
+\file{no_q67_ee_candidate}---is formally proved end-to-end in pure
+Lean~4 core in \file{lean/QueenDom/OddOrthodoxComplete.lean} (theorems
+\file{no_orthodox_cover_q47} through \file{no_orthodox_cover_q67},
+built on the pure-core modules \file{GridNullstellensatz.lean},
+\file{OddOrthodoxProfiles.lean}, \file{OddOrthodoxArith.lean},
+\file{OddOrthodoxPureCheckers.lean}, \file{OddOrthodoxHoleCheckers.lean},
+and \file{Q67Orthodox.lean}).
+In addition, the Lean $\mathrm{OO}_1$ formalisation removes an implicit
+$y_{\mathrm{dup}}=y_0$ simplification present in the Python
+$\mathrm{OO}_1$ moment scripts by checking all pairs of shifted
+coordinates $(b_0,b_d)\in[-(m-1),m-1]^2$ directly.
+The nonorthodox colour-split and equal-colour forcing consequences
+of Corollary~\ref{cor:nonortho} are likewise formally proved in
+\file{lean/QueenDom/GridNullstellensatz.lean} and
+\file{lean/QueenDom/ColourAndDiagRep.lean}.
 
 \section{Odd-line monochromatic exclusion on even boards}\label{sec:even_moments}
 For the five even boards $Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$ ($k=n/2$),
@@ -548,6 +578,10 @@ keys for $Q_{66}$, $Q_{68}$, $Q_{70}$, $Q_{72}$ and $Q_{74}$ (while
 recovering the unique key at every known monochromatic odd-line board
 $Q_4$, $Q_6$, $Q_{10}$, $Q_{12}$, $Q_{18}$, $Q_{30}$, and finding
 additional moment hits at $n=38,40,54$ among $n\le 74$).
+Independently, \file{lean/QueenDom/EvenOddlineMoments.lean} formally
+proves the general soundness theorem (\texttt{evenOddlineExcluded\_sound})
+and kernel-verifies all five boards (\texttt{no\_oddline\_cover\_q66}
+through \texttt{no\_oddline\_cover\_q74}) in pure Lean~4 core.
 \end{proof}
 
 By Proposition~\ref{prop:even_oddline}, adjoining the single
@@ -696,7 +730,12 @@ c(\ell)\le 1+\delta_L \quad\text{for every }\ell\in L,
 Encoding these bounds via \texttt{ITotalizer} (\texttt{colour-q59-diagrep})
 closes 3 leaves on $Q_{59}$, 5 on $Q_{63}$, and 10 on $Q_{67}$
 (all on cube \texttt{d11}), replacing deep trees with single $dL_0$
-refutations.
+refutations. All five mathematical ingredients of this section---the
+forced corner-waste bound, colour-split square profile
+(Proposition~\ref{prop:sqcolour}), odd and even executable arithmetic
+colour-perimeter exclusions, equal-colour forcing, and both
+diagonal-repeat bounds---are formally verified in pure Lean~4 core in
+\file{lean/QueenDom/ColourAndDiagRep.lean}.
 
 \section{Computation, scaling, and verification}\label{sec:comp}
 All five even boards $Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$ were solved
@@ -777,6 +816,32 @@ a valid 6-queen $\mathrm{EE}$ cover of $Q_{11}$, a $k=34$ swap, 21
 random permutations through $k=34$, and Neuhaus's $Q_{43}$ 0-1-cover)
 and checks exact equality between \file{enumerate_ee_multisets(67)} and
 the multisets formalised in \file{lean/QueenDom/Q67Orthodox.lean}.
+\item \textbf{Pure Lean~4 core verification of all pre-SAT pruning
+layers (\file{lean/check_q74.sh}):} 16 standalone Lean~4.35.0 modules
+requiring zero Mathlib, zero \texttt{sorry}, and zero
+\texttt{native\_decide} (every theorem depends solely on the standard
+axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}) formally verify:
+(1)~odd and even corner-capacity census bounds
+(\file{CensusTight.lean});
+(2)~the Combinatorial Nullstellensatz colour-split bounds, equal-colour
+forcing, forced corner waste, colour-split square profile, odd and even
+arithmetic colour-perimeter exclusions, and diagonal-repeat bounds
+(\file{GridNullstellensatz.lean}, \file{ColourAndDiagRep.lean});
+(3)~the even-board odd-line monochromatic moment exclusions for
+$Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$ (\file{EvenOddlineMoments.lean});
+and
+(4)~the complete end-to-end six-profile odd-board orthodox exclusions
+for $Q_{47},Q_{51},Q_{59},Q_{63},Q_{67}$
+(\file{OddOrthodoxComplete.lean}, composing $Q_{67}$ $\mathrm{EE}$
+directly with \file{Q67Orthodox.lean}).
+A clean from-scratch check via \texttt{bash lean/check\_q74.sh} runs in
+$2.8\,\mathrm{min}$ wall-clock, and
+\file{code/frame/test_lean_q74_equivalence.py} cross-checks the
+executable Lean census and colour-perimeter predicates against the live
+Python pipeline on 266,246 evaluations across $Q_{14}\text{--}Q_{23}$
+(exhaustive) and $Q_{47}\text{--}Q_{74}$ (all square frames plus
+stratified samples) with zero mismatches.
 \item For each of the nine boards, an independent audit script
 (\file{check_q<N>_closeout.py} for $N\in\{51,59,63,66,67\}$ and
 \file{check_even_closeout.py} for $Q_{68},Q_{70},Q_{72},Q_{74}$)
@@ -790,7 +855,7 @@ every \texttt{diagrep} and \texttt{no-odd-perm} leaf), and performs
 \end{itemize}
 
 \paragraph{Portable replay from a clean checkout.}
-At repository revision \texttt{be01145} \cite{software}, each board
+At repository revision \texttt{b2836f0} \cite{software}, each board
 $N\in\{51,59,63,66,67,68,70,72,74\}$ has a self-contained portable
 release under \file{data/frame/q<N>_release/} containing
 \file{proof-index.jsonl.zst}, \file{release-summary.json}, and
@@ -838,9 +903,16 @@ Adding \texttt{-{}-case ml,mr,mb,mt,dR,dC,dT,dS} (and optionally
 \texttt{-{}-cube <bits>}) regenerates, hash-checks, solves, and
 DRAT-verifies any single leaf. For $Q_{67}$, passing
 \texttt{-{}-check-orthodox-sat} freshly replays the 28-queen
-$\mathrm{EE}$ residual DRAT proof ($\sim 56\,\mathrm{s}$), and running
-\texttt{lean} \file{QueenDom/Q67Orthodox.lean} inside \file{lean/}
-independently verifies the Lean~4 $576<578$ proof ($\sim 3\,\mathrm{s}$).
+$\mathrm{EE}$ residual DRAT proof ($\sim 56\,\mathrm{s}$). To verify
+all four pre-SAT mathematical pruning layers in pure Lean~4 core and
+cross-check their executable predicates against Python, run
+\begin{verbatim}
+bash lean/check_q74.sh
+.venv/bin/python code/frame/test_lean_q74_equivalence.py
+\end{verbatim}
+(\file{lean/check_q74.sh} builds all 16 modules from scratch in
+$\sim 2.8\,\mathrm{min}$ wall-clock with no Mathlib download and
+audits every \texttt{\#print axioms} line).
 
 \paragraph{AI assistance and review.}
 AI systems assisted in designing and implementing the arithmetic
@@ -849,11 +921,13 @@ software, computational audits, and manuscript drafting under the
 author's direction. An independent external review of an earlier draft
 caught a faulty modulo-$4$ inference in Proposition~\ref{prop:q67_ee}
 and provided an independent SAT refutation of that step; we replaced the
-argument with the $576<578$ proof above, formalised it in Lean~4, added
-the independent DRAT-verified 28-queen SAT certificate, and expanded the
-positive-control test suite. All claims are backed by the executable
-checks, Lean~4 theorem, independent dual enumerators, soundness test
-suites, and portable proof indices in \cite{software}.
+argument with the $576<578$ proof above, added the independent
+DRAT-verified 28-queen SAT certificate and positive-control test suite,
+and extended our pure Lean~4 core formalisation from the $Q_{67}$
+$576<578$ theorem to all four pre-SAT mathematical pruning layers across
+$Q_{47}\text{--}Q_{74}$. All claims are backed by the Lean~4 proofs,
+Lean-to-Python equivalence checks, independent dual enumerators,
+soundness test suites, and portable proof indices in \cite{software}.
 
 \appendix
 \section{Explicit upper-bound placements}\label{app:witnesses}
