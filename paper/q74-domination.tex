@@ -5,33 +5,34 @@
 \usepackage[hmargin=1in,vmargin=0.9in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Certified queen domination numbers up to n = 71},pdfauthor={Jason Davies}}
+\hypersetup{pdftitle={Certified queen domination numbers up to n = 74},pdfauthor={Jason Davies}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\ind}[1]{\mathbf{1}_{#1}}
 \newcommand{\file}[1]{\nolinkurl{#1}}
-\title{Certified queen domination numbers up to $n=71$}
+\title{Certified queen domination numbers up to $n=74$}
 \author{Jason Davies}
 \date{1 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We determine the domination number of the queen's graph $Q_n$ for seven
+We determine the domination number of the queen's graph $Q_n$ for nine
 previously open boards:
 $\gamma(Q_{51})=i(Q_{51})=27$,
 $\gamma(Q_{59})=i(Q_{59})=31$,
 $\gamma(Q_{63})=i(Q_{63})=33$,
 $\gamma(Q_{66})=i(Q_{66})=34$,
 $\gamma(Q_{67})=i(Q_{67})=35$,
-$\gamma(Q_{68})=35$, and
-$\gamma(Q_{70})=i(Q_{70})=36$.
+$\gamma(Q_{68})=35$,
+$\gamma(Q_{70})=i(Q_{70})=36$,
+$\gamma(Q_{72})=i(Q_{72})=37$, and
+$\gamma(Q_{74})=i(Q_{74})=38$.
 Combined with previously established values, this completes the
-determination of $\gamma(Q_n)$ for all $n\le 71$ and all odd $n\le 73$,
-leaving $Q_{72}$ as the smallest open board and $Q_{75}$ as the smallest
-open odd board.
+determination of $\gamma(Q_n)$ for every $n\le 74$, leaving $Q_{75}$ as
+the smallest open board.
 Each lower bound is certified by an exhaustive frame reduction combining
 four ingredients:
 (i) a corner-capacity refinement of the exterior-queen bound using
@@ -44,9 +45,9 @@ odd-line monochromatic moment exclusion for even boards;
 (iii) arithmetic colour-perimeter elimination, forced corner-waste
 bounds, colour-split square profiles, box-diagonal splitting, and
 diagonal-repeat cardinality bounds; and
-(iv) DRAT-verified SAT refutations totalling 964,174 leaves across
-938.47 selected CPU-hours (2.50\,TB of proofs checked and discarded),
-packaged as 70.13\,MB of portable, independently replayable proof
+(iv) DRAT-verified SAT refutations totalling 1,022,813 leaves across
+953.44 selected CPU-hours (2.53\,TB of proofs checked and discarded),
+packaged as 74.43\,MB of portable, independently replayable proof
 indices.
 \end{abstract}
 
@@ -61,7 +62,7 @@ Coordinates are zero-based pairs $(x,y)\in\{0,\ldots,n-1\}^2$ denoting
 
 \begin{theorem}\label{thm:main}
 The domination and independent domination numbers at orders
-$51,59,63,66,67,68$ and $70$ are
+$51$, $59$, $63$, $66$, $67$, $68$, $70$, $72$ and $74$ are
 \begin{align*}
 \gamma(Q_{51})&=i(Q_{51})=27, &
 \gamma(Q_{59})&=i(Q_{59})=31, &
@@ -69,30 +70,32 @@ $51,59,63,66,67,68$ and $70$ are
 \gamma(Q_{67})&=i(Q_{67})=35, \\
 \gamma(Q_{66})&=i(Q_{66})=34, &
 \gamma(Q_{68})&=35, &
-\gamma(Q_{70})&=i(Q_{70})=36.
+\gamma(Q_{70})&=i(Q_{70})=36, \\
+\gamma(Q_{72})&=i(Q_{72})=37, &
+\gamma(Q_{74})&=i(Q_{74})=38.
 \end{align*}
 \end{theorem}
 
-\begin{corollary}\label{cor:upto71}
-The domination number $\gamma(Q_n)$ is determined for every $n\le 71$
-and every odd $n\le 73$. The smallest open board is $Q_{72}$, and the
-smallest open odd board is $Q_{75}$.
+\begin{corollary}\label{cor:upto74}
+The domination number $\gamma(Q_n)$ is determined for every $n\le 74$.
+The smallest open board is $Q_{75}$.
 \end{corollary}
 
 The general lower bound $\gamma(Q_n)\ge\lceil n/2\rceil$ holds for all
 $n\notin\{3,11\}$ \cite{FW,Weakley2002}, while constructions establish
 $\gamma(Q_n)=\lceil n/2\rceil$ for many odd boards, including all
-$n\equiv 1\pmod 4$ in the range considered here as well as $n=43,55,71$
-\cite{OW,Neuhaus,NeuhausSol}. In \cite{Davies}, the open odd boards
-below 120 were noted to be $47,51,59,63,67,75,79,87,95,103,111$ and
-$119$. For even boards, DRAT-certified frame proofs were established
+$n\equiv 1\pmod 4$ in the range considered here (through $n=73$) as well
+as $n=43,55,71$ \cite{OW,Neuhaus,NeuhausSol}. In \cite{Davies}, the open
+odd boards below 120 were noted to be $47,51,59,63,67,75,79,87,95,103,111$
+and $119$. For even boards, DRAT-certified frame proofs were established
 through $Q_{38}$ by Rostami \cite{HC}, for $Q_{40}$--$Q_{46}$ in
 \cite{Davies} (confirming uncertified integer-programming claims of
 Neuhaus \cite{Neuhaus}), for $Q_{48}$ by \DJ uki\'c \cite{Djukic}, and
 for $Q_{50}$--$Q_{64}$ by Chan \cite{Chan}. Our previous paper
 \cite{Davies47} resolved $Q_{47}$. Theorem~\ref{thm:main} closes all
-four remaining open odd boards below 75 together with the three even
-boards $Q_{66},Q_{68},Q_{70}$, yielding Corollary~\ref{cor:upto71}.
+four remaining open odd boards below 75 together with the five even
+boards $Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$, yielding
+Corollary~\ref{cor:upto74}.
 
 \begin{table}[htbp]
 \centering\small
@@ -108,11 +111,13 @@ $Q_{66}$ & $\gamma=i=34$ & 151,793   & 29,412  & 17,265 & 12,162  & $dL_0$  & 2.
 $Q_{67}$ & $\gamma=i=35$ & 1,360,917 & 278,447 & 27,291 & 320,651 & $dL_6$  & 378.82 & 23.31\,MB \\
 $Q_{68}$ & $\gamma=35$   & 169,785   & 32,867  & 0      & 32,879  & $dL_0$  & 5.97   & 2.39\,MB \\
 $Q_{70}$ & $\gamma=i=36$ & 188,802   & 36,290  & 21,255 & 15,050  & $dL_0$  & 3.07   & 1.13\,MB \\
+$Q_{72}$ & $\gamma=i=37$ & 209,931   & 40,317  & 0      & 40,329  & $dL_0$  & 9.79   & 2.93\,MB \\
+$Q_{74}$ & $\gamma=i=38$ & 232,199   & 44,310  & 26,015 & 18,310  & $dL_0$  & 5.18   & 1.37\,MB \\
 \midrule
-Total    & 7 boards      & 4,299,961 & 887,354 & 104,743 & 964,174 & ---    & 938.47 & 70.13\,MB \\
+Total    & 9 boards      & 4,742,091 & 971,981 & 130,758 & 1,022,813 & ---  & 953.44 & 74.43\,MB \\
 \bottomrule
 \end{tabular}
-\caption{Overview of the seven certified proofs. Admissible counts
+\caption{Overview of the nine certified proofs. Admissible counts
 8-tuples on canonical frame rectangles; Canonical gives full 8-parameter
 representatives after corner-capacity filtering and symmetry; Arith.\
 excl.\ counts roots closed with zero SAT calls; Depth is maximum cube
@@ -124,7 +129,7 @@ DRAT-check CPU-hours; Index is the zstd-compressed proof index size.}
 \paragraph{Upper bounds.}
 Explicit dominating sets establishing the upper bounds in
 Theorem~\ref{thm:main} are given in full in Appendix~\ref{app:witnesses}
-and stored as JSON files in the repository \cite{software}. All seven
+and stored as JSON files in the repository \cite{software}. All nine
 placements are monochromatic (every queen has $x+y$ even):
 \begin{itemize}
 \item On $Q_{51},Q_{59},Q_{63}$ and $Q_{67}$, each witness is a
@@ -133,10 +138,10 @@ containing the center square $((n-1)/2,(n-1)/2)$. For $Q_{63}$ and
 $Q_{67}$, the remaining $(n+1)/2$ queens form a permutation of the even
 rows and columns $\{0,2,\ldots,n-1\}^2$. For $Q_{51}$ and $Q_{59}$,
 all but one symmetric pair lie on odd coordinates.
-\item On $Q_{66}$ and $Q_{70}$, each witness is an independent
-dominating set of size $n/2+1$ consisting of $n/2$ queens forming a
-permutation of $\{0,2,\ldots,n-2\}^2$ together with the corner
-$(n-1,n-1)$.
+\item On $Q_{66},Q_{70},Q_{72}$ and $Q_{74}$, each witness is an
+independent dominating set of size $n/2+1$ consisting of $n/2$
+off-diagonal queens forming a permutation of $\{0,2,\ldots,n-2\}^2$
+together with the corner $(n-1,n-1)$.
 \item On $Q_{68}$, the witness consists of 34 queens forming a
 permutation of $\{0,2,\ldots,66\}^2$ together with $(67,67)$. It
 occupies 35 distinct rows, 35 distinct columns, 35 distinct difference
@@ -203,8 +208,7 @@ and define the corner capacity
   & \text{otherwise.}
 \end{cases}
 \]
-Then $M-k\le L_{\max}$, where $L_{\max}$ is
-the maximum of
+Then $M-k\le L_{\max}$, where $L_{\max}$ is the maximum of
 \[
 \operatorname{cap}(m_l,m_b,d_{\mathrm{BL}},r_S)
 +\operatorname{cap}(m_r,m_t,d_{\mathrm{TR}},\delta_S-r_S)
@@ -269,7 +273,7 @@ upfront, taking its lexicographically least image under all eight board
 symmetries. Transforming a dominating set transforms its frame and
 permutes its four deficits, so every noncanonical survivor reduces as a
 whole root to its canonical representative. Table~\ref{tab:census}
-records the resulting reductions across all seven boards.
+records the resulting reductions across all nine boards.
 
 \begin{table}[htbp]
 \centering\small
@@ -285,12 +289,14 @@ $Q_{67}$ & 1,360,917 & 1,042,233 & 1,066,389 & 24,156 & 16,081 & 278,447 \\
 $Q_{66}$ & 151,793   & ---       & 122,210   & ---    & 171    & 29,412 \\
 $Q_{68}$ & 169,785   & ---       & 136,728   & ---    & 190    & 32,867 \\
 $Q_{70}$ & 188,802   & ---       & 152,322   & ---    & 190    & 36,290 \\
+$Q_{72}$ & 209,931   & ---       & 169,404   & ---    & 210    & 40,317 \\
+$Q_{74}$ & 232,199   & ---       & 187,679   & ---    & 210    & 44,310 \\
 \bottomrule
 \end{tabular}
 \caption{Census reductions on canonical frame rectangles (\file{odd_census.py}
 and \file{even_census.py}). On odd boards, Proposition~\ref{prop:cornercap}
 removes an additional 12,048--24,156 cases beyond Proposition~2.1 of
-\cite{Davies47}; on even boards it removes 80.5\%--80.7\% of all
+\cite{Davies47}; on even boards it removes 80.5\%--80.8\% of all
 admissible 8-tuples.}
 \label{tab:census}
 \end{table}
@@ -440,11 +446,11 @@ $(m_l,m_r),(m_b,m_t)\in\{(0,0),(0,2),(2,0),(1,1)\}$.
 \end{corollary}
 
 \section{Odd-line monochromatic exclusion on even boards}\label{sec:even_moments}
-For the even boards $Q_{66},Q_{68},Q_{70}$ ($k=n/2$), our SAT proofs
-make \emph{no} global orthodox assumption. Nevertheless, in the square
-frame with margins $(0,1,0,1)$ and $\delta_R=\delta_C=0$, the branch
-where both box diagonals are occupied (\texttt{d11}) stalls in SAT for
-the four or five cases $(0,1,0,1,0,0,\delta_T,\delta_S)$ with
+For the five even boards $Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$ ($k=n/2$),
+our SAT proofs make \emph{no} global orthodox assumption. Nevertheless,
+in the square frame with margins $(0,1,0,1)$ and $\delta_R=\delta_C=0$,
+the branch where both box diagonals are occupied (\texttt{d11}) stalls
+in SAT for the four or five cases $(0,1,0,1,0,0,\delta_T,\delta_S)$ with
 $\delta_T+\delta_S\le 2$ because of near-covers occupying all $k$ odd
 rows and all $k$ odd columns, the exact configuration of Weakley's
 monochromatic 15-queen cover of $Q_{30}$ \cite{Weakley2022}.
@@ -473,9 +479,10 @@ S_{\mathrm{req}}(m_0,m_2) &= \{s\in 2\mathbb{Z} :
 leaving $r_T=k-|T_{\mathrm{req}}|\ge 0$ and
 $r_S=k-|S_{\mathrm{req}}|\ge 0$ remainder diagonals with
 $r_T+r_S\le 2$.
-\item For $n\in\{66,68,70\}$, zero choices of $(m_0,m_2)$ and remainder
-multisets satisfy~\eqref{eq:even_moments}. Hence no $k$-queen cover of
-$Q_{66},Q_{68}$ or $Q_{70}$ occupies $\mathrm{oR}=\mathrm{oC}=\{1,3,\ldots,n-1\}$.
+\item For $n\in\{66,68,70,72,74\}$, zero choices of $(m_0,m_2)$ and
+remainder multisets satisfy~\eqref{eq:even_moments}. Hence no $k$-queen
+cover of $Q_{66},Q_{68},Q_{70},Q_{72}$ or $Q_{74}$ occupies
+$\mathrm{oR}=\mathrm{oC}=\{1,3,\ldots,n-1\}$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -505,9 +512,10 @@ Both the primary enumerator and an independent brute-force enumerator
 in \file{even_oddline_moments.py} (and \file{even_monochromatic_moments.py}
 for $Q_{66}$) test every $(m_0,m_2)$ and every completion of size at
 most $2$ in under $0.05\,\mathrm{s}$ per board, finding zero compatible
-keys for $Q_{66},Q_{68},Q_{70}$ (while recovering the unique key at
-every known monochromatic odd-line board $Q_4,Q_6,Q_{10},Q_{12},Q_{18},Q_{30}$,
-and finding additional moment hits at $n=38,40,54$ among $n\le 70$).
+keys for $Q_{66}$, $Q_{68}$, $Q_{70}$, $Q_{72}$ and $Q_{74}$ (while
+recovering the unique key at every known monochromatic odd-line board
+$Q_4$, $Q_6$, $Q_{10}$, $Q_{12}$, $Q_{18}$, $Q_{30}$, and finding
+additional moment hits at $n=38,40,54$ among $n\le 74$).
 \end{proof}
 
 By Proposition~\ref{prop:even_oddline}, adjoining the single
@@ -515,20 +523,21 @@ $2k$-literal clause
 \[
 \bigvee_{j=0}^{k-1} \bigl(\neg\mathrm{oR}_{2j+1}\;\vee\;\neg\mathrm{oC}_{2j+1}\bigr)
 \]
-to the SAT encoding for $Q_{66},Q_{68},Q_{70}$ is sound. On the four or
-five stalled $(0,1,0,1,0,0,\delta_T,\delta_S)$ \texttt{d11} leaves,
-this single clause reduces solve times from timeout to
-$0.10\text{--}6.56\,\mathrm{s}$ each.
+to the SAT encoding for $Q_{66}$, $Q_{68}$, $Q_{70}$, $Q_{72}$ and
+$Q_{74}$ is sound. On the four or five stalled
+$(0,1,0,1,0,0,\delta_T,\delta_S)$ \texttt{d11} leaves, this single
+clause reduces solve times from timeout to $0.10\text{--}6.56\,\mathrm{s}$
+each.
 
 \section{Arithmetic colour-perimeter elimination and SAT encodings}\label{sec:enc}
-Two solver pipelines were used across the seven boards. The first
+Two solver pipelines were used across the nine boards. The first
 ($Q_{51}$, \file{odd_enc_opt.py}) improved on \cite{Davies47} using
 2D product at-most-one encodings, uniform colour-perimeter totalizers,
 and the global orthodox exclusion of Corollary~\ref{cor:nonortho}.
 Four further mathematical and encoding improvements were then introduced
 for $Q_{59},Q_{63},Q_{67}$ (\file{odd_enc_q59.py} and
-\file{odd_diag_repeats.py}) and adapted to even boards $Q_{66},Q_{68},Q_{70}$
-(\file{even_enc_opt.py}).
+\file{odd_diag_repeats.py}) and adapted to the even boards
+$Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$ (\file{even_enc_opt.py}).
 
 \paragraph{1. Sound \texttt{atmost}-only base counters.}
 For each line family $L\in\{R,C,T,S\}$, a cover with exact deficit
@@ -616,14 +625,15 @@ and the forced corner-waste bound $W_{F,p}\ge\mathrm{cor}_p$.
 Whenever the resulting split list is empty for every $(u_0,v_0)$, the
 entire root is refuted arithmetically with zero SAT calls:
 \begin{itemize}
-\item On $Q_{66}$ and $Q_{70}$ ($n\equiv 2\pmod 4$, $k$ odd), every
-nonsquare frame with odd longer span has $W_V=0$ (or $W_H=0$) and equal
-colour target counts $v_0=v_1=k+\delta_R$ on the two short sides,
+\item On $Q_{66},Q_{70}$ and $Q_{74}$ ($n\equiv 2\pmod 4$, $k$ odd),
+every nonsquare frame with odd longer span has $W_V=0$ (or $W_H=0$) and
+equal colour target counts $v_0=v_1=k+\delta_R$ on the two short sides,
 forcing the colour-0 diagonal count $d_0=k+\delta_R$ while
 $d_0=2z_0-\delta_{T,0}-\delta_{S,0}$; when $\delta_T=\delta_S=0$ and
 $k$ is odd, $2z_0=k$ has no integer solution. This single arithmetic
-check closes \textbf{17,265} roots on $Q_{66}$ ($58.7\%$) and
-\textbf{21,255} roots on $Q_{70}$ ($58.6\%$).
+check closes \textbf{17,265} roots on $Q_{66}$ ($58.7\%$),
+\textbf{21,255} on $Q_{70}$ ($58.6\%$), and \textbf{26,015} on
+$Q_{74}$ ($58.7\%$).
 \item On $Q_{59},Q_{63},Q_{67}$, the same check closes \textbf{17,104},
 \textbf{21,828}, and \textbf{27,291} nonsquare $\sigma=4$ roots
 ($9.6\%\text{--}9.8\%$ of all canonical roots) without invoking a SAT
@@ -657,39 +667,40 @@ closes 3 leaves on $Q_{59}$, 5 on $Q_{63}$, and 10 on $Q_{67}$
 refutations.
 
 \section{Computation, scaling, and verification}\label{sec:comp}
-The three even boards $Q_{66},Q_{68},Q_{70}$ were solved entirely on a
-single 10-core workstation in $2.54$, $5.97$, and $3.07$ selected
-CPU-hours respectively. The four odd boards $Q_{51},Q_{59},Q_{63},Q_{67}$
-were solved on cloud CPUs (Modal, 1-core containers running pinned
-CaDiCaL rel-3.1.0 and \texttt{drat-trim} commit \texttt{2e3b2dc}), with
-every UNSAT proof checked by \texttt{drat-trim} immediately before
-discarding the raw trace.
+All five even boards $Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$ were solved
+entirely on a single 10-core workstation in $2.54$, $5.97$, $3.07$,
+$9.79$, and $5.18$ selected CPU-hours respectively ($26.55$\,CPU-h in
+total). The four odd boards $Q_{51},Q_{59},Q_{63},Q_{67}$ were solved
+on cloud CPUs (Modal, 1-core containers running pinned CaDiCaL
+rel-3.1.0 and \texttt{drat-trim} commit \texttt{2e3b2dc}), with every
+UNSAT proof checked by \texttt{drat-trim} immediately before discarding
+the raw trace.
 
 \begin{table}[htbp]
-\centering\small
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}lrrrrrrr@{}}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-Rule / depth & $Q_{51}$ & $Q_{59}$ & $Q_{63}$ & $Q_{66}$ & $Q_{67}$ & $Q_{68}$ & $Q_{70}$ \\
+Rule / depth & $Q_{51}$ & $Q_{59}$ & $Q_{63}$ & $Q_{66}$ & $Q_{67}$ & $Q_{68}$ & $Q_{70}$ & $Q_{72}$ & $Q_{74}$ \\
 \midrule
-Arith.\ excl.         & 0       & 17,104  & 21,828  & 17,265 & 27,291  & 0      & 21,255 \\
-Plain frame SAT       & 73,250  & 69,440  & 87,992  & 10,068 & 110,068 & 29,925 & 12,540 \\
-Colour-budget SAT     & 62,402  & 129,235 & 161,105 & 2,089  & 210,573 & 2,950  & 2,505 \\
-Diagrep / no-odd-perm & 0       & 3       & 5       & 5      & 10      & 4      & 5 \\
+Arith.\ excl.         & 0       & 17,104  & 21,828  & 17,265 & 27,291  & 0      & 21,255 & 0      & 26,015 \\
+Plain frame SAT       & 73,250  & 69,440  & 87,992  & 10,068 & 110,068 & 29,925 & 12,540 & 36,900 & 15,480 \\
+Colour-budget SAT     & 62,402  & 129,235 & 161,105 & 2,089  & 210,573 & 2,950  & 2,505  & 3,425  & 2,825 \\
+Diagrep / no-odd-perm & 0       & 3       & 5       & 5      & 10      & 4      & 5      & 4      & 5 \\
 \midrule
-$L_0$                 & 106,516 & 156,620 & 197,005 & 12,142 & 244,757 & 32,863 & 15,030 \\
-$L_1\text{--}L_5$     & 29,136  & 9,472   & 12,145  & 0      & 17,909  & 0      & 0 \\
-$dL_0$                & ---     & 14,952  & 17,557  & 20     & 20,146  & 16     & 20 \\
-$dL_1\text{--}dL_2$   & ---     & 16,772  & 20,397  & 0      & 31,750  & 0      & 0 \\
-$dL_3\text{--}dL_6$   & ---     & 862     & 1,998   & 0      & 6,089   & 0      & 0 \\
+$L_0$                 & 106,516 & 156,620 & 197,005 & 12,142 & 244,757 & 32,863 & 15,030 & 40,313 & 18,290 \\
+$L_1\text{--}L_5$     & 29,136  & 9,472   & 12,145  & 0      & 17,909  & 0      & 0      & 0      & 0 \\
+$dL_0$                & ---     & 14,952  & 17,557  & 20     & 20,146  & 16     & 20     & 16     & 20 \\
+$dL_1\text{--}dL_2$   & ---     & 16,772  & 20,397  & 0      & 31,750  & 0      & 0      & 0      & 0 \\
+$dL_3\text{--}dL_6$   & ---     & 862     & 1,998   & 0      & 6,089   & 0      & 0      & 0      & 0 \\
 \midrule
-Solve CPU-h           & 97.92   & 118.35  & 160.33  & 1.65   & 257.61  & 3.80   & 2.00 \\
-Check CPU-h           & 32.88   & 60.45   & 78.13   & 0.89   & 121.20  & 2.18   & 1.06 \\
-DRAT volume (GB)      & 397.67  & 477.53  & 636.36  & 7.17   & 947.41  & 18.96  & 10.03 \\
+Solve CPU-h           & 97.92   & 118.35  & 160.33  & 1.65   & 257.61  & 3.80   & 2.00   & 6.46   & 3.51 \\
+Check CPU-h           & 32.88   & 60.45   & 78.13   & 0.89   & 121.20  & 2.18   & 1.06   & 3.33   & 1.67 \\
+DRAT volume (GB)      & 397.67  & 477.53  & 636.36  & 7.17   & 947.41  & 18.96  & 10.03  & 25.77  & 13.75 \\
 \bottomrule
 \end{tabular}
 \caption{Rule counts, cube-depth distributions, and compute statistics
-for the selected minimal partitions of all seven boards.}
+for the selected minimal partitions of all nine boards.}
 \label{tab:breakdown}
 \end{table}
 
@@ -704,11 +715,15 @@ $Q_{59}$ (178,255 roots, 178.81\,CPU-h, $3.61\,\mathrm{s}$/root) and
 $Q_{63}$ (224,181 roots, 238.46\,CPU-h, $3.83\,\mathrm{s}$/root) both
 used less total CPU than $Q_{47}$ despite having $1.96\times$ and
 $2.46\times$ as many canonical roots. At $Q_{67}$, 278,447 roots closed
-in 378.82\,CPU-h ($4.90\,\mathrm{s}$/root). On even boards, $Q_{66}$
-and $Q_{70}$ ($n\equiv 2\pmod 4$) benefit from the 58.6\% arithmetic
-colour-parity filter and solve in $2.54\text{--}3.07$\,CPU-h, while
-$Q_{68}$ ($n\equiv 0\pmod 4$, zero arithmetic exclusions) solves in
-$5.97$\,CPU-h.
+in 378.82\,CPU-h ($4.90\,\mathrm{s}$/root). On even boards,
+$Q_{66},Q_{70},Q_{74}$ ($n\equiv 2\pmod 4$) benefit from the 58.6\%--58.7\%
+arithmetic colour-parity filter and solve in $2.54\text{--}5.18$\,CPU-h,
+while $Q_{68},Q_{72}$ ($n\equiv 0\pmod 4$, zero arithmetic exclusions)
+solve in $5.97\text{--}9.79$\,CPU-h. At the next open board $Q_{75}$,
+\file{odd_orthodox_moments.py} already finds zero orthodox moment hits
+across all six profiles (in $3.2\,\mathrm{s}$), and
+\file{odd_census.py} yields 415,926 canonical roots (41,460
+arithmetically excluded and 374,466 SAT roots).
 
 \paragraph{Soundness tests and independent audits.}
 Encoder soundness was verified independently of the production runs:
@@ -723,9 +738,9 @@ excluded $Q_{15}$ cases).
 \item \file{test_even_enc_opt.py} verifies positive satisfiability on
 25 known even-board covers (including Weakley's $Q_{30}$ 15-cover) and
 runs full DRAT-verified refutations of $Q_{14}$ and $Q_{16}$.
-\item For each of the seven boards, an independent audit script
+\item For each of the nine boards, an independent audit script
 (\file{check_q<N>_closeout.py} for $N\in\{51,59,63,66,67\}$ and
-\file{check_even_closeout.py} for $Q_{68},Q_{70}$)
+\file{check_even_closeout.py} for $Q_{68},Q_{70},Q_{72},Q_{74}$)
 verifies the upper-bound witness, re-runs both independent moment
 checkers (and Proposition~\ref{prop:q67_ee} for $Q_{67}$), checks all
 pinned encoder and tool SHA-256 digests, rebuilds the complete census
@@ -735,9 +750,9 @@ every \texttt{diagrep} and \texttt{no-odd-perm} leaf), and performs
 \end{itemize}
 
 \paragraph{Portable replay from a clean checkout.}
-At repository revision \texttt{52a7878} \cite{software}, each board
-$N\in\{51,59,63,66,67,68,70\}$ has a self-contained portable release
-under \file{data/frame/q<N>_release/} containing
+At repository revision \texttt{3120b24} \cite{software}, each board
+$N\in\{51,59,63,66,67,68,70,72,74\}$ has a self-contained portable
+release under \file{data/frame/q<N>_release/} containing
 \file{proof-index.jsonl.zst}, \file{release-summary.json}, and
 \file{README.md}, together with a standalone verifier
 \file{code/frame/replay_q<N>_archive.py}. Table~\ref{tab:digests}
@@ -756,14 +771,17 @@ $Q_{66}$ & \texttt{df9d28e9329a895d} & \texttt{1539f8587987d1a5} \\
 $Q_{67}$ & \texttt{472532d97b44145d} & \texttt{b2bc329948ed1cac} \\
 $Q_{68}$ & \texttt{3763d282ec43f0a6} & \texttt{959f4c4b61015235} \\
 $Q_{70}$ & \texttt{d4024c357b9ab3a1} & \texttt{ba1a4a647abb9ef2} \\
+$Q_{72}$ & \texttt{e53b44af31ca55ab} & \texttt{30b07799c0520ebf} \\
+$Q_{74}$ & \texttt{963869df645a561c} & \texttt{c02098cb0ae7b18f} \\
 \bottomrule
 \end{tabular}
-\caption{Leading 64-bit SHA-256 prefixes of the seven witnesses and
+\caption{Leading 64-bit SHA-256 prefixes of the nine witnesses and
 compressed proof indices in \cite{software} (full 256-bit digests
 appear in each board's \file{release-summary.json}).}
 \label{tab:digests}
 \end{table}
 
+\newpage
 After installing \file{requirements.txt} and building the pinned
 CaDiCaL and \texttt{drat-trim} binaries via
 \texttt{sh scripts/get\_tools.sh},
@@ -799,7 +817,8 @@ Every placement below uses zero-based coordinates $(x,y)$ for
 Each placement consists of the center queen $(u,u)$ with $u=(n-1)/2$,
 the listed half-set $H$ of $(n+1)/4$ queens with $x<u$, and its
 central reflection $\{(n-1-x,n-1-y):(x,y)\in H\}$:
-\begin{itemize}
+{\small
+\begin{itemize}\setlength{\itemsep}{1pt}
 \item $Q_{51}$ ($27$ queens, $u=25$, \file{q51_independent_27.json}):
 \begin{align*}
 H = \{&(1,17),(3,45),(5,29),(7,39),(9,13),(11,19),(13,1),\\
@@ -820,39 +839,51 @@ queens at $(2i,r_i)$ for $0\le i\le 16$, where $(r_0,\ldots,r_{16})$ is
 \[
 (44,30,58,54,32,42,52,0,4,10,16,2,60,28,18,46,26).
 \]
-\end{itemize}
+\end{itemize}}
 
-\paragraph{Even boards $Q_{66},Q_{68},Q_{70}$.}
+\paragraph{Even boards $Q_{66},Q_{68},Q_{70},Q_{72},Q_{74}$.}
 Each placement consists of the corner queen $(n-1,n-1)$ together with
 $n/2$ queens at $(2i,r_i)$ for $0\le i<n/2$:
-\begin{itemize}
+{\small
+\begin{itemize}\setlength{\itemsep}{2pt}
 \item $Q_{66}$ ($34$ independent queens, \file{q66_independent_34.json}):
-\[
-\begin{array}{rrrrrrrrrrr}
-4 & 16 & 22 & 28 & 14 & 44 & 54 & 42 & 62 & 34 & 18 \\
-48 & 36 & 64 & 58 & 0 & 40 & 12 & 26 & 30 & 2 & 8 \\
-32 & 56 & 50 & 24 & 6 & 10 & 38 & 52 & 46 & 20 & 60 .
+\[\setlength{\arraycolsep}{3.2pt}
+\begin{array}{rrrrrrrrrrrrrrrrr}
+4 & 16 & 22 & 28 & 14 & 44 & 54 & 42 & 62 & 34 & 18 & 48 & 36 & 64 & 58 & 0 & 40 \\
+12 & 26 & 30 & 2 & 8 & 32 & 56 & 50 & 24 & 6 & 10 & 38 & 52 & 46 & 20 & 60 .
 \end{array}
 \]
 \item $Q_{68}$ ($35$ queens, \file{q68_35.json}):
-\[
-\begin{array}{rrrrrrrrrrrr}
-24 & 18 & 56 & 38 & 16 & 58 & 10 & 50 & 20 & 14 & 60 & 66 \\
-4 & 36 & 30 & 44 & 52 & 6 & 64 & 32 & 26 & 48 & 34 & 2 \\
-8 & 62 & 0 & 22 & 40 & 46 & 12 & 54 & 28 & 42 .
+\[\setlength{\arraycolsep}{3.2pt}
+\begin{array}{rrrrrrrrrrrrrrrrr}
+24 & 18 & 56 & 38 & 16 & 58 & 10 & 50 & 20 & 14 & 60 & 66 & 4 & 36 & 30 & 44 & 52 \\
+6 & 64 & 32 & 26 & 48 & 34 & 2 & 8 & 62 & 0 & 22 & 40 & 46 & 12 & 54 & 28 & 42 .
 \end{array}
 \]
 \item $Q_{70}$ ($36$ independent queens, \file{q70_independent_36.json}):
-\[
-\begin{array}{rrrrrrrrrrrr}
-48 & 18 & 24 & 38 & 2 & 54 & 62 & 26 & 20 & 36 & 4 & 58 \\
-64 & 6 & 42 & 32 & 60 & 44 & 22 & 28 & 12 & 40 & 68 & 10 \\
-56 & 46 & 8 & 30 & 16 & 50 & 66 & 14 & 52 & 34 & 0 .
+\[\setlength{\arraycolsep}{3.2pt}
+\begin{array}{rrrrrrrrrrrrrrrrrr}
+48 & 18 & 24 & 38 & 2 & 54 & 62 & 26 & 20 & 36 & 4 & 58 & 64 & 6 & 42 & 32 & 60 & 44 \\
+22 & 28 & 12 & 40 & 68 & 10 & 56 & 46 & 8 & 30 & 16 & 50 & 66 & 14 & 52 & 34 & 0 .
 \end{array}
 \]
-\end{itemize}
+\item $Q_{72}$ ($37$ independent queens, \file{q72_independent_37.json}):
+\[\setlength{\arraycolsep}{3.2pt}
+\begin{array}{rrrrrrrrrrrrrrrrrr}
+44 & 54 & 2 & 30 & 56 & 60 & 48 & 6 & 12 & 22 & 52 & 10 & 0 & 40 & 68 & 38 & 16 & 28 \\
+42 & 66 & 50 & 32 & 8 & 62 & 34 & 70 & 64 & 4 & 58 & 26 & 20 & 14 & 36 & 46 & 24 & 18 .
+\end{array}
+\]
+\item $Q_{74}$ ($38$ independent queens, \file{q74_independent_38.json}):
+\[\setlength{\arraycolsep}{3.0pt}
+\begin{array}{rrrrrrrrrrrrrrrrrrr}
+22 & 56 & 46 & 54 & 26 & 20 & 58 & 12 & 66 & 0 & 32 & 24 & 14 & 60 & 36 & 50 & 62 & 72 & 6 \\
+34 & 28 & 68 & 48 & 38 & 42 & 16 & 2 & 8 & 70 & 64 & 18 & 40 & 10 & 52 & 30 & 44 & 4 .
+\end{array}
+\]
+\end{itemize}}
 
-\begin{thebibliography}{99}
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
 \bibitem{Chan} E.~Chan, \emph{Color-split frame reductions for queen
 domination on even boards of sizes 50 through 64}, Hexagon, 2026.
 \href{https://hexagonmath.org/pdf/2611.01169v1}{2611.01169v1}.
@@ -863,7 +894,7 @@ queen domination numbers up to $n=46$}, Hexagon, 2026.
 queen domination on odd boards}, Hexagon, 2026.
 \href{https://hexagonmath.org/2611.01246v1}{2611.01246v1}.
 \bibitem{software} J.~Davies, \emph{Queen domination} (repository),
-\href{https://github.com/jasondavies/queen-domination/tree/52a7878da285bb756c7890bfa2fb75e48fa2f2c0}{revision \texttt{52a7878}}.
+\href{https://github.com/jasondavies/queen-domination/tree/3120b24c06f6f07b8de2c21ab72eec0b14fb0182}{revision \texttt{3120b24}}.
 \bibitem{Djukic} A.~\DJ uki\'c, \emph{The Queen Domination Number of the
 $48\times48$ Chessboard: $\gamma(Q_{48})=25$}, Zenodo, 2026.
 \href{https://doi.org/10.5281/zenodo.24537290}{doi:10.5281/zenodo.24537290}.
