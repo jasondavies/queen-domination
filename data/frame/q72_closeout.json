@@ -1,0 +1,37 @@
+{
+  "n": 72,
+  "result": "gamma(Q_72) = i(Q_72) = 37",
+  "witness_file": "data/frame/q72_independent_37.json",
+  "witness_size": 37,
+  "witness_independent": true,
+  "odd_line_monochromatic_moment_excluded": true,
+  "source_hashes_verified": 14,
+  "census": {
+    "total_admissible_on_canonical_frames": 209931,
+    "excluded_corner_cap": 169404,
+    "symmetry_mapped_noncanonical": 210,
+    "canonical_surviving": 40317
+  },
+  "arith_excluded_roots": 0,
+  "sat_closed_roots": 40317,
+  "selected_verified_sat_leaves": 40329,
+  "selected_encodings": {
+    "colour-even": 3425,
+    "colour-even-no-odd-perm": 4,
+    "frame-even": 36900
+  },
+  "selected_depth_histogram": {
+    "L0": 40313,
+    "dL0": 16
+  },
+  "selected_cpu_h": 9.79,
+  "selected_solve_h": 6.46,
+  "selected_check_h": 3.33,
+  "all_attempts_cpu_h": 10.43,
+  "all_records": {
+    "UNSAT": 40329,
+    "TIMEOUT": 12
+  },
+  "rehashed_leaves": 334,
+  "replayed_and_drat_checked_leaves": 28
+}
