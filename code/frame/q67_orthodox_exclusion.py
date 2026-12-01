@@ -5,7 +5,7 @@ For n = 67 (k = 34), both independent diagonal-moment enumerators
   - EO_0, EO_1, OO_0, OO_1, OO_2 all have 0 moment-compatible keys.
   - EE (all 34 even rows, all 34 even columns, dR = dC = 0) has exactly two
     moment-compatible multiset pairs (D_ms, S_ms), which are exact mirrors
-    under (a, b) <-> (a, 33 - b) (exchanging d = a - b with -s = -(a + b - 33)):
+    under (a, b) <-> (a, 33 - b) (exchanging d = a - b with s = a + b - 33):
       (dt = 1, ds = 3, radii = (28, 7)) and (dt = 3, ds = 1, radii = (6, 27)).
 
 Exact finite reduction + DRAT-verified SAT refutation of the two EE candidates:
@@ -24,7 +24,7 @@ Exact finite reduction + DRAT-verified SAT refutation of the two EE candidates:
      and diagonal multisets, leaving the identical 28-queen residual problem on
      A2 = {0..33} \\ A1 and B2 = {0..33} \\ B1. Since D_ms is symmetric under
      negation, transposition (a, b) <-> (b, a) maps (B1, A1) to (A1, B1).
-  5. The resulting 28-queen exact-multiplicity SAT formula (552 allowed cells,
+  5. The resulting 28-queen exact-multiplicity SAT formula (336 allowed cells,
      no orthodox assumption and no modulo-4 inference) is refuted by CaDiCaL
      and independently certified UNSAT by drat-trim (`s VERIFIED`).
 
