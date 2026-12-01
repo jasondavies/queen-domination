@@ -1,0 +1,105 @@
+{
+  "board": 67,
+  "domination_number": 35,
+  "independent_domination_number": 35,
+  "witness_file": "data/frame/q67_independent_35.json",
+  "witness_sha256": "472532d97b44145d891fffa1c0e4e60f3329cc181fd76d89878a63af1790eb65",
+  "orthodox_exclusion": {
+    "n": 67,
+    "k": 34,
+    "orthodox_excluded": true,
+    "primary_non_ee_hits": 0,
+    "independent_non_ee_hits": 0,
+    "ee_moment_candidates": 2,
+    "ee_parity_split_obstructed": [
+      {
+        "dt": 1,
+        "ds": 3,
+        "radii": [
+          28,
+          7
+        ],
+        "comp1_size": 6,
+        "valid_comp1_pairs": 2,
+        "required_3mod4_sum": -30,
+        "even_even_count": 14
+      },
+      {
+        "dt": 3,
+        "ds": 1,
+        "radii": [
+          6,
+          27
+        ],
+        "comp1_size": 6,
+        "valid_comp1_pairs": 2,
+        "required_3mod4_sum": -30,
+        "even_even_count": 14
+      }
+    ],
+    "seconds": 5.251
+  },
+  "census": {
+    "admissible_on_canonical_frames": 1360917,
+    "excluded_prop21": 1042233,
+    "excluded_tight_total": 1066389,
+    "surviving_on_canonical_frames": 294528,
+    "canonical_representatives": 278447,
+    "arith_excluded_representatives": 27291,
+    "sat_representatives": 251156,
+    "symmetry_references": 16081
+  },
+  "index": {
+    "file": "proof-index.jsonl.zst",
+    "compressed_bytes": 23311007,
+    "uncompressed_bytes": 75642972,
+    "sha256": "b2bc329948ed1cacc1af270d9e5002f7e0c3168880a63cc7614ef82ac2eeb7b7",
+    "total_rows": 294528,
+    "selected_sat_leaves": 320651,
+    "leaves_by_rule": {
+      "arith-colour-q59": 27291,
+      "colour-q59": 210573,
+      "colour-q59-diagrep": 10,
+      "frame-q59": 110068
+    },
+    "depth_histogram": {
+      "L0": 244757,
+      "L1": 16199,
+      "L2": 1678,
+      "L3": 32,
+      "dL0": 20146,
+      "dL1": 21320,
+      "dL2": 10430,
+      "dL3": 2958,
+      "dL4": 2296,
+      "dL5": 627,
+      "dL6": 208
+    }
+  },
+  "recorded_compute": {
+    "selected_solve_cpu_hours": 257.61,
+    "selected_check_cpu_hours": 121.2,
+    "selected_total_cpu_hours": 378.82,
+    "selected_drat_proof_gb": 947.41
+  },
+  "source_hashes": {
+    "check_q51_orthodox_independent.py": "9da9614631aa9279e0aa194239ec0144f4137c93170efc11514bf6fe3a6c228c",
+    "enc.py": "1b1ee48b8432a7442d3ab8fbc56dbd12e3334ed4dafbb3f73b24a16569c14f86",
+    "geom.py": "ba0cac1ff5183dd06f4f373786edda1f79d77213cf8ea28c09c1d8338325e692",
+    "hard_test.py": "41a579d0bb102b1f0045d5ec752dd1c20a6fb922f72b8efd1ade468e7c08a7ca",
+    "odd_census.py": "5db6617df5fdd5fd433181da43efae65a10bab72f49c2d1fac07fd27dca1728b",
+    "odd_diag_repeats.py": "28af1f1f2b8ebd728cf6a91a246864f6cd5699e39e6fa8b5abbfe5992373d612",
+    "odd_enc_opt.py": "4f039a580a16c8319eb0444f51348b83c9295e65c714b4a955126bd565fe58ed",
+    "odd_enc_q59.py": "da020b37d0e649714a8f3832cfb3a93adf4ebdacc7a5e5df386c9e38bc55b355",
+    "odd_margin_bounds.py": "1a9a5adc5d8d6dddb9b4290259e619284e078c0ff7a66d7da654cc7b554549b8",
+    "odd_orthodox_moments.py": "6afe80ab62fc9ef4b7d3a7d34758f8eef06282c8dc2b261acc8a2c81c949ba42",
+    "odd_square_profile.py": "2b269f17429b7834ac0ab9823df117352d994d87dec836916aff5e3cffc7b3ae",
+    "q47_batch.py": "f3cafec2e3c7762ddf3fdf0443113fa9d8f1d73c0b6aedac2fb6bad1726c9b1b",
+    "q59_batch.py": "7a53e291f2de4e272d121fb54e172c64e41d6eb4ad2999ffbb19f472e21277a0",
+    "q59_closeout.py": "c23a2ef5a47c8e435f26533604996b43e21ea4e4796491b890786064cb607c19",
+    "q67_orthodox_exclusion.py": "57d7cfc20163f99f898b1b9868e33c3ec8e78a249c63101abc7e3834d091c498",
+    "run_hard.py": "67f9be00bc6b84f029fb7e6f32eefac20b90f147645c3b72280623c3b8a6d50c",
+    "cadical": "d5bd1ba36091716fefebea77db9c43a6f3d6ce402f202b2291bafe44d62a65fa",
+    "drat-trim": "890a7f1d66f482265518096a433a07cc949fdfba3595602755a018ca20ce2fdc"
+  }
+}

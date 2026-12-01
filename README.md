@@ -1,17 +1,20 @@
-# Queen domination numbers up to n = 66
+# Queen domination numbers up to n = 70
 
-Computer-assisted, DRAT-certified proofs determining the domination and independent domination numbers of the queen's graph $Q_n$ for all previously open boards through **$n = 66$** (leaving **$n = 67$** as the smallest open board):
+Computer-assisted, DRAT-certified proofs determining the domination and independent domination numbers of the queen's graph $Q_n$ for all previously open boards through **$n = 70$** (leaving **$n = 71$** as the smallest open board):
 
 - **$\gamma(Q_{35}) = i(Q_{35}) = 19$** and certified values through $n = 46$ ([first paper](paper/queen-domination.pdf) · [LaTeX](paper/queen-domination.tex) · [OEIS A075458](https://oeis.org/A075458))
 - **$\gamma(Q_{47}) = i(Q_{47}) = 25$** ([follow-up paper](paper/q47-domination.pdf) · [LaTeX](paper/q47-domination.tex))
-- **$\gamma(Q_{51}) = i(Q_{51}) = 27$**, **$\gamma(Q_{59}) = i(Q_{59}) = 31$**, **$\gamma(Q_{63}) = i(Q_{63}) = 33$**, and **$\gamma(Q_{66}) = i(Q_{66}) = 34$** (follow-up computations using optimised frame pipelines)
+- **$\gamma(Q_{51}) = i(Q_{51}) = 27$**, **$\gamma(Q_{59}) = i(Q_{59}) = 31$**, **$\gamma(Q_{63}) = i(Q_{63}) = 33$**, **$\gamma(Q_{66}) = i(Q_{66}) = 34$**, **$\gamma(Q_{67}) = i(Q_{67}) = 35$**, **$\gamma(Q_{68}) = 35$**, and **$\gamma(Q_{70}) = i(Q_{70}) = 36$** (follow-up computations using optimised frame pipelines)
 
-Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions ([dissertation](https://kups.ub.uni-koeln.de/2916/)), and E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), this determines $\gamma(Q_n)$ for every **$n \le 66$**.
+Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values including $\gamma(Q_{69}) = 35$ ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions ([dissertation](https://kups.ub.uni-koeln.de/2916/)), and E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), this determines $\gamma(Q_n)$ for every **$n \le 70$**.
 
 ## Summary of certified results
 
 | Board | Result | Upper-bound witness | Canonical roots | Arith. excluded | SAT leaves | Selected CPU | Portable release |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| **$Q_{70}$** | $\gamma = i = 36$ | [36-set](data/frame/q70_independent_36.json) (mono. indep.) | 36,290 | 21,255 | 15,050 | 3.07 h | [q70_release](data/frame/q70_release/README.md) (1.13 MB) |
+| **$Q_{68}$** | $\gamma = 35$ | [35-set](data/frame/q68_35.json) (mono.) | 32,867 | 0 | 32,879 | 5.97 h | [q68_release](data/frame/q68_release/README.md) (2.39 MB) |
+| **$Q_{67}$** | $\gamma = i = 35$ | [35-set](data/frame/q67_independent_35.json) (sym. indep.) | 278,447 | 27,291 | 320,651 | 378.82 h | [q67_release](data/frame/q67_release/README.md) (23.3 MB) |
 | **$Q_{66}$** | $\gamma = i = 34$ | [34-set](data/frame/q66_independent_34.json) (mono. indep.) | 29,412 | 17,265 | 12,162 | 2.54 h | [q66_release](data/frame/q66_release/README.md) (913 KB) |
 | **$Q_{63}$** | $\gamma = i = 33$ | [33-set](data/frame/q63_independent_33.json) (sym. indep.) | 224,181 | 21,828 | 249,102 | 238.46 h | [q63_release](data/frame/q63_release/README.md) (17.3 MB) |
 | **$Q_{59}$** | $\gamma = i = 31$ | [31-set](data/frame/q59_independent_31.json) (sym. indep.) | 178,255 | 17,104 | 198,678 | 178.81 h | [q59_release](data/frame/q59_release/README.md) (13.8 MB) |
@@ -31,23 +34,23 @@ python3 -m venv .venv
 sh scripts/get_tools.sh
 ```
 
-### Verify portable releases ($Q_{47}, Q_{51}, Q_{59}, Q_{63}, Q_{66}$)
+### Verify portable releases ($Q_{47}, Q_{51}, Q_{59}, Q_{63}, Q_{66}, Q_{67}, Q_{68}, Q_{70}$)
 
 Each release has an identical standalone verifier (`code/frame/replay_q<N>_archive.py`) and its own detailed verification guide under `data/frame/q<N>_release/README.md`:
 
 ```sh
-# Quick structural check (~2 s for Q66, ~7-20 s for Q47-Q63):
+# Quick structural check (~2 s for Q66/Q68/Q70, ~7-25 s for Q47-Q67):
 # checks upper-bound witness, moment exclusions, complete census,
 # arithmetic exclusions, symmetry references, and exact cube partitions.
-.venv/bin/python code/frame/replay_q66_archive.py data/frame/q66_release/proof-index.jsonl.zst --index-only
+.venv/bin/python code/frame/replay_q70_archive.py data/frame/q70_release/proof-index.jsonl.zst --index-only
 
 # Full SAT + DRAT replay (rebuilds every CNF, checks SHA-256, runs CaDiCaL + drat-trim;
-# resumable via --record; ~20 min on 8 cores for Q66, ~16-35 h for Q47-Q63):
-.venv/bin/python code/frame/replay_q66_archive.py data/frame/q66_release/proof-index.jsonl.zst \
-  --regenerate --workers 8 --record build/q66-replay.jsonl
+# resumable via --record; ~20-45 min on 8 cores for Q66/Q68/Q70, ~16-48 h for Q47-Q67):
+.venv/bin/python code/frame/replay_q70_archive.py data/frame/q70_release/proof-index.jsonl.zst \
+  --regenerate --workers 8 --record build/q70-replay.jsonl
 ```
 
-Replace `66` with `47`, `51`, `59`, or `63` for the corresponding board. Add `--case ml,mr,mb,mt,dR,dC,dT,dS` (and optionally `--cube <bits>`) to replay a single frame or leaf. For $Q_{47}$, `--certificates-only` also replays all 3,402 core and arithmetic leaves in 166 representatives.
+Replace `70` with `47`, `51`, `59`, `63`, `66`, `67`, or `68` for the corresponding board. Add `--case ml,mr,mb,mt,dR,dC,dT,dS` (and optionally `--cube <bits>`) to replay a single frame or leaf. For $Q_{47}$, `--certificates-only` also replays all 3,402 core and arithmetic leaves in 166 representatives.
 
 ### Verify the first paper ($Q_{35}$ and $n \le 46$)
 
@@ -63,28 +66,28 @@ See `--help` for `--full` and `--heavy28`. `scripts/verify.py` compares every st
 
 ---
 
-## Proof architecture ($Q_{47}\text{–}Q_{66}$)
+## Proof architecture ($Q_{47}\text{–}Q_{70}$)
 
 All boards use the **frame method**: split any hypothetical dominating set by the bounding box of its outermost empty rows and columns (the *frame*) and by the four line-family deficits $(d_R, d_C, d_T, d_S)$, then eliminate every surviving 8-tuple via exact counting identities, diagonal moments, and DRAT-verified SAT refutations.
 
-### $Q_{66}$ ($\gamma = i = 34$, 1 December 2026)
+### Even boards $Q_{66}, Q_{68}, Q_{70}$ ($\gamma = 34, 35, 36$, 1 December 2026)
 
-- **Witness.** 33 monochromatic independent off-diagonal queens on $\{0, 2, \dots, 64\}^2$ plus $(65, 65)$ ([q66_independent_34.json](data/frame/q66_independent_34.json)).
-- **Lower bound (no orthodox assumption).**
-  1. *Tightened even census* ([even_census.py](code/frame/even_census.py)): of 151,793 admissible 8-tuples on canonical frames, distinct-missing-diagonal / corner-capacity bounds remove 122,210 (80.5%), and 8-parameter symmetry maps 171 cases to **29,412** canonical representatives.
-  2. *Arithmetic colour-parity exclusions* ([even_enc_opt.py](code/frame/even_enc_opt.py)): **17,265** representatives have empty colour-perimeter split sets (e.g. odd max-span non-square frames on $n = 4m + 2$ forcing $2z_0 = 33$) and close with zero SAT calls.
-  3. *Odd-line monochromatic moment exclusion* ([even_monochromatic_moments.py](code/frame/even_monochromatic_moments.py), independently cross-checked in [check_q66_closeout.py](code/frame/check_q66_closeout.py)): exact 1st+2nd integer diagonal-moment identities rule out all 33-queen covers occupying $\mathrm{oR} = \mathrm{oC} = \{1, 3, \dots, 65\}$ (Weakley's $Q_{30}$ shape; the enumerator recovers Weakley's unique $Q_{30}$ key and matches direct SAT on $Q_6\text{–}Q_{26}$).
-  4. *SAT closeout:* the remaining **12,147** roots close via **12,162** DRAT-verified leaves (`10,068` `frame-even`, `2,089` `colour-even`, `5` `colour-even-no-odd-perm` on `(0,1,0,1,0,0,dT,dS)` `d11`; max depth `dL0`) in **2.54 selected CPU-hours** (`1.65 h` solve + `0.89 h` check; `7.17 GB` DRAT) on a single local machine.
-- **Details & soundness:** [Q₆₆ release guide](data/frame/q66_release/README.md) · [test_even_enc_opt.py](code/frame/test_even_enc_opt.py) (25 positive covers including Weakley's $Q_{30}$, plus full DRAT refutations of $Q_{14}$ and $Q_{16}$) · [q66_closeout.json](data/frame/q66_closeout.json).
+- **Witnesses.** Monochromatic independent placements on $\{0, 2, \dots, n-2\}^2 \cup \{(n-1, n-1)\}$ for $Q_{66}$ ([q66_independent_34.json](data/frame/q66_independent_34.json)) and $Q_{70}$ ([q70_independent_36.json](data/frame/q70_independent_36.json)), and a monochromatic 35-queen dominating set for $Q_{68}$ ([q68_35.json](data/frame/q68_35.json)).
+- **Lower bound (no orthodox assumption; all solved locally):**
+  1. *Tightened even census* ([even_census.py](code/frame/even_census.py)): distinct-missing-diagonal / corner-capacity bounds cut ~80.6% of admissible 8-tuples, and 8-parameter symmetry reduces survivors to **29,412** ($Q_{66}$), **32,867** ($Q_{68}$), and **36,290** ($Q_{70}$) canonical representatives.
+  2. *Arithmetic colour-parity exclusions* ([even_enc_opt.py](code/frame/even_enc_opt.py)): on $n \equiv 2 \pmod 4$, **17,265** ($Q_{66}$) and **21,255** ($Q_{70}$) representatives have empty colour-perimeter split sets and close with zero SAT calls.
+  3. *Odd-line monochromatic moment exclusion* ([even_monochromatic_moments.py](code/frame/even_monochromatic_moments.py) for $Q_{66}$, generalised to arbitrary even $n$ in [even_oddline_moments.py](code/frame/even_oddline_moments.py) with an independent brute-force cross-check): exact 1st+2nd integer diagonal-moment identities rule out all $(n/2)$-queen covers occupying $\mathrm{oR} = \mathrm{oC} = \{1, 3, \dots, n-1\}$ (Weakley's $Q_{30}$ shape), closing the 4–5 `(0,1,0,1,0,0,dT,dS)` `d11` leaves (`colour-even-no-odd-perm`) in seconds.
+  4. *SAT closeout:* **12,162** / **32,879** / **15,050** DRAT-verified leaves (all max depth `dL0`) in **2.54** / **5.97** / **3.07** selected CPU-hours (`7.17` / `18.96` / `10.03 GB` DRAT).
+- **Details & soundness:** [Q₆₆](data/frame/q66_release/README.md) ([audit](data/frame/q66_closeout.json)) · [Q₆₈](data/frame/q68_release/README.md) ([audit](data/frame/q68_closeout.json)) · [Q₇₀](data/frame/q70_release/README.md) ([audit](data/frame/q70_closeout.json)) · [test_even_enc_opt.py](code/frame/test_even_enc_opt.py).
 
-### $Q_{59}$ and $Q_{63}$ ($\gamma = i = 31, 33$, 30 Nov – 1 Dec 2026)
+### Odd boards $Q_{59}, Q_{63}, Q_{67}$ ($\gamma = i = 31, 33, 35$, 30 Nov – 1 Dec 2026)
 
-- **Witnesses.** Centrally symmetric, monochromatic independent placements: 31 queens on $[1..57]^2$ for $Q_{59}$ ([q59_independent_31.json](data/frame/q59_independent_31.json)) and 32 even-line queens plus $(31, 31)$ for $Q_{63}$ ([q63_independent_33.json](data/frame/q63_independent_33.json)).
-- **Lower bound.** Both use the same pinned encoder pipeline ([odd_enc_q59.py](code/frame/odd_enc_q59.py) + [odd_diag_repeats.py](code/frame/odd_diag_repeats.py), validated in [test_odd_enc_q59.py](code/frame/test_odd_enc_q59.py) on 187 positive covers and full DRAT refutation of $Q_{15}$):
-  1. *Global orthodox exclusion:* two independent diagonal-moment enumerators ([odd_orthodox_moments.py](code/frame/odd_orthodox_moments.py) and [check_q51_orthodox_independent.py](code/frame/check_q51_orthodox_independent.py)) find zero compatible moment keys across all six profiles (`EE`, `EO_0`, `EO_1`, `OO_0`, `OO_1`, `OO_2`), restricting every remaining cover to nonorthodox colour splits ($z_0 \in \{k-1, k, k+1\}$).
-  2. *Tightened census* ([odd_census.py](code/frame/odd_census.py)): reduces 849,031 → **178,255** canonical roots ($Q_{59}$, 11,520 symmetry refs) and 1,082,432 → **224,181** canonical roots ($Q_{63}$, 13,690 symmetry refs).
-  3. *Arithmetic + SAT closeout:* `is_colour_arith_excluded` removes **17,104** ($Q_{59}$) and **21,828** ($Q_{63}$) non-square `d4` roots with zero SAT calls. Sound `atmost`-only `ITotalizer` base counters, colour-split square profile + forced corner-waste bounds, collapsed `d0` branches, 4-way box-diagonal splitting (`d00..d11`), and diagonal-repeat bounds (`colour-q59-diagrep` on 3 / 5 `d11` leaves) close all remaining roots in **178.81 CPU-h** ($Q_{59}$, 198,678 leaves) and **238.46 CPU-h** ($Q_{63}$, 249,102 leaves)—less CPU than $Q_{47}$ despite 2.28× more canonical roots.
-- **Details:** [Q₅₉ release guide](data/frame/q59_release/README.md) ([q59_closeout.json](data/frame/q59_closeout.json)) · [Q₆₃ release guide](data/frame/q63_release/README.md) ([q63_closeout.json](data/frame/q63_closeout.json)).
+- **Witnesses.** Centrally symmetric, monochromatic independent placements: [q59_independent_31.json](data/frame/q59_independent_31.json), [q63_independent_33.json](data/frame/q63_independent_33.json), and [q67_independent_35.json](data/frame/q67_independent_35.json).
+- **Lower bound.** All three share the same pinned encoder pipeline ([odd_enc_q59.py](code/frame/odd_enc_q59.py) + [odd_diag_repeats.py](code/frame/odd_diag_repeats.py), validated in [test_odd_enc_q59.py](code/frame/test_odd_enc_q59.py) on 187 positive covers and full DRAT refutation of $Q_{15}$):
+  1. *Global orthodox exclusion:* two independent diagonal-moment enumerators ([odd_orthodox_moments.py](code/frame/odd_orthodox_moments.py) and [check_q51_orthodox_independent.py](code/frame/check_q51_orthodox_independent.py)) find zero compatible moment keys across all six profiles (`EE`, `EO_0`, `EO_1`, `OO_0`, `OO_1`, `OO_2`) on $Q_{59}$ and $Q_{63}$. On $Q_{67}$, both find 0 non-`EE` hits and 2 mirror `EE` moment candidates (`(dt, ds) ∈ {(1,3), (3,1)}`), which [q67_orthodox_exclusion.py](code/frame/q67_orthodox_exclusion.py) eliminates arithmetically by splitting the 34 queens on the parity of $a - b$: the 6 odd-difference queens fix the remaining 14 even-even queens to sum `-16` on $3 \bmod 4$ sum diagonals, contradicting the required `-30`. Every surviving cover is therefore nonorthodox ($z_0 \in \{k-1, k, k+1\}$).
+  2. *Tightened census* ([odd_census.py](code/frame/odd_census.py)): reduces 849,031 → **178,255** ($Q_{59}$), 1,082,432 → **224,181** ($Q_{63}$), and 1,360,917 → **278,447** ($Q_{67}$) canonical roots.
+  3. *Arithmetic + SAT closeout:* `is_colour_arith_excluded` removes **17,104** / **21,828** / **27,291** non-square `d4` roots with zero SAT calls. Sound `atmost`-only `ITotalizer` base counters, colour-split square profile + forced corner-waste bounds, collapsed `d0` branches, 4-way box-diagonal splitting (`d00..d11`), and diagonal-repeat bounds (`colour-q59-diagrep` on 3 / 5 / 10 `d11` leaves) close all remaining roots in **178.81** / **238.46** / **378.82** selected CPU-h (`198,678` / `249,102` / `320,651` DRAT-verified leaves).
+- **Details:** [Q₅₉](data/frame/q59_release/README.md) ([audit](data/frame/q59_closeout.json)) · [Q₆₃](data/frame/q63_release/README.md) ([audit](data/frame/q63_closeout.json)) · [Q₆₇](data/frame/q67_release/README.md) ([audit](data/frame/q67_closeout.json)).
 
 ### $Q_{51}$ ($\gamma = i = 27$, 30 November 2026)
 
@@ -122,11 +125,11 @@ All boards use the **frame method**: split any hypothetical dominating set by th
 ### Top-level layout
 
 - `paper/`: Manuscripts and LaTeX sources (`queen-domination.{pdf,tex}`, `q47-domination.{pdf,tex}`).
-- `code/frame/`: Frame-method enumerators, SAT encoders, batch/Modal drivers, closeout auditors, soundness tests, release builders, and standalone replay verifiers (`replay_q{47,51,59,63,66}_archive.py`). Original $Q_{35}$ `enc.py`/`geom.py` match [revision bc37cb0](https://github.com/jasondavies/queen-domination/tree/bc37cb0a1c0d1f70ba93fe1c6c7eb04d6773e25e/code/frame) and [SHA256SUMS_code_n35run.txt](data/frame/SHA256SUMS_code_n35run.txt); `PROOFS.md` holds the frame proof notes.
+- `code/frame/`: Frame-method enumerators, SAT encoders, batch/Modal drivers, closeout auditors, soundness tests, release builders, and standalone replay verifiers (`replay_q{47,51,59,63,66,67,68,70}_archive.py`). Original $Q_{35}$ `enc.py`/`geom.py` match [revision bc37cb0](https://github.com/jasondavies/queen-domination/tree/bc37cb0a1c0d1f70ba93fe1c6c7eb04d6773e25e/code/frame) and [SHA256SUMS_code_n35run.txt](data/frame/SHA256SUMS_code_n35run.txt); `PROOFS.md` holds the frame proof notes.
 - `code/xcheck35/`: Independent Kissat cross-check for $Q_{35}$.
-- `code/`: Two-stage line-relaxation C/Python pipeline for $Q_{26}/Q_{28}$ (`stage1.c`, `stage1_v.c`, `place.c`, `sat_place.py`, `refcheck.py`, `cert_stage1.py`, `certify_all.py`, `check_upper.py`), plus Modal drivers (`modal_q{47,51,59,63}_frame.py`).
+- `code/`: Two-stage line-relaxation C/Python pipeline for $Q_{26}/Q_{28}$ (`stage1.c`, `stage1_v.c`, `place.c`, `sat_place.py`, `refcheck.py`, `cert_stage1.py`, `certify_all.py`, `check_upper.py`), plus Modal drivers (`modal_q{47,51,59,63,67}_frame.py`).
 - `lean/`: Lean 4 formalisation of Layer 1 (`lean/README.md`, `lean/AXIOMS.txt`).
-- `data/frame/`: Portable releases (`q{47,51,59,63,66}_release/`), witnesses (`q*_independent_*.json`, `q*_*.json`), closeout audits (`q*_closeout.json`), $Q_{26}\text{–}Q_{46}$ `.jsonl.xz` ledgers, `validation/`, and `neuhaus/appendix_01_q43_01cover.txt`.
+- `data/frame/`: Portable releases (`q{47,51,59,63,66,67,68,70}_release/`), witnesses (`q*_independent_*.json`, `q*_*.json`), closeout audits (`q*_closeout.json`), $Q_{26}\text{–}Q_{46}$ `.jsonl.xz` ledgers, `validation/`, and `neuhaus/appendix_01_q43_01cover.txt`.
 - `data/n26/`, `data/n28/`, `data/replay/`, `data/xcheck35/`: Line-relaxation ledgers, `--certify-all` replay records, and $Q_{35}$ Kissat cross-check records.
 - `scripts/`: `verify.py`, `tamper.py`, `make_claims_tex.py`, `get_tools.sh`.
 
@@ -147,7 +150,7 @@ All boards use the **frame method**: split any hypothetical dominating set by th
 Author: Jason Davies.
 
 - **Q₃₅ paper:** AI systems produced the mathematics, code, Lean formalisation, and manuscript (Claude Opus 5.5, via Claude Code, under the author's direction). The frame/deficit case split was first proposed in an earlier uncertified attempt by Claude Fable 5.2 (Claude for web), then re-derived, proved, and reimplemented here. An independent AI referee wrote the SAT-based checks and stage-1 certificate; ChatGPT Pro performed the external code review noted above. The initial AI literature search missed *Hint and Conquer* and Neuhaus, causing an early version to present $Q_{26}$ and $Q_{28}$ as new; this was corrected.
-- **Q₄₇ paper and Q₅₁–Q₆₆ follow-ups:** AI systems assisted in drafting, designing and implementing the arithmetic/moment reductions, SAT encoders, verification software, and computational audits under the author's direction (see the implementation paragraph of [paper/q47-domination.pdf](paper/q47-domination.pdf) for the $Q_{47}$ disclosure).
+- **Q₄₇ paper and Q₅₁–Q₇₀ follow-ups:** AI systems assisted in drafting, designing and implementing the arithmetic/moment reductions, SAT encoders, verification software, and computational audits under the author's direction (see the implementation paragraph of [paper/q47-domination.pdf](paper/q47-domination.pdf) for the $Q_{47}$ disclosure).
 
 ## License
 

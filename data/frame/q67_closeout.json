@@ -1,0 +1,81 @@
+{
+  "n": 67,
+  "result": "gamma(Q_67) = i(Q_67) = 35",
+  "witness_independent_size": 35,
+  "orthodox_exclusion": {
+    "n": 67,
+    "k": 34,
+    "orthodox_excluded": true,
+    "primary_non_ee_hits": 0,
+    "independent_non_ee_hits": 0,
+    "ee_moment_candidates": 2,
+    "ee_parity_split_obstructed": [
+      {
+        "dt": 1,
+        "ds": 3,
+        "radii": [
+          28,
+          7
+        ],
+        "comp1_size": 6,
+        "valid_comp1_pairs": 2,
+        "required_3mod4_sum": -30,
+        "even_even_count": 14
+      },
+      {
+        "dt": 3,
+        "ds": 1,
+        "radii": [
+          6,
+          27
+        ],
+        "comp1_size": 6,
+        "valid_comp1_pairs": 2,
+        "required_3mod4_sum": -30,
+        "even_even_count": 14
+      }
+    ],
+    "seconds": 5.254
+  },
+  "source_hashes_verified": 18,
+  "census": {
+    "total_admissible_on_canonical_frames": 1360917,
+    "prop21_excluded": 1042233,
+    "tight_excluded": 1066389,
+    "symmetry_mapped_noncanonical": 16081,
+    "canonical_surviving": 278447
+  },
+  "arith_excluded_roots": 27291,
+  "sat_closed_roots": 251156,
+  "selected_verified_sat_leaves": 320651,
+  "selected_encodings": {
+    "arith-colour-q59": 27291,
+    "colour-q59": 210573,
+    "colour-q59-diagrep": 10,
+    "frame-q59": 110068
+  },
+  "selected_depth_histogram": {
+    "L0": 244757,
+    "L1": 16199,
+    "L2": 1678,
+    "L3": 32,
+    "dL0": 20146,
+    "dL1": 21320,
+    "dL2": 10430,
+    "dL3": 2958,
+    "dL4": 2296,
+    "dL5": 627,
+    "dL6": 208
+  },
+  "selected_cpu_h": 378.82,
+  "selected_solve_h": 257.61,
+  "selected_check_h": 121.2,
+  "all_attempts_cpu_h": 457.33,
+  "all_records": {
+    "ARITH_EXCLUDED": 27291,
+    "UNSAT": 320876,
+    "TIMEOUT": 4013
+  },
+  "rehashed_leaves": 340,
+  "replayed_and_drat_checked_leaves": 40
+}

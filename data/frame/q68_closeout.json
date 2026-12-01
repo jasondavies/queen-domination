@@ -1,0 +1,37 @@
+{
+  "n": 68,
+  "result": "gamma(Q_68) = 35",
+  "witness_file": "data/frame/q68_35.json",
+  "witness_size": 35,
+  "witness_independent": false,
+  "odd_line_monochromatic_moment_excluded": true,
+  "source_hashes_verified": 14,
+  "census": {
+    "total_admissible_on_canonical_frames": 169785,
+    "excluded_corner_cap": 136728,
+    "symmetry_mapped_noncanonical": 190,
+    "canonical_surviving": 32867
+  },
+  "arith_excluded_roots": 0,
+  "sat_closed_roots": 32867,
+  "selected_verified_sat_leaves": 32879,
+  "selected_encodings": {
+    "colour-even": 2950,
+    "colour-even-no-odd-perm": 4,
+    "frame-even": 29925
+  },
+  "selected_depth_histogram": {
+    "L0": 32863,
+    "dL0": 16
+  },
+  "selected_cpu_h": 5.97,
+  "selected_solve_h": 3.8,
+  "selected_check_h": 2.18,
+  "all_attempts_cpu_h": 6.61,
+  "all_records": {
+    "UNSAT": 32879,
+    "TIMEOUT": 12
+  },
+  "rehashed_leaves": 334,
+  "replayed_and_drat_checked_leaves": 28
+}

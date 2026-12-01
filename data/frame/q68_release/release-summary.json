@@ -1,0 +1,58 @@
+{
+  "board": 68,
+  "domination_number": 35,
+  "independent_domination_number": null,
+  "witness_file": "data/frame/q68_35.json",
+  "witness_sha256": "3763d282ec43f0a63098e579d869f4be22a4e5085cebeb3b48903200c18db0b1",
+  "witness_independent": false,
+  "odd_line_monochromatic_excluded": true,
+  "census": {
+    "admissible_on_canonical_frames": 169785,
+    "excluded_corner_cap": 136728,
+    "surviving_on_canonical_frames": 33057,
+    "canonical_representatives": 32867,
+    "arith_excluded_representatives": 0,
+    "sat_representatives": 32867,
+    "symmetry_references": 190
+  },
+  "index": {
+    "file": "proof-index.jsonl.zst",
+    "compressed_bytes": 2390887,
+    "uncompressed_bytes": 7735247,
+    "sha256": "959f4c4b61015235cd592e528417e8937013fa053b5b99de59d9ccfa51f5f142",
+    "total_rows": 33057,
+    "selected_sat_leaves": 32879,
+    "leaves_by_rule": {
+      "colour-even": 2950,
+      "colour-even-no-odd-perm": 4,
+      "frame-even": 29925
+    },
+    "depth_histogram": {
+      "L0": 32863,
+      "dL0": 16
+    }
+  },
+  "recorded_compute": {
+    "selected_solve_cpu_hours": 3.8,
+    "selected_check_cpu_hours": 2.18,
+    "selected_total_cpu_hours": 5.97,
+    "selected_drat_proof_gb": 18.96
+  },
+  "source_hashes": {
+    "cadical": "d5bd1ba36091716fefebea77db9c43a6f3d6ce402f202b2291bafe44d62a65fa",
+    "drat-trim": "890a7f1d66f482265518096a433a07cc949fdfba3595602755a018ca20ce2fdc",
+    "enc.py": "1b1ee48b8432a7442d3ab8fbc56dbd12e3334ed4dafbb3f73b24a16569c14f86",
+    "even_batch.py": "f34aeae69c6a3d0609640612b255ac7433275c2c58ed0a0cf78af93befbd0ab3",
+    "even_census.py": "2e0ad3298b0e2ec5c9464a5af3855afcde86b013136c8b991779a63fa1320ee0",
+    "even_enc_opt.py": "85919c081f33b02ce28823892d9285bd967feef72b673718c351843d009c3687",
+    "even_oddline_moments.py": "bb66dfd81d93bbbfdd04721c012fdb1903c3e3491daea1cd7df5fcd891b6ad5c",
+    "geom.py": "ba0cac1ff5183dd06f4f373786edda1f79d77213cf8ea28c09c1d8338325e692",
+    "hard_test.py": "41a579d0bb102b1f0045d5ec752dd1c20a6fb922f72b8efd1ade468e7c08a7ca",
+    "odd_census.py": "5db6617df5fdd5fd433181da43efae65a10bab72f49c2d1fac07fd27dca1728b",
+    "odd_enc_opt.py": "4f039a580a16c8319eb0444f51348b83c9295e65c714b4a955126bd565fe58ed",
+    "odd_enc_q59.py": "da020b37d0e649714a8f3832cfb3a93adf4ebdacc7a5e5df386c9e38bc55b355",
+    "odd_square_profile.py": "2b269f17429b7834ac0ab9823df117352d994d87dec836916aff5e3cffc7b3ae",
+    "q47_batch.py": "f3cafec2e3c7762ddf3fdf0443113fa9d8f1d73c0b6aedac2fb6bad1726c9b1b",
+    "run_hard.py": "67f9be00bc6b84f029fb7e6f32eefac20b90f147645c3b72280623c3b8a6d50c"
+  }
+}
