@@ -100,7 +100,7 @@
     "theorem": "QueenDom.Q67Orthodox.no_q67_ee_candidate",
     "sha256": "30fca7d72235dafdc9a9fa4900aafa05bd3ed4c7f0d7ca9a098bac2217abe1d2"
   },
-  "q67_orthodox_exclusion_sha256": "522ce4593b24c3a305b5c52759744c472eee518fee7541c9eeff3ad9d5911609",
+  "q67_orthodox_exclusion_sha256": "a19819bb7c7b2344ef3cf6f97fca53c6b0075824938c969c4944963717c88ffa",
   "source_hashes_verified": 17,
   "census": {
     "total_admissible_on_canonical_frames": 1360917,

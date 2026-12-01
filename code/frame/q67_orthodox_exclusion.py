@@ -277,7 +277,7 @@ def build_q67_ee_residual_cnf():
     ee_cands = enumerate_ee_multisets(N)
     assert len(ee_cands) == 2, f"expected 2 EE multiset pairs, got {len(ee_cands)}"
 
-    # Verify exact mirror bijection (a, b) <-> (a, 33 - b) swapping d and -s
+    # Verify exact mirror bijection (a, b) <-> (a, 33 - b) swapping d and s
     c0, c1 = sorted(ee_cands, key=lambda x: (x[0], x[1]))
     dt0, ds0, rad0, d_ms0, s_ms0 = c0
     dt1, ds1, rad1, d_ms1, s_ms1 = c1

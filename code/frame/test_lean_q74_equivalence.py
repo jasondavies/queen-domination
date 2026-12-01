@@ -267,11 +267,18 @@ def main():
                 nsq_lim = None if (args.full or n in small_odd) else args.nonsquare_per_board
                 selected, stats = sample_board_cases(n, True, cases, nsq_lim, rng)
                 if n in large_odd:
-                    assert stats["nonsq"] >= min(args.nonsquare_per_board, len(cases)), stats
-                    assert stats["nonsq_census_pos"] > 0 and stats["nonsq_census_neg"] > 0, stats
-                    if stats["total_nonsq_arith_pos"] > 0:
-                        assert stats["nonsq_arith_pos"] > 0, stats
-                    assert stats["nonsq_arith_neg"] > 0, stats
+                    available_nonsquare = len(cases) - stats["sq"]
+                    expected_nonsquare = (
+                        available_nonsquare
+                        if nsq_lim is None
+                        else min(nsq_lim, available_nonsquare)
+                    )
+                    assert stats["nonsq"] == expected_nonsquare, stats
+                    if expected_nonsquare > 0:
+                        assert stats["nonsq_census_pos"] > 0 and stats["nonsq_census_neg"] > 0, stats
+                        if stats["total_nonsq_arith_pos"] > 0:
+                            assert stats["nonsq_arith_pos"] > 0, stats
+                        assert stats["nonsq_arith_neg"] > 0, stats
                 board_summaries.append(stats)
                 for c, py_tight, py_arith in selected:
                     f.write(f"OC {n} {' '.join(map(str, c))} {1 if py_tight else 0}\n")
@@ -287,11 +294,18 @@ def main():
                 nsq_lim = None if (args.full or n in small_even) else args.nonsquare_per_board
                 selected, stats = sample_board_cases(n, False, cases, nsq_lim, rng)
                 if n in large_even:
-                    assert stats["nonsq"] >= min(args.nonsquare_per_board, len(cases)), stats
-                    assert stats["nonsq_census_pos"] > 0 and stats["nonsq_census_neg"] > 0, stats
-                    if stats["total_nonsq_arith_pos"] > 0:
-                        assert stats["nonsq_arith_pos"] > 0, stats
-                    assert stats["nonsq_arith_neg"] > 0, stats
+                    available_nonsquare = len(cases) - stats["sq"]
+                    expected_nonsquare = (
+                        available_nonsquare
+                        if nsq_lim is None
+                        else min(nsq_lim, available_nonsquare)
+                    )
+                    assert stats["nonsq"] == expected_nonsquare, stats
+                    if expected_nonsquare > 0:
+                        assert stats["nonsq_census_pos"] > 0 and stats["nonsq_census_neg"] > 0, stats
+                        if stats["total_nonsq_arith_pos"] > 0:
+                            assert stats["nonsq_arith_pos"] > 0, stats
+                        assert stats["nonsq_arith_neg"] > 0, stats
                 board_summaries.append(stats)
                 for c, py_tight, py_arith in selected:
                     f.write(f"EC {n} {' '.join(map(str, c))} {1 if py_tight else 0}\n")
