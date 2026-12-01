@@ -1,12 +1,12 @@
-# Queen domination numbers up to n = 70
+# Queen domination numbers up to n = 71
 
-Computer-assisted, DRAT-certified proofs determining the domination and independent domination numbers of the queen's graph $Q_n$ for all previously open boards through **$n = 70$** (leaving **$n = 71$** as the smallest open board):
+Computer-assisted, DRAT-certified proofs determining the domination and independent domination numbers of the queen's graph $Q_n$ for all previously open boards through **$n = 71$** (and all odd boards through **$n = 73$**, leaving **$n = 72$** as the smallest open board and **$n = 75$** as the smallest open odd board):
 
 - **$\gamma(Q_{35}) = i(Q_{35}) = 19$** and certified values through $n = 46$ ([first paper](paper/queen-domination.pdf) · [LaTeX](paper/queen-domination.tex) · [OEIS A075458](https://oeis.org/A075458))
-- **$\gamma(Q_{47}) = i(Q_{47}) = 25$** ([follow-up paper](paper/q47-domination.pdf) · [LaTeX](paper/q47-domination.tex))
-- **$\gamma(Q_{51}) = i(Q_{51}) = 27$**, **$\gamma(Q_{59}) = i(Q_{59}) = 31$**, **$\gamma(Q_{63}) = i(Q_{63}) = 33$**, **$\gamma(Q_{66}) = i(Q_{66}) = 34$**, **$\gamma(Q_{67}) = i(Q_{67}) = 35$**, **$\gamma(Q_{68}) = 35$**, and **$\gamma(Q_{70}) = i(Q_{70}) = 36$** (follow-up computations using optimised frame pipelines)
+- **$\gamma(Q_{47}) = i(Q_{47}) = 25$** ([second paper](paper/q47-domination.pdf) · [LaTeX](paper/q47-domination.tex))
+- **$\gamma(Q_{51}) = i(Q_{51}) = 27$**, **$\gamma(Q_{59}) = i(Q_{59}) = 31$**, **$\gamma(Q_{63}) = i(Q_{63}) = 33$**, **$\gamma(Q_{66}) = i(Q_{66}) = 34$**, **$\gamma(Q_{67}) = i(Q_{67}) = 35$**, **$\gamma(Q_{68}) = 35$**, and **$\gamma(Q_{70}) = i(Q_{70}) = 36$** ([third paper](paper/q70-domination.pdf) · [LaTeX](paper/q70-domination.tex))
 
-Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values including $\gamma(Q_{69}) = 35$ ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions ([dissertation](https://kups.ub.uni-koeln.de/2916/)), and E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), this determines $\gamma(Q_n)$ for every **$n \le 70$**.
+Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions including $\gamma(Q_{71}) = 36$ ([dissertation](https://kups.ub.uni-koeln.de/2916/)), and E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), this determines $\gamma(Q_n)$ for every **$n \le 71$** (and every odd **$n \le 73$**).
 
 ## Summary of certified results
 
@@ -124,7 +124,7 @@ All boards use the **frame method**: split any hypothetical dominating set by th
 
 ### Top-level layout
 
-- `paper/`: Manuscripts and LaTeX sources (`queen-domination.{pdf,tex}`, `q47-domination.{pdf,tex}`).
+- `paper/`: Manuscripts and LaTeX sources (`queen-domination.{pdf,tex}`, `q47-domination.{pdf,tex}`, `q70-domination.{pdf,tex}`).
 - `code/frame/`: Frame-method enumerators, SAT encoders, batch/Modal drivers, closeout auditors, soundness tests, release builders, and standalone replay verifiers (`replay_q{47,51,59,63,66,67,68,70}_archive.py`). Original $Q_{35}$ `enc.py`/`geom.py` match [revision bc37cb0](https://github.com/jasondavies/queen-domination/tree/bc37cb0a1c0d1f70ba93fe1c6c7eb04d6773e25e/code/frame) and [SHA256SUMS_code_n35run.txt](data/frame/SHA256SUMS_code_n35run.txt); `PROOFS.md` holds the frame proof notes.
 - `code/xcheck35/`: Independent Kissat cross-check for $Q_{35}$.
 - `code/`: Two-stage line-relaxation C/Python pipeline for $Q_{26}/Q_{28}$ (`stage1.c`, `stage1_v.c`, `place.c`, `sat_place.py`, `refcheck.py`, `cert_stage1.py`, `certify_all.py`, `check_upper.py`), plus Modal drivers (`modal_q{47,51,59,63,67}_frame.py`).

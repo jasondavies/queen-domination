@@ -1,0 +1,893 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Certified queen domination numbers up to n = 71},pdfauthor={Jason Davies}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\title{Certified queen domination numbers up to $n=71$}
+\author{Jason Davies}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the domination number of the queen's graph $Q_n$ for seven
+previously open boards:
+$\gamma(Q_{51})=i(Q_{51})=27$,
+$\gamma(Q_{59})=i(Q_{59})=31$,
+$\gamma(Q_{63})=i(Q_{63})=33$,
+$\gamma(Q_{66})=i(Q_{66})=34$,
+$\gamma(Q_{67})=i(Q_{67})=35$,
+$\gamma(Q_{68})=35$, and
+$\gamma(Q_{70})=i(Q_{70})=36$.
+Combined with previously established values, this completes the
+determination of $\gamma(Q_n)$ for all $n\le 71$ and all odd $n\le 73$,
+leaving $Q_{72}$ as the smallest open board and $Q_{75}$ as the smallest
+open odd board.
+Each lower bound is certified by an exhaustive frame reduction combining
+four ingredients:
+(i) a corner-capacity refinement of the exterior-queen bound using
+distinct missing diagonals;
+(ii) global arithmetic exclusion of orthodox covers on odd boards via
+two independent diagonal-moment enumerators, supplemented at $Q_{67}$ by
+an exact parity-split sum obstruction that closes two mirror-symmetric
+even-axis moment candidates without SAT, together with an analogous
+odd-line monochromatic moment exclusion for even boards;
+(iii) arithmetic colour-perimeter elimination, forced corner-waste
+bounds, colour-split square profiles, box-diagonal splitting, and
+diagonal-repeat cardinality bounds; and
+(iv) DRAT-verified SAT refutations totalling 964,174 leaves across
+938.47 selected CPU-hours (2.50\,TB of proofs checked and discarded),
+packaged as 70.13\,MB of portable, independently replayable proof
+indices.
+\end{abstract}
+
+\section{Main results and prior work}\label{sec:main}
+The vertices of the queen's graph $Q_n$ are the squares of the
+$n\times n$ board, with two squares adjacent when they share a row,
+column, or diagonal. Write $\gamma(Q_n)$ for the domination number of
+$Q_n$ and $i(Q_n)$ for the independent domination number, the minimum
+size of a dominating set whose queens are pairwise nonattacking.
+Coordinates are zero-based pairs $(x,y)\in\{0,\ldots,n-1\}^2$ denoting
+(column, row).
+
+\begin{theorem}\label{thm:main}
+The domination and independent domination numbers at orders
+$51,59,63,66,67,68$ and $70$ are
+\begin{align*}
+\gamma(Q_{51})&=i(Q_{51})=27, &
+\gamma(Q_{59})&=i(Q_{59})=31, &
+\gamma(Q_{63})&=i(Q_{63})=33, &
+\gamma(Q_{67})&=i(Q_{67})=35, \\
+\gamma(Q_{66})&=i(Q_{66})=34, &
+\gamma(Q_{68})&=35, &
+\gamma(Q_{70})&=i(Q_{70})=36.
+\end{align*}
+\end{theorem}
+
+\begin{corollary}\label{cor:upto71}
+The domination number $\gamma(Q_n)$ is determined for every $n\le 71$
+and every odd $n\le 73$. The smallest open board is $Q_{72}$, and the
+smallest open odd board is $Q_{75}$.
+\end{corollary}
+
+The general lower bound $\gamma(Q_n)\ge\lceil n/2\rceil$ holds for all
+$n\notin\{3,11\}$ \cite{FW,Weakley2002}, while constructions establish
+$\gamma(Q_n)=\lceil n/2\rceil$ for many odd boards, including all
+$n\equiv 1\pmod 4$ in the range considered here as well as $n=43,55,71$
+\cite{OW,Neuhaus,NeuhausSol}. In \cite{Davies}, the open odd boards
+below 120 were noted to be $47,51,59,63,67,75,79,87,95,103,111$ and
+$119$. For even boards, DRAT-certified frame proofs were established
+through $Q_{38}$ by Rostami \cite{HC}, for $Q_{40}$--$Q_{46}$ in
+\cite{Davies} (confirming uncertified integer-programming claims of
+Neuhaus \cite{Neuhaus}), for $Q_{48}$ by \DJ uki\'c \cite{Djukic}, and
+for $Q_{50}$--$Q_{64}$ by Chan \cite{Chan}. Our previous paper
+\cite{Davies47} resolved $Q_{47}$. Theorem~\ref{thm:main} closes all
+four remaining open odd boards below 75 together with the three even
+boards $Q_{66},Q_{68},Q_{70}$, yielding Corollary~\ref{cor:upto71}.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Board & Result & Admissible & Canonical & Arith.\ excl. & SAT leaves & Depth & CPU (h) & Index \\
+\midrule
+$Q_{51}$ & $\gamma=i=27$ & 497,201   & 107,902 & 0      & 135,652 & $L_5$   & 130.80 & 9.82\,MB \\
+$Q_{59}$ & $\gamma=i=31$ & 849,031   & 178,255 & 17,104 & 198,678 & $dL_5$  & 178.81 & 14.45\,MB \\
+$Q_{63}$ & $\gamma=i=33$ & 1,082,432 & 224,181 & 21,828 & 249,102 & $dL_5$  & 238.46 & 18.11\,MB \\
+$Q_{66}$ & $\gamma=i=34$ & 151,793   & 29,412  & 17,265 & 12,162  & $dL_0$  & 2.54   & 0.91\,MB \\
+$Q_{67}$ & $\gamma=i=35$ & 1,360,917 & 278,447 & 27,291 & 320,651 & $dL_6$  & 378.82 & 23.31\,MB \\
+$Q_{68}$ & $\gamma=35$   & 169,785   & 32,867  & 0      & 32,879  & $dL_0$  & 5.97   & 2.39\,MB \\
+$Q_{70}$ & $\gamma=i=36$ & 188,802   & 36,290  & 21,255 & 15,050  & $dL_0$  & 3.07   & 1.13\,MB \\
+\midrule
+Total    & 7 boards      & 4,299,961 & 887,354 & 104,743 & 964,174 & ---    & 938.47 & 70.13\,MB \\
+\bottomrule
+\end{tabular}
+\caption{Overview of the seven certified proofs. Admissible counts
+8-tuples on canonical frame rectangles; Canonical gives full 8-parameter
+representatives after corner-capacity filtering and symmetry; Arith.\
+excl.\ counts roots closed with zero SAT calls; Depth is maximum cube
+depth in the selected minimal partition; CPU is selected solve plus
+DRAT-check CPU-hours; Index is the zstd-compressed proof index size.}
+\label{tab:overview}
+\end{table}
+
+\paragraph{Upper bounds.}
+Explicit dominating sets establishing the upper bounds in
+Theorem~\ref{thm:main} are given in full in Appendix~\ref{app:witnesses}
+and stored as JSON files in the repository \cite{software}. All seven
+placements are monochromatic (every queen has $x+y$ even):
+\begin{itemize}
+\item On $Q_{51},Q_{59},Q_{63}$ and $Q_{67}$, each witness is a
+centrally symmetric independent dominating set of size $k+1=(n+3)/2$
+containing the center square $((n-1)/2,(n-1)/2)$. For $Q_{63}$ and
+$Q_{67}$, the remaining $(n+1)/2$ queens form a permutation of the even
+rows and columns $\{0,2,\ldots,n-1\}^2$. For $Q_{51}$ and $Q_{59}$,
+all but one symmetric pair lie on odd coordinates.
+\item On $Q_{66}$ and $Q_{70}$, each witness is an independent
+dominating set of size $n/2+1$ consisting of $n/2$ queens forming a
+permutation of $\{0,2,\ldots,n-2\}^2$ together with the corner
+$(n-1,n-1)$.
+\item On $Q_{68}$, the witness consists of 34 queens forming a
+permutation of $\{0,2,\ldots,66\}^2$ together with $(67,67)$. It
+occupies 35 distinct rows, 35 distinct columns, 35 distinct difference
+diagonals, and 34 distinct sum diagonals, proving $\gamma(Q_{68})\le 35$
+(whether $i(Q_{68})=35$ remains open).
+\end{itemize}
+Once the lower bounds $\gamma(Q_n)\ge k+1$ are proved,
+$k+1\le\gamma(Q_n)\le i(Q_n)\le k+1$ completes Theorem~\ref{thm:main}
+for all boards except $Q_{68}$, where it gives $\gamma(Q_{68})=35$.
+
+\section{Corner-capacity census bounds}\label{sec:census}
+Let $k=\lceil n/2\rceil$, so $n=2k-1$ for odd boards and $n=2k$ for
+even boards, and suppose $k$ queens dominate $Q_n$. Define the frame
+$[a,b]\times[c,d]$ by the extreme empty columns $a,b$ and extreme empty
+rows $c,d$, with exterior margins
+$(m_l,m_r,m_b,m_t)=(a,n-1-b,c,n-1-d)$, total margin
+$M=m_l+m_r+m_b+m_t$, and spans $w=b-a$, $h=d-c$. Let
+$(\delta_R,\delta_C,\delta_T,\delta_S)$ be the four line-family
+deficits, where $\delta_L=k-|L|$ is the shortfall in distinct occupied
+lines of family $L\in\{R,C,T,S\}$. Every square $(x,y)$ on an empty row
+and empty column is a \emph{target} requiring a diagonal attack.
+
+Put $\sigma=\delta_R+\delta_C+\delta_T+\delta_S$ and
+$c_n=4\ind{n\text{ odd}}+2\ind{n\text{ even}}$.
+As in \cite{Davies,Davies47}, counting diagonal incidences on the full
+frame perimeter, the vertical sides (when $w\ge h$), and the horizontal
+sides (when $h\ge w$) gives the total wastes
+\begin{align}
+W_F &= 2(c_n-\sigma), \label{eq:WF}\\
+W_V &= (c_n-2)-\delta_T-\delta_S-2\delta_R+(u_0+v_0)\ind{w=h}
+       \qquad (w\ge h), \label{eq:WV}\\
+W_H &= (c_n-2)-\delta_T-\delta_S-2\delta_C+(u_0+v_0)\ind{w=h}
+       \qquad (h\ge w), \label{eq:WH}
+\end{align}
+where $u_0=\ind{\mathrm{oT}[c-a]}$ and $v_0=\ind{\mathrm{oS}[a+d]}$
+indicate whether the two corner-to-corner diagonals of a square frame
+are occupied. In particular $\sigma\le c_n$ (so $\sigma\le 4$ for odd
+$n$ and $\sigma\le 2$ for even $n$).
+
+Proposition~2.1 of \cite{Davies47} bounded the number $L$ of exterior
+queens (those with $x\notin[a,b]$ and $y\notin[c,d]$) directly via the
+total deficit. The next proposition strengthens this by separating
+distinct missing diagonals from diagonal repetitions and accounting for
+the dimensions of the four exterior corner rectangles.
+
+\begin{proposition}\label{prop:cornercap}
+Let $D_{\mathrm{miss}}$ be the number of distinct occupied diagonals
+that do not meet the frame $[a,b]\times[c,d]$. Then
+\begin{equation}\label{eq:dmiss}
+\begin{aligned}
+D_{\mathrm{miss}}\le D_{\max}:=\min\Bigl(&c_n-\sigma,\;
+  \bigl[(c_n-2)-\delta_T-\delta_S-2\delta_R+2\ind{w=h}\bigr]_{w\ge h},\\
+  &\bigl[(c_n-2)-\delta_T-\delta_S-2\delta_C+2\ind{w=h}\bigr]_{h\ge w}\Bigr),
+\end{aligned}
+\end{equation}
+where each bracketed term is included only when its subscript holds.
+For integers $a,b,d,r\ge 0$, set $d'=\min(d,a+b-1)$ and $m=\min(a,b)$,
+and define the corner capacity
+\[
+\operatorname{cap}(a,b,d,r):=
+\begin{cases}
+0 & \text{if } a=0,\; b=0,\text{ or } d=0,\\
+\min\bigl(d'+\min(r,\,d'(m-1)),\;a+\delta_C,\;b+\delta_R,\;ab\bigr)
+  & \text{otherwise.}
+\end{cases}
+\]
+Then $M-k\le L_{\max}$, where $L_{\max}$ is
+the maximum of
+\[
+\operatorname{cap}(m_l,m_b,d_{\mathrm{BL}},r_S)
++\operatorname{cap}(m_r,m_t,d_{\mathrm{TR}},\delta_S-r_S)
++\operatorname{cap}(m_r,m_b,d_{\mathrm{BR}},r_T)
++\operatorname{cap}(m_l,m_t,d_{\mathrm{TL}},\delta_T-r_T)
+\]
+over all nonnegative integers satisfying
+$d_{\mathrm{BL}}+d_{\mathrm{TR}}+d_{\mathrm{BR}}+d_{\mathrm{TL}}\le D_{\max}$,
+$0\le r_S\le\delta_S$, and $0\le r_T\le\delta_T$.
+\end{proposition}
+\begin{proof}
+Each distinct occupied diagonal missing the frame contributes $2$ to
+$W_F$ (as both of its perimeter hit capacities are unused) and $1$ to
+$W_V$ when $w\ge h$ (and $1$ to $W_H$ when $h\ge w$). Since
+$u_0+v_0\le 2$, equations~\eqref{eq:WF}--\eqref{eq:WH} immediately
+yield~\eqref{eq:dmiss}.
+
+Every exterior queen lies in one of the four corner rectangles
+$\mathrm{BL}=[0,m_l)\times[0,m_b)$, $\mathrm{TR}=(b,n)\times(d,n)$,
+$\mathrm{BR}=(b,n)\times[0,m_b)$, and $\mathrm{TL}=[0,m_l)\times(d,n)$.
+Every square in $\mathrm{BL}$ has $x+y<a+c$, and every square in
+$\mathrm{TR}$ has $x+y>b+d$, so the sum diagonal of any queen in
+$\mathrm{BL}\cup\mathrm{TR}$ misses the frame, and the sum diagonals
+meeting $\mathrm{BL}$ are disjoint from those meeting $\mathrm{TR}$.
+Similarly, the difference diagonal of any queen in
+$\mathrm{BR}\cup\mathrm{TL}$ misses the frame, with disjoint sets of
+difference diagonals for $\mathrm{BR}$ and $\mathrm{TL}$.
+Let $d_{\mathrm{BL}},d_{\mathrm{TR}},d_{\mathrm{BR}},d_{\mathrm{TL}}$
+be the numbers of distinct missing sum or difference diagonals occupied
+in these four corners; their sum is at most $D_{\mathrm{miss}}\le D_{\max}$.
+
+Fix a corner of dimensions $a\times b$ assigned $d$ distinct missing
+diagonals of family $F\in\{S,T\}$ and at most $r$ diagonal repetitions
+(excess queens beyond one per occupied diagonal of family $F$). An
+$a\times b$ grid meets only $a+b-1$ diagonals of family $F$, so at most
+$d'=\min(d,a+b-1)$ diagonals can carry queens in the corner. Each such
+diagonal meets the corner in at most $\min(a,b)$ squares, so it can host
+at most $\min(a,b)-1$ excess queens; summing over the $d'$ diagonals
+and bounding by $r$ gives at most $d'+\min(r,d'(\min(a,b)-1))$ queens.
+Independently, the $a$ exterior columns of the corner can host at most
+$a+\delta_C$ queens (since total column repetitions across the whole
+board equal $\delta_C$), the $b$ exterior rows host at most
+$b+\delta_R$ queens, and the corner has only $ab$ squares. Taking the
+minimum proves that the corner holds at most
+$\operatorname{cap}(a,b,d,r)$ queens. Because $\mathrm{BL}$ and
+$\mathrm{TR}$ use disjoint sum diagonals, their sum-diagonal repetition
+counts sum to at most $\delta_S$; similarly $\mathrm{BR}$ and
+$\mathrm{TL}$ share the budget $\delta_T$. Thus $L\le L_{\max}$.
+Finally, all $M$ exterior rows and columns are occupied, and each queen
+lies in at most one exterior row and one exterior column, with only the
+$L$ exterior queens counted twice; hence $M\le k+L\le k+L_{\max}$.
+\end{proof}
+
+Proposition~\ref{prop:cornercap} is especially effective when a corner
+has width or height $1$ (where $\min(a,b)-1=0$ forbids diagonal repeats
+inside that corner) or when $\delta_T+\delta_S>0$ (which shrinks
+$D_{\max}$ below the Proposition~2.1 bound of \cite{Davies47}).
+In addition, rather than reducing only the four frame margins modulo the
+dihedral group $D_4$ of board symmetries, we canonicalise the full
+8-tuple $(m_l,m_r,m_b,m_t,\delta_R,\delta_C,\delta_T,\delta_S)$
+upfront, taking its lexicographically least image under all eight board
+symmetries. Transforming a dominating set transforms its frame and
+permutes its four deficits, so every noncanonical survivor reduces as a
+whole root to its canonical representative. Table~\ref{tab:census}
+records the resulting reductions across all seven boards.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Board & Admissible & Prop.~2.1 \cite{Davies47} & Prop.~\ref{prop:cornercap} & Extra cut & Sym.\ refs & Canonical \\
+\midrule
+$Q_{51}$ & 497,201   & 369,337   & 381,385   & 12,048 & 7,914  & 107,902 \\
+$Q_{59}$ & 849,031   & 641,849   & 659,256   & 17,407 & 11,520 & 178,255 \\
+$Q_{63}$ & 1,082,432 & 823,954   & 844,561   & 20,607 & 13,690 & 224,181 \\
+$Q_{67}$ & 1,360,917 & 1,042,233 & 1,066,389 & 24,156 & 16,081 & 278,447 \\
+\midrule
+$Q_{66}$ & 151,793   & ---       & 122,210   & ---    & 171    & 29,412 \\
+$Q_{68}$ & 169,785   & ---       & 136,728   & ---    & 190    & 32,867 \\
+$Q_{70}$ & 188,802   & ---       & 152,322   & ---    & 190    & 36,290 \\
+\bottomrule
+\end{tabular}
+\caption{Census reductions on canonical frame rectangles (\file{odd_census.py}
+and \file{even_census.py}). On odd boards, Proposition~\ref{prop:cornercap}
+removes an additional 12,048--24,156 cases beyond Proposition~2.1 of
+\cite{Davies47}; on even boards it removes 80.5\%--80.7\% of all
+admissible 8-tuples.}
+\label{tab:census}
+\end{table}
+
+\section{Global orthodox exclusion and the \texorpdfstring{$Q_{67}$}{Q67} parity-split obstruction}\label{sec:orthodox}
+Following Neuhaus \cite{Neuhaus} and \cite{Davies47}, a dominating set
+of $k=2m$ queens on $Q_{4m-1}$ is \emph{orthodox} if it occupies all
+$2m$ even rows or all $2m-1$ odd rows, and likewise all $2m$ even
+columns or all $2m-1$ odd columns. Up to transposition, every orthodox
+$2m$-queen cover falls into one of six exhaustive profiles:
+\begin{enumerate}
+\item $\mathrm{EE}$: all $2m$ even rows and all $2m$ even columns
+($\delta_R=\delta_C=0$, $\delta_T+\delta_S\le 4$);
+\item $\mathrm{EO}_0$: all $2m$ even rows and all $2m-1$ odd columns
+($\delta_R=0$, $\delta_C=1$, $\delta_T+\delta_S\le 3$);
+\item $\mathrm{EO}_1$: all $2m$ even rows, all $2m-1$ odd columns, and
+one even column ($\delta_R=\delta_C=0$, $\delta_T+\delta_S\le 4$);
+\item $\mathrm{OO}_0$: all $2m-1$ odd rows and all $2m-1$ odd columns
+($\delta_R=\delta_C=1$, $\delta_T+\delta_S\le 2$);
+\item $\mathrm{OO}_1$: all $2m-1$ odd rows, all $2m-1$ odd columns, and
+one even column ($\delta_R=1$, $\delta_C=0$, $\delta_T+\delta_S\le 3$);
+\item $\mathrm{OO}_2$: all $2m-1$ odd rows, all $2m-1$ odd columns, one
+even row, and one even column ($\delta_R=\delta_C=0$,
+$\delta_T+\delta_S\le 4$).
+\end{enumerate}
+
+In \cite{Davies47}, orthodox profiles were eliminated only inside
+terminal branches after SAT search reached forced line occupancies.
+Here we instead eliminate all six profiles \emph{globally before SAT}
+using exact first and second diagonal-moment identities, generalising
+Sections~4--5 of \cite{Davies47} to arbitrary $n=4m-1$.
+
+For each profile, two separately written Python enumerators check all
+admissible deficit pairs $(\delta_T,\delta_S)$:
+\begin{itemize}
+\item \file{odd_orthodox_moments.py} (primary): branches on the least
+omitted difference magnitude in each residue class for the nested
+neighbourhoods of $\mathrm{EE}$, $\mathrm{EO}_0$, and $\mathrm{OO}_0$,
+and uses the bipartite residue-parity decomposition (Lemma~5.2 of
+\cite{Davies47}) for $\mathrm{EO}_1$, $\mathrm{OO}_1$, and
+$\mathrm{OO}_2$ (where Lemma~2.2 of \cite{Davies47} forces any
+exceptional even-line queen into the mandatory square colour).
+\item \file{check_q51_orthodox_independent.py} (independent): starts
+instead from omitted \emph{sums} and computes closure unions of
+difference neighbourhoods directly on the target grid, verifying the
+same necessary moment identities independently of the prefix order.
+\end{itemize}
+As a positive control, both enumerators recover the known orthodox
+covers on $Q_{43}$ (Neuhaus's $\mathrm{EE}$ 22-cover) and $Q_{55}$ (an
+$\mathrm{EE}$ 28-cover), and find 0 hits across all six profiles on
+$Q_{47}$ in under 1\,s.
+
+\begin{proposition}\label{prop:ortho_enum}
+Both independent moment enumerators establish:
+\begin{enumerate}
+\item For $n\in\{51,59,63\}$, all six orthodox profiles admit zero
+moment-compatible diagonal multiset pairs (verified in $0.7\text{--}2.3\,\mathrm{s}$
+per board).
+\item For $n=67$, the five profiles $\mathrm{EO}_0$, $\mathrm{EO}_1$,
+$\mathrm{OO}_0$, $\mathrm{OO}_1$, $\mathrm{OO}_2$ admit zero
+moment-compatible keys, while $\mathrm{EE}$ admits exactly two
+moment-compatible multiset pairs: one with $(\delta_T,\delta_S)=(1,3)$
+and its mirror with $(\delta_T,\delta_S)=(3,1)$ (verified in $5.3\,\mathrm{s}$).
+\end{enumerate}
+\end{proposition}
+
+At $n=67$, first and second diagonal moments alone leave two mirror
+$\mathrm{EE}$ candidates, making $Q_{67}$ the first odd board in this
+series where global orthodox exclusion requires a further arithmetic
+argument. A short parity-split sum check eliminates both candidates
+completely.
+
+\begin{proposition}\label{prop:q67_ee}
+The board $Q_{67}$ admits no $\mathrm{EE}$ orthodox 34-queen cover.
+\end{proposition}
+\begin{proof}
+In an $\mathrm{EE}$ cover of $Q_{67}$, write the 34 queens as
+$(2a_i,2b_i)$ where $\{a_i\}_{i=1}^{34}=\{b_i\}_{i=1}^{34}=\{0,1,\ldots,33\}$,
+and set $d_i=a_i-b_i$ and $s_i=a_i+b_i-33$. The involution
+$(a,b)\mapsto(a,33-b)$ preserves the set of even-line permutations and
+exchanges $d_i$ with $-s_i$ (and hence $(\delta_T,\delta_S)$ with
+$(\delta_S,\delta_T)$). It therefore suffices to refute the unique
+moment-compatible multiset pair $(D_{\mathrm{ms}},S_{\mathrm{ms}})$
+returned by Proposition~\ref{prop:ortho_enum} for
+$(\delta_T,\delta_S)=(1,3)$:
+\begin{align*}
+D_{\mathrm{ms}} &= \{-26,-24,\ldots,-2,0,0,2,\ldots,24,26\}
+                   \;\cup\;\{-5,-3,-1,1,3,5\},\\
+S_{\mathrm{ms}} &= \{-25,-23,\ldots,-17,-17,\ldots,-1,1,\ldots,17,17,\ldots,23,25\}
+                   \;\cup\;\{-4,-2,0,0,2,4\},
+\end{align*}
+where the repeated entries are $0$ in $D_{\mathrm{ms}}$ (deficit $1$)
+and $-17,0,17$ in $S_{\mathrm{ms}}$ (deficit $3$).
+
+For every queen $i$, $d_i+s_i=2a_i-33$ is odd, so $d_i$ and $s_i$ have
+opposite parity. Consequently, the six queens $I_1$ carrying the six
+odd entries $\{-5,-3,-1,1,3,5\}$ of $D_{\mathrm{ms}}$ must carry
+precisely the six even entries $\{-4,-2,0,0,2,4\}$ of $S_{\mathrm{ms}}$.
+Since $a_i=(33+s_i+d_i)/2$ and $b_i=(33+s_i-d_i)/2$, every queen
+$i\in I_1$ satisfies
+\[
+a_i,\;b_i \;\le\; \frac{33+4+5}{2} = 21.
+\]
+Let $A_1=\{a_i:i\in I_1\}$ and $B_1=\{b_i:i\in I_1\}$. Every even
+integer in $A_1$ or $B_1$ is at most $20$.
+
+Every remaining queen $i\notin I_1$ has $d_i=a_i-b_i$ even, so
+$a_i\equiv b_i\pmod 2$. If $a_i,b_i$ are both even then
+$s_i=a_i+b_i-33\equiv 3\pmod 4$, whereas if $a_i,b_i$ are both odd then
+$s_i\equiv 1\pmod 4$. The odd entries of $S_{\mathrm{ms}}$ contain
+exactly 14 elements congruent to $3\pmod 4$, namely
+\[
+\{-25,-21,-17,-17,-13,-9,-5,-1,3,7,11,15,19,23\},
+\]
+whose sum is $-30$. Hence exactly 14 queens outside $I_1$ have
+$a_i,b_i$ both even. Since $\{0,2,\ldots,32\}$ has 17 elements with sum
+$272$, the sets $A_1\cap 2\mathbb{Z}$ and $B_1\cap 2\mathbb{Z}$ each
+consist of $17-14=3$ distinct even integers at most $20$. Therefore
+\[
+\sum_{a\in A_1\cap 2\mathbb{Z}} a \;\le\; 16+18+20 = 54,
+\qquad
+\sum_{b\in B_1\cap 2\mathbb{Z}} b \;\le\; 16+18+20 = 54.
+\]
+Summing $s_i=a_i+b_i-33$ over the 14 even--even queens outside $I_1$
+then gives
+\[
+\sum_{\substack{i\notin I_1\\ a_i,b_i\text{ even}}} s_i
+= \Bigl(272-\sum_{a\in A_1\cap 2\mathbb{Z}} a\Bigr)
+ +\Bigl(272-\sum_{b\in B_1\cap 2\mathbb{Z}} b\Bigr) - 14\cdot 33
+\;\ge\; 544 - 108 - 462 = -26 > -30,
+\]
+a contradiction. (Exhaustively checking all matchings on the 6-queen
+subproblem in \file{q67_orthodox_exclusion.py} leaves only one
+transpose pair, $A_1=\{14,\ldots,19\}$ and
+$B_1=\{13,14,16,17,19,20\}$, which forces the tighter exact sum
+$-16\ne -30$.)
+\end{proof}
+
+\begin{corollary}\label{cor:nonortho}
+For $n\in\{51,59,63,67\}$, no orthodox $(n+1)/2$-queen cover of $Q_n$
+exists. Consequently, by Theorem~2.3 of \cite{Davies47}, every
+$(n+1)/2$-queen cover has colour class sizes $(m-1,m+1)$ or $(m,m)$,
+and has equal colour split $(m,m)$ whenever $\delta_R+\delta_C>2$ or
+$\delta_R+\delta_C=2$ with $\delta_R\ne\delta_C$, uniformly across all
+frames including the orthodox-capable frames with
+$(m_l,m_r),(m_b,m_t)\in\{(0,0),(0,2),(2,0),(1,1)\}$.
+\end{corollary}
+
+\section{Odd-line monochromatic exclusion on even boards}\label{sec:even_moments}
+For the even boards $Q_{66},Q_{68},Q_{70}$ ($k=n/2$), our SAT proofs
+make \emph{no} global orthodox assumption. Nevertheless, in the square
+frame with margins $(0,1,0,1)$ and $\delta_R=\delta_C=0$, the branch
+where both box diagonals are occupied (\texttt{d11}) stalls in SAT for
+the four or five cases $(0,1,0,1,0,0,\delta_T,\delta_S)$ with
+$\delta_T+\delta_S\le 2$ because of near-covers occupying all $k$ odd
+rows and all $k$ odd columns, the exact configuration of Weakley's
+monochromatic 15-queen cover of $Q_{30}$ \cite{Weakley2022}.
+
+\begin{proposition}\label{prop:even_oddline}
+Let $n=2k\ge 4$ be even. Suppose $k$ queens dominate $Q_n$ and occupy
+all $k$ odd rows and all $k$ odd columns ($\mathrm{oR}=\mathrm{oC}=\{1,3,\ldots,n-1\}$).
+Write $t_i=y_i-x_i$ and $s_i=x_i+y_i$ for each queen $(x_i,y_i)$. Then:
+\begin{enumerate}
+\item Every queen has $t_i$ and $s_i$ even, with exact moments
+\begin{equation}\label{eq:even_moments}
+\sum_{i=1}^k t_i = 0, \qquad
+\sum_{i=1}^k s_i = 2k^2, \qquad
+\sum_{i=1}^k (t_i^2+s_i^2) = \frac{4}{3}\,k(4k^2-1).
+\end{equation}
+\item There exist integers $m_0\equiv 0\pmod 4$ and
+$m_2\equiv 2\pmod 4$ such that the multisets $\{t_i\}$ and $\{s_i\}$
+contain all even integers in the forced sets
+\begin{align*}
+T_{\mathrm{req}}(m_0,m_2) &= \{t\in 2\mathbb{Z} :
+  (t\equiv 0\pmod 4,\;|t|<m_0)\;\text{or}\;(t\equiv 2\pmod 4,\;|t|<m_2)\},\\
+S_{\mathrm{req}}(m_0,m_2) &= \{s\in 2\mathbb{Z} :
+  (s\equiv 0\pmod 4,\;m_0\le s\le 2n-4-m_0)\\
+  &\qquad\qquad\text{or}\;(s\equiv 2\pmod 4,\;m_2\le s\le 2n-4-m_2)\},
+\end{align*}
+leaving $r_T=k-|T_{\mathrm{req}}|\ge 0$ and
+$r_S=k-|S_{\mathrm{req}}|\ge 0$ remainder diagonals with
+$r_T+r_S\le 2$.
+\item For $n\in\{66,68,70\}$, zero choices of $(m_0,m_2)$ and remainder
+multisets satisfy~\eqref{eq:even_moments}. Hence no $k$-queen cover of
+$Q_{66},Q_{68}$ or $Q_{70}$ occupies $\mathrm{oR}=\mathrm{oC}=\{1,3,\ldots,n-1\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $\mathrm{oR}=\mathrm{oC}=\{1,3,\ldots,2k-1\}$ has size $k$, the
+queens form a bijection on $\{1,3,\ldots,2k-1\}$. Thus $x_i,y_i$ are
+both odd, $t_i=y_i-x_i$ and $s_i=x_i+y_i$ are both even, and
+$\sum t_i=\sum y_i-\sum x_i=0$,
+$\sum s_i=2\sum_{j=0}^{k-1}(2j+1)=2k^2$.
+Using $t_i^2+s_i^2=2(x_i^2+y_i^2)$, we obtain
+$\sum(t_i^2+s_i^2)=4\sum_{j=0}^{k-1}(2j+1)^2=\frac{4}{3}k(4k^2-1)$.
+
+The targets are the $k^2$ even--even squares
+$(x,y)\in\{0,2,\ldots,n-2\}^2$, whose diagonal values satisfy
+$t=y-x\equiv x+y=s\pmod 4$ and $|t|\le s\le 2n-4-|t|$.
+For each residue class $r\in\{0,2\}$ modulo $4$, let $m_r$ be the least
+magnitude $|t|$ at which some target difference $t\equiv r\pmod 4$ is
+omitted by the queens (or $4$ beyond the maximum target magnitude of
+that class if none is omitted). Then every target difference in class
+$r$ with $|t|<m_r$ is present, and every target $(x,y)$ on the omitted
+difference $\pm m_r$ must be covered by its sum diagonal $s$, forcing
+all $s\equiv r\pmod 4$ with $m_r\le s\le 2n-4-m_r$.
+Direct counting of these two intervals gives
+$|T_{\mathrm{req}}|+|S_{\mathrm{req}}|\ge 2k-2$ whenever both sizes
+are at most $k$, so $r_T+r_S\le 2$.
+
+Both the primary enumerator and an independent brute-force enumerator
+in \file{even_oddline_moments.py} (and \file{even_monochromatic_moments.py}
+for $Q_{66}$) test every $(m_0,m_2)$ and every completion of size at
+most $2$ in under $0.05\,\mathrm{s}$ per board, finding zero compatible
+keys for $Q_{66},Q_{68},Q_{70}$ (while recovering the unique key at
+every known monochromatic odd-line board $Q_4,Q_6,Q_{10},Q_{12},Q_{18},Q_{30}$,
+and finding additional moment hits at $n=38,40,54$ among $n\le 70$).
+\end{proof}
+
+By Proposition~\ref{prop:even_oddline}, adjoining the single
+$2k$-literal clause
+\[
+\bigvee_{j=0}^{k-1} \bigl(\neg\mathrm{oR}_{2j+1}\;\vee\;\neg\mathrm{oC}_{2j+1}\bigr)
+\]
+to the SAT encoding for $Q_{66},Q_{68},Q_{70}$ is sound. On the four or
+five stalled $(0,1,0,1,0,0,\delta_T,\delta_S)$ \texttt{d11} leaves,
+this single clause reduces solve times from timeout to
+$0.10\text{--}6.56\,\mathrm{s}$ each.
+
+\section{Arithmetic colour-perimeter elimination and SAT encodings}\label{sec:enc}
+Two solver pipelines were used across the seven boards. The first
+($Q_{51}$, \file{odd_enc_opt.py}) improved on \cite{Davies47} using
+2D product at-most-one encodings, uniform colour-perimeter totalizers,
+and the global orthodox exclusion of Corollary~\ref{cor:nonortho}.
+Four further mathematical and encoding improvements were then introduced
+for $Q_{59},Q_{63},Q_{67}$ (\file{odd_enc_q59.py} and
+\file{odd_diag_repeats.py}) and adapted to even boards $Q_{66},Q_{68},Q_{70}$
+(\file{even_enc_opt.py}).
+
+\paragraph{1. Sound \texttt{atmost}-only base counters.}
+For each line family $L\in\{R,C,T,S\}$, a cover with exact deficit
+$\delta_L$ occupies $k-\delta_L$ lines and in particular satisfies
+$|L|\le k-\delta_L$. Replacing the exact equality cardinality counters
+of \cite{Davies} with upper-bound-only \texttt{ITotalizer} counters
+$\operatorname{atmost}(\mathrm{oL},k-\delta_L)$ (and 2D product AMO
+whenever $\delta_L=0$, plus a single queen-count constraint when all
+four deficits are positive) relaxes the formula while remaining sound:
+any refutation of the relaxed formula refutes the exact deficit class,
+and drops roughly 45\% of base clauses.
+
+\paragraph{2. Forced corner-waste bounds and colour-split square profile.}
+On a square frame $[a,b]\times[c,d]$ ($w=h$), fix the box-diagonal
+occupation bits $(u_0,v_0)=(\mathrm{oT}[c-a],\mathrm{oS}[a+d])\in\{0,1\}^2$.
+
+\begin{proposition}\label{prop:sqcolour}
+For each square colour $p\in\{0,1\}$, let $W_{F,p}$ be the colour-$p$
+full-perimeter waste, and set
+\[
+\mathrm{cor}_p := 2(1-u_0)\ind{a+c\equiv p\pmod 2}
+                 +2(1-v_0)\ind{a+d\equiv p\pmod 2}.
+\]
+For $1\le i<w$, pair offset $i$ with $w-i$ (counting $w/2$ once when
+$w$ is even), and for each resulting set $J$ let $r_J,c_J$ be its
+numbers of empty rows and empty columns. Then
+$W_{F,p}\ge\mathrm{cor}_p$, and furthermore:
+\begin{enumerate}
+\item If $w$ is odd, then
+$\sum_J |r_J-c_J| \le \min(W_{F,0}-\mathrm{cor}_0,\;W_{F,1}-\mathrm{cor}_1)$.
+\item If $w$ is even, put
+$M_p:=\sum_{J:\,a+c+i\equiv p\pmod 2}|r_J-c_J|$ (with $i\in J$).
+Then $2M_p \le W_{F,p}-\mathrm{cor}_p$ for each $p\in\{0,1\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If $u_0=0$, the difference diagonal $T=c-a$ is empty, so the two
+corners $(a,c)$ and $(b,d)$ (both of colour $(a+c)\bmod 2$) must be
+covered by their tangent sum diagonals $S=a+c$ and $S=b+d$. Each
+tangent diagonal meets the frame perimeter only at that single corner,
+contributing $1$ unit of unused perimeter capacity to $W_{F,(a+c)\bmod 2}$,
+for a total of $2$. Symmetrically, $v_0=0$ forces the tangent
+difference diagonals $T=d-a$ and $T=c-b$, contributing $2$ units to
+$W_{F,(a+d)\bmod 2}$. These four corner-tangent diagonals are disjoint
+from every diagonal passing through the non-corner perimeter squares.
+
+As in Proposition~3.1 of \cite{Davies47}, partition the non-corner
+perimeter squares into groups
+$G_i=\{(a,c+i),(a+i,c),(b,d-i),(b-i,d)\}$ ($1\le i<w$). All four points
+of $G_i$ have colour $p(i)=(a+c+i)\bmod 2$, and every occupied diagonal
+meeting $G_i$ intersects the frame perimeter exclusively within $G_i$,
+at most once on a vertical side and once on a horizontal side. Hence if
+$G_i$ contains $v_i$ vertical targets and $h_i$ horizontal targets, at
+least $|v_i-h_i|$ perimeter hit capacities on diagonals of colour
+$p(i)$ passing through $G_i$ are wasted (either hitting an occupied
+line or double-covering a target). Summing over all $G_i$ of colour
+$p$, and separating them from the corner-tangent diagonals, gives
+\[
+W_{F,p}-\mathrm{cor}_p \;\ge\;
+\sum_{\substack{1\le i<w\\ a+c+i\equiv p\pmod 2}} |v_i-h_i|.
+\]
+For $J=\{i,w-i\}$ ($i\ne w-i$), $|v_i-h_i|=|v_{w-i}-h_{w-i}|=|r_J-c_J|$.
+When $w$ is odd, $i$ and $w-i$ have opposite parities, so each pair $J$
+contributes $|r_J-c_J|$ once to colour $0$ and once to colour $1$. When
+$w$ is even, $i$ and $w-i$ share parity, so each two-element $J$
+contributes $2|r_J-c_J|$ to colour $(a+c+i)\bmod 2$, while the middle
+offset $i=w/2$ has $|v_{w/2}-h_{w/2}|=2|r_{\{w/2\}}-c_{\{w/2\}}|$,
+giving $2M_p$.
+\end{proof}
+
+Proposition~\ref{prop:sqcolour} simultaneously prunes invalid
+$(u_0,v_0)$ colour splits before SAT (requiring $W_{F,p}\ge\mathrm{cor}_p$)
+and tightens the colour-specific profile totalizers inside SAT. In
+addition, grouping colour-split branches with identical waste vectors
+$(W_{F,0},W_{V,0},W_{H,0})$ eliminates duplicate branch selectors
+(collapsing even-span square branch counts by roughly $3\times$).
+
+\paragraph{3. Arithmetic colour-perimeter elimination.}
+For a given 8-tuple and box-diagonal assignment $(u_0,v_0)$, the
+encoder enumerates all nonnegative integer colour-waste splits
+consistent with equations~\eqref{eq:WF}--\eqref{eq:WH}, the allowed
+queen colour counts (Corollary~\ref{cor:nonortho} on odd boards; all
+$0\le z_0\le k$ on even boards), the colour-split side target counts,
+and the forced corner-waste bound $W_{F,p}\ge\mathrm{cor}_p$.
+Whenever the resulting split list is empty for every $(u_0,v_0)$, the
+entire root is refuted arithmetically with zero SAT calls:
+\begin{itemize}
+\item On $Q_{66}$ and $Q_{70}$ ($n\equiv 2\pmod 4$, $k$ odd), every
+nonsquare frame with odd longer span has $W_V=0$ (or $W_H=0$) and equal
+colour target counts $v_0=v_1=k+\delta_R$ on the two short sides,
+forcing the colour-0 diagonal count $d_0=k+\delta_R$ while
+$d_0=2z_0-\delta_{T,0}-\delta_{S,0}$; when $\delta_T=\delta_S=0$ and
+$k$ is odd, $2z_0=k$ has no integer solution. This single arithmetic
+check closes \textbf{17,265} roots on $Q_{66}$ ($58.7\%$) and
+\textbf{21,255} roots on $Q_{70}$ ($58.6\%$).
+\item On $Q_{59},Q_{63},Q_{67}$, the same check closes \textbf{17,104},
+\textbf{21,828}, and \textbf{27,291} nonsquare $\sigma=4$ roots
+($9.6\%\text{--}9.8\%$ of all canonical roots) without invoking a SAT
+solver.
+\end{itemize}
+
+\paragraph{4. Box-diagonal splitting and diagonal-repeat bounds.}
+On hard square frames, rather than splitting immediately into 16 layer
+cubes, we branch first into the four box-diagonal cubes
+\texttt{d00}, \texttt{d01}, \texttt{d10}, \texttt{d11} specifying
+$(\mathrm{oT}[c-a],\mathrm{oS}[a+d])$, followed by standard 4-bit inner
+layer splits (\texttt{dL1}, \texttt{dL2}, \ldots). The three cubes with
+$u_0v_0=0$ incur forced corner waste via Proposition~\ref{prop:sqcolour}
+and close rapidly, isolating almost all difficulty to \texttt{d11}.
+
+Finally, because the base encoder omits pairwise at-most-one clauses on
+line families with positive deficit $\delta_L>0$, certain square
+\texttt{d11} leaves with $\delta_T>0$ or $\delta_S>0$ can otherwise
+descend deeply down a single branch. For any family $L\in\{T,S\}$ with
+$\delta_L>0$, the queen counts $c(\ell)$ on individual diagonals
+satisfy $\sum_{\ell:\,c(\ell)\ge 1}(c(\ell)-1)=k-|L|=\delta_L$, which
+implies two sound cardinality bounds (\file{odd_diag_repeats.py}):
+\[
+c(\ell)\le 1+\delta_L \quad\text{for every }\ell\in L,
+\qquad\text{and}\qquad
+\sum_{\ell\in L}\ind{c(\ell)\ge 2}\le \delta_L.
+\]
+Encoding these bounds via \texttt{ITotalizer} (\texttt{colour-q59-diagrep})
+closes 3 leaves on $Q_{59}$, 5 on $Q_{63}$, and 10 on $Q_{67}$
+(all on cube \texttt{d11}), replacing deep trees with single $dL_0$
+refutations.
+
+\section{Computation, scaling, and verification}\label{sec:comp}
+The three even boards $Q_{66},Q_{68},Q_{70}$ were solved entirely on a
+single 10-core workstation in $2.54$, $5.97$, and $3.07$ selected
+CPU-hours respectively. The four odd boards $Q_{51},Q_{59},Q_{63},Q_{67}$
+were solved on cloud CPUs (Modal, 1-core containers running pinned
+CaDiCaL rel-3.1.0 and \texttt{drat-trim} commit \texttt{2e3b2dc}), with
+every UNSAT proof checked by \texttt{drat-trim} immediately before
+discarding the raw trace.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Rule / depth & $Q_{51}$ & $Q_{59}$ & $Q_{63}$ & $Q_{66}$ & $Q_{67}$ & $Q_{68}$ & $Q_{70}$ \\
+\midrule
+Arith.\ excl.         & 0       & 17,104  & 21,828  & 17,265 & 27,291  & 0      & 21,255 \\
+Plain frame SAT       & 73,250  & 69,440  & 87,992  & 10,068 & 110,068 & 29,925 & 12,540 \\
+Colour-budget SAT     & 62,402  & 129,235 & 161,105 & 2,089  & 210,573 & 2,950  & 2,505 \\
+Diagrep / no-odd-perm & 0       & 3       & 5       & 5      & 10      & 4      & 5 \\
+\midrule
+$L_0$                 & 106,516 & 156,620 & 197,005 & 12,142 & 244,757 & 32,863 & 15,030 \\
+$L_1\text{--}L_5$     & 29,136  & 9,472   & 12,145  & 0      & 17,909  & 0      & 0 \\
+$dL_0$                & ---     & 14,952  & 17,557  & 20     & 20,146  & 16     & 20 \\
+$dL_1\text{--}dL_2$   & ---     & 16,772  & 20,397  & 0      & 31,750  & 0      & 0 \\
+$dL_3\text{--}dL_6$   & ---     & 862     & 1,998   & 0      & 6,089   & 0      & 0 \\
+\midrule
+Solve CPU-h           & 97.92   & 118.35  & 160.33  & 1.65   & 257.61  & 3.80   & 2.00 \\
+Check CPU-h           & 32.88   & 60.45   & 78.13   & 0.89   & 121.20  & 2.18   & 1.06 \\
+DRAT volume (GB)      & 397.67  & 477.53  & 636.36  & 7.17   & 947.41  & 18.96  & 10.03 \\
+\bottomrule
+\end{tabular}
+\caption{Rule counts, cube-depth distributions, and compute statistics
+for the selected minimal partitions of all seven boards.}
+\label{tab:breakdown}
+\end{table}
+
+\paragraph{Scaling.}
+Comparing the odd boards across our pipeline generations highlights the
+impact of the reductions in Sections~\ref{sec:census}--\ref{sec:enc}.
+At $Q_{47}$ \cite{Davies47}, 91,017 canonical roots required roughly
+280 selected CPU-hours ($11.1\,\mathrm{s}$ per canonical root).
+With the \file{odd_enc_opt.py} pipeline at $Q_{51}$, 107,902 roots took
+130.80\,CPU-h ($4.36\,\mathrm{s}$/root). With \file{odd_enc_q59.py},
+$Q_{59}$ (178,255 roots, 178.81\,CPU-h, $3.61\,\mathrm{s}$/root) and
+$Q_{63}$ (224,181 roots, 238.46\,CPU-h, $3.83\,\mathrm{s}$/root) both
+used less total CPU than $Q_{47}$ despite having $1.96\times$ and
+$2.46\times$ as many canonical roots. At $Q_{67}$, 278,447 roots closed
+in 378.82\,CPU-h ($4.90\,\mathrm{s}$/root). On even boards, $Q_{66}$
+and $Q_{70}$ ($n\equiv 2\pmod 4$) benefit from the 58.6\% arithmetic
+colour-parity filter and solve in $2.54\text{--}3.07$\,CPU-h, while
+$Q_{68}$ ($n\equiv 0\pmod 4$, zero arithmetic exclusions) solves in
+$5.97$\,CPU-h.
+
+\paragraph{Soundness tests and independent audits.}
+Encoder soundness was verified independently of the production runs:
+\begin{itemize}
+\item \file{test_odd_enc_opt.py} and \file{test_odd_enc_q59.py} check
+waste-condition equivalence bit-for-bit against the original $Q_{35}$
+encoder \file{enc.py}, verify positive satisfiability on 187 known
+dominating sets ($Q_5,Q_7,Q_9$, and Neuhaus's $Q_{43}$ 22-cover), and
+run a complete DRAT-verified refutation of all 2,702 canonical cases of
+$Q_{15}$ (including SAT+DRAT cross-checks of all 175 arithmetically
+excluded $Q_{15}$ cases).
+\item \file{test_even_enc_opt.py} verifies positive satisfiability on
+25 known even-board covers (including Weakley's $Q_{30}$ 15-cover) and
+runs full DRAT-verified refutations of $Q_{14}$ and $Q_{16}$.
+\item For each of the seven boards, an independent audit script
+(\file{check_q<N>_closeout.py} for $N\in\{51,59,63,66,67\}$ and
+\file{check_even_closeout.py} for $Q_{68},Q_{70}$)
+verifies the upper-bound witness, re-runs both independent moment
+checkers (and Proposition~\ref{prop:q67_ee} for $Q_{67}$), checks all
+pinned encoder and tool SHA-256 digests, rebuilds the complete census
+and partition cover, re-hashes 333--583 sampled leaf CNFs (including
+every \texttt{diagrep} and \texttt{no-odd-perm} leaf), and performs
+28--40 fresh CaDiCaL + \texttt{drat-trim} spot-replays.
+\end{itemize}
+
+\paragraph{Portable replay from a clean checkout.}
+At repository revision \texttt{52a7878} \cite{software}, each board
+$N\in\{51,59,63,66,67,68,70\}$ has a self-contained portable release
+under \file{data/frame/q<N>_release/} containing
+\file{proof-index.jsonl.zst}, \file{release-summary.json}, and
+\file{README.md}, together with a standalone verifier
+\file{code/frame/replay_q<N>_archive.py}. Table~\ref{tab:digests}
+records the SHA-256 digests of every witness and proof index.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Board & Witness SHA-256 (first 16 hex) & \texttt{proof-index.jsonl.zst} SHA-256 (first 16 hex) \\
+\midrule
+$Q_{51}$ & \texttt{db5c15717fef0295} & \texttt{99ae9ab0fac045b6} \\
+$Q_{59}$ & \texttt{5bc0b1b9d5c50ba9} & \texttt{6908305f81a951bb} \\
+$Q_{63}$ & \texttt{d82c97bf7579dfa4} & \texttt{23844b092a7e08d2} \\
+$Q_{66}$ & \texttt{df9d28e9329a895d} & \texttt{1539f8587987d1a5} \\
+$Q_{67}$ & \texttt{472532d97b44145d} & \texttt{b2bc329948ed1cac} \\
+$Q_{68}$ & \texttt{3763d282ec43f0a6} & \texttt{959f4c4b61015235} \\
+$Q_{70}$ & \texttt{d4024c357b9ab3a1} & \texttt{ba1a4a647abb9ef2} \\
+\bottomrule
+\end{tabular}
+\caption{Leading 64-bit SHA-256 prefixes of the seven witnesses and
+compressed proof indices in \cite{software} (full 256-bit digests
+appear in each board's \file{release-summary.json}).}
+\label{tab:digests}
+\end{table}
+
+After installing \file{requirements.txt} and building the pinned
+CaDiCaL and \texttt{drat-trim} binaries via
+\texttt{sh scripts/get\_tools.sh},
+a referee can run the structural check ($2\text{--}25\,\mathrm{s}$ per
+board) or full resumable SAT+DRAT replay for any board $N$:
+\begin{verbatim}
+.venv/bin/python code/frame/replay_q<N>_archive.py \
+  data/frame/q<N>_release/proof-index.jsonl.zst --index-only
+
+.venv/bin/python code/frame/replay_q<N>_archive.py \
+  data/frame/q<N>_release/proof-index.jsonl.zst \
+  --regenerate --workers 8 --record build/q<N>-replay.jsonl
+\end{verbatim}
+Adding \texttt{-{}-case ml,mr,mb,mt,dR,dC,dT,dS} (and optionally
+\texttt{-{}-cube <bits>}) regenerates, hash-checks, solves, and
+DRAT-verifies any single leaf.
+
+\paragraph{AI assistance.}
+AI systems assisted in designing and implementing the arithmetic
+reductions, SAT encoders, verification and replay software,
+computational audits, and manuscript drafting under the author's
+direction. All claims are backed by the executable checks, independent
+dual enumerators, soundness test suites, and portable proof indices in
+\cite{software}.
+
+\appendix
+\section{Explicit upper-bound placements}\label{app:witnesses}
+Every placement below uses zero-based coordinates $(x,y)$ for
+(column, row) and matches the corresponding JSON file in
+\file{data/frame/} of \cite{software}.
+
+\paragraph{Odd boards $Q_{51},Q_{59},Q_{63},Q_{67}$ (centrally symmetric independent sets).}
+Each placement consists of the center queen $(u,u)$ with $u=(n-1)/2$,
+the listed half-set $H$ of $(n+1)/4$ queens with $x<u$, and its
+central reflection $\{(n-1-x,n-1-y):(x,y)\in H\}$:
+\begin{itemize}
+\item $Q_{51}$ ($27$ queens, $u=25$, \file{q51_independent_27.json}):
+\begin{align*}
+H = \{&(1,17),(3,45),(5,29),(7,39),(9,13),(11,19),(13,1),\\
+      &(15,43),(17,27),(19,41),(20,18),(21,15),(23,3)\}.
+\end{align*}
+\item $Q_{59}$ ($31$ queens, $u=29$, \file{q59_independent_31.json}):
+\begin{align*}
+H = \{&(1,35),(3,47),(5,27),(7,33),(9,15),(11,49),(13,3),(15,13),\\
+      &(17,53),(19,1),(21,51),(22,30),(23,19),(25,37),(27,41)\}.
+\end{align*}
+\item $Q_{63}$ ($33$ queens, $u=31$, \file{q63_independent_33.json}):
+queens at $(2i,r_i)$ for $0\le i\le 15$, where $(r_0,\ldots,r_{15})$ is
+\[
+(52,32,18,24,46,14,56,4,50,60,28,20,36,0,22,8).
+\]
+\item $Q_{67}$ ($35$ queens, $u=33$, \file{q67_independent_35.json}):
+queens at $(2i,r_i)$ for $0\le i\le 16$, where $(r_0,\ldots,r_{16})$ is
+\[
+(44,30,58,54,32,42,52,0,4,10,16,2,60,28,18,46,26).
+\]
+\end{itemize}
+
+\paragraph{Even boards $Q_{66},Q_{68},Q_{70}$.}
+Each placement consists of the corner queen $(n-1,n-1)$ together with
+$n/2$ queens at $(2i,r_i)$ for $0\le i<n/2$:
+\begin{itemize}
+\item $Q_{66}$ ($34$ independent queens, \file{q66_independent_34.json}):
+\[
+\begin{array}{rrrrrrrrrrr}
+4 & 16 & 22 & 28 & 14 & 44 & 54 & 42 & 62 & 34 & 18 \\
+48 & 36 & 64 & 58 & 0 & 40 & 12 & 26 & 30 & 2 & 8 \\
+32 & 56 & 50 & 24 & 6 & 10 & 38 & 52 & 46 & 20 & 60 .
+\end{array}
+\]
+\item $Q_{68}$ ($35$ queens, \file{q68_35.json}):
+\[
+\begin{array}{rrrrrrrrrrrr}
+24 & 18 & 56 & 38 & 16 & 58 & 10 & 50 & 20 & 14 & 60 & 66 \\
+4 & 36 & 30 & 44 & 52 & 6 & 64 & 32 & 26 & 48 & 34 & 2 \\
+8 & 62 & 0 & 22 & 40 & 46 & 12 & 54 & 28 & 42 .
+\end{array}
+\]
+\item $Q_{70}$ ($36$ independent queens, \file{q70_independent_36.json}):
+\[
+\begin{array}{rrrrrrrrrrrr}
+48 & 18 & 24 & 38 & 2 & 54 & 62 & 26 & 20 & 36 & 4 & 58 \\
+64 & 6 & 42 & 32 & 60 & 44 & 22 & 28 & 12 & 40 & 68 & 10 \\
+56 & 46 & 8 & 30 & 16 & 50 & 66 & 14 & 52 & 34 & 0 .
+\end{array}
+\]
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{Chan} E.~Chan, \emph{Color-split frame reductions for queen
+domination on even boards of sizes 50 through 64}, Hexagon, 2026.
+\href{https://hexagonmath.org/pdf/2611.01169v1}{2611.01169v1}.
+\bibitem{Davies} J.~Davies, \emph{$\gamma(Q_{35})=19$ and certified
+queen domination numbers up to $n=46$}, Hexagon, 2026.
+\href{https://hexagonmath.org/2611.00830v1}{2611.00830v1}.
+\bibitem{Davies47} J.~Davies, \emph{$\gamma(Q_{47})=25$ and bounds for
+queen domination on odd boards}, Hexagon, 2026.
+\bibitem{software} J.~Davies, \emph{Queen domination} (repository),
+\href{https://github.com/jasondavies/queen-domination/tree/52a7878da285bb756c7890bfa2fb75e48fa2f2c0}{revision \texttt{52a7878}}.
+\bibitem{Djukic} A.~\DJ uki\'c, \emph{The Queen Domination Number of the
+$48\times48$ Chessboard: $\gamma(Q_{48})=25$}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24537290}{doi:10.5281/zenodo.24537290}.
+\bibitem{FW} D.~Finozhenok, W.~D.~Weakley, \emph{An improved lower bound
+for domination numbers of the queen's graph}, Australas.\ J.\ Combin.\
+\textbf{37} (2007), 295--300.
+\href{https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p295.pdf}{Journal PDF}.
+\bibitem{Neuhaus} S.~Neuhaus, \emph{Eigenschaften kleinster dominierender
+Mengen und Dominanzzahlen von Damengraphen}, Dissertation, Universit\"at
+zu K\"oln, 2009. \url{https://kups.ub.uni-koeln.de/2916/}.
+\bibitem{NeuhausSol} S.~Neuhaus, \emph{Solutions for queen's domination}
+(repository), 2017.
+\url{https://github.com/stefanneuhaus/queens-domination-solutions}.
+\bibitem{OW} P.~R.~J.~\"Osterg\aa rd, W.~D.~Weakley, \emph{Values of
+domination numbers of the queen's graph}, Electron.\ J.\ Combin.\
+\textbf{8} (2001), \#R29.
+\href{https://doi.org/10.37236/1573}{doi:10.37236/1573}.
+\bibitem{HC} T.~Rostami, \emph{Hint and Conquer: New Queen Domination
+Numbers by SAT Solving}, preprint, 2026.
+\href{https://github.com/TahaRostami/Gamma/blob/hint-and-conquer/doc.pdf}{Manuscript}.
+\bibitem{Weakley2002} W.~D.~Weakley, \emph{A lower bound for domination
+numbers of the queen's graph}, J.\ Combin.\ Math.\ Combin.\ Comput.\
+\textbf{43} (2002), 231--254.
+\bibitem{Weakley2022} W.~D.~Weakley, \emph{Queen domination of even
+square boards}, Electron.\ J.\ Combin.\ \textbf{29}(1) (2022), \#P1.52.
+\href{https://doi.org/10.37236/10617}{doi:10.37236/10617}.
+\end{thebibliography}
+\end{document}
