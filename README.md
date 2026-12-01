@@ -1,12 +1,12 @@
 # Queen domination numbers up to n = 74
 
-Computer-assisted, DRAT-certified proofs determining the domination and independent domination numbers of the queen's graph $Q_n$ for all previously open boards through **$n = 74$** (leaving **$n = 75$** as the smallest open board):
+Computer-assisted, DRAT-certified proofs determining the domination and independent domination numbers of the queen's graph $Q_n$, which together with prior and concurrent work settle $\gamma(Q_n)$ for every board through **$n = 74$** (leaving **$n = 75$** as the smallest open board):
 
 - **$\gamma(Q_{35}) = i(Q_{35}) = 19$** and certified values through $n = 46$ ([first paper](paper/queen-domination.pdf) · [LaTeX](paper/queen-domination.tex) · [Hexagon](https://hexagonmath.org/2611.00830v1) · [OEIS A075458](https://oeis.org/A075458))
 - **$\gamma(Q_{47}) = i(Q_{47}) = 25$** ([second paper](paper/q47-domination.pdf) · [LaTeX](paper/q47-domination.tex) · [Hexagon](https://hexagonmath.org/2611.01246v1))
-- **$\gamma(Q_{51}) = i(Q_{51}) = 27$**, **$\gamma(Q_{59}) = i(Q_{59}) = 31$**, **$\gamma(Q_{63}) = i(Q_{63}) = 33$**, **$\gamma(Q_{66}) = i(Q_{66}) = 34$**, **$\gamma(Q_{67}) = i(Q_{67}) = 35$**, **$\gamma(Q_{68}) = 35$**, **$\gamma(Q_{70}) = i(Q_{70}) = 36$**, **$\gamma(Q_{72}) = i(Q_{72}) = 37$**, and **$\gamma(Q_{74}) = i(Q_{74}) = 38$** ([third paper](paper/q74-domination.pdf) · [LaTeX](paper/q74-domination.tex))
+- **$\gamma(Q_{51}) = i(Q_{51}) = 27$**, **$\gamma(Q_{59}) = i(Q_{59}) = 31$**, **$\gamma(Q_{63}) = i(Q_{63}) = 33$**, **$\gamma(Q_{67}) = i(Q_{67}) = 35$**, and **$\gamma(Q_{74}) = i(Q_{74}) = 38$**, plus independent proofs of $\gamma(Q_{66}) = 34$, $\gamma(Q_{68}) = 35$, $\gamma(Q_{70}) = 36$ and $\gamma(Q_{72}) = 37$ (first established by S. Dubiel) with $i(Q_{66}) = 34$, $i(Q_{70}) = 36$, $i(Q_{72}) = 37$ ([third paper](paper/q74-domination.pdf) · [LaTeX](paper/q74-domination.tex))
 
-Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions including $\gamma(Q_{71}) = 36$ ([dissertation](https://kups.ub.uni-koeln.de/2916/)), and E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), this determines $\gamma(Q_n)$ for every **$n \le 74$**.
+Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions including $\gamma(Q_{71}) = 36$ ([dissertation](https://kups.ub.uni-koeln.de/2916/)), E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), and S. Dubiel's $Q_{66}$, $Q_{68}$, $Q_{70}$ and $Q_{72}$ ([Zenodo](https://doi.org/10.5281/zenodo.24689170), [2](https://doi.org/10.5281/zenodo.24707692), [3](https://doi.org/10.5281/zenodo.24707719), [4](https://doi.org/10.5281/zenodo.24715301)), this determines $\gamma(Q_n)$ for every **$n \le 74$**.
 
 ![Independent dominating sets for Q67 (35 queens) and Q74 (38 queens)](paper/q67_q74_witnesses.svg)
 
