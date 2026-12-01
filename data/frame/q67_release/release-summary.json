@@ -11,33 +11,96 @@
     "primary_non_ee_hits": 0,
     "independent_non_ee_hits": 0,
     "ee_moment_candidates": 2,
-    "ee_parity_split_obstructed": [
-      {
-        "dt": 1,
-        "ds": 3,
-        "radii": [
-          28,
-          7
+    "ee_finite_reduction": {
+      "candidates": [
+        {
+          "dt": 1,
+          "ds": 3,
+          "radii": [
+            28,
+            7
+          ]
+        },
+        {
+          "dt": 3,
+          "ds": 1,
+          "radii": [
+            6,
+            27
+          ]
+        }
+      ],
+      "mirror_symmetric": true,
+      "d_neg_symmetric": true,
+      "s_neg_symmetric": true,
+      "comp1_size": 6,
+      "comp1_distinct_perms": 360,
+      "comp1_valid_matchings": 6,
+      "comp1_ab_pairs": 2,
+      "canonical_A1": [
+        13,
+        14,
+        16,
+        17,
+        19,
+        20
+      ],
+      "canonical_B1": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "representative_matching": [
+        [
+          13,
+          16
         ],
-        "comp1_size": 6,
-        "valid_comp1_pairs": 2,
-        "required_3mod4_sum": -30,
-        "even_even_count": 14
-      },
-      {
-        "dt": 3,
-        "ds": 1,
-        "radii": [
-          6,
-          27
+        [
+          14,
+          19
         ],
-        "comp1_size": 6,
-        "valid_comp1_pairs": 2,
-        "required_3mod4_sum": -30,
-        "even_even_count": 14
-      }
-    ],
-    "seconds": 5.251
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          20,
+          17
+        ]
+      ]
+    },
+    "ee_sat_certificate": {
+      "k": 34,
+      "residual_queens": 28,
+      "allowed_cells": 336,
+      "variables": 598,
+      "clauses": 8547,
+      "cnf_sha256": "0e281f988655929f578e960db257cff8ad356a8b67bb3d4e6d0381e2374b4b37",
+      "cnf_bytes": 102444,
+      "result": "UNSAT",
+      "drat": "VERIFIED",
+      "proof_sha256": "c932bafb4c3525f7d3d9b2015217836f1289305f1ccec673ab53cbca7a9f9759",
+      "proof_bytes": 82853837,
+      "t_solve": 24.062,
+      "t_check": 27.88
+    },
+    "seconds": 56.2
+  },
+  "lean_orthodox_proof": {
+    "file": "lean/QueenDom/Q67Orthodox.lean",
+    "theorem": "QueenDom.Q67Orthodox.no_q67_ee_candidate",
+    "sha256": "30fca7d72235dafdc9a9fa4900aafa05bd3ed4c7f0d7ca9a098bac2217abe1d2"
   },
   "census": {
     "admissible_on_canonical_frames": 1360917,
@@ -97,7 +160,7 @@
     "q47_batch.py": "f3cafec2e3c7762ddf3fdf0443113fa9d8f1d73c0b6aedac2fb6bad1726c9b1b",
     "q59_batch.py": "7a53e291f2de4e272d121fb54e172c64e41d6eb4ad2999ffbb19f472e21277a0",
     "q59_closeout.py": "c23a2ef5a47c8e435f26533604996b43e21ea4e4796491b890786064cb607c19",
-    "q67_orthodox_exclusion.py": "57d7cfc20163f99f898b1b9868e33c3ec8e78a249c63101abc7e3834d091c498",
+    "q67_orthodox_exclusion.py": "cf147b5f145493b8bed2c4be3cdb32b1d6f98009ada50bd41f07c63fe0806821",
     "run_hard.py": "67f9be00bc6b84f029fb7e6f32eefac20b90f147645c3b72280623c3b8a6d50c",
     "cadical": "d5bd1ba36091716fefebea77db9c43a6f3d6ce402f202b2291bafe44d62a65fa",
     "drat-trim": "890a7f1d66f482265518096a433a07cc949fdfba3595602755a018ca20ce2fdc"

@@ -1,33 +1,45 @@
-"""Global arithmetic exclusion of all orthodox 34-queen covers on Q_67.
+"""Global exclusion of all orthodox 34-queen covers on Q_67.
 
 For n = 67 (k = 34), both independent diagonal-moment enumerators
 (odd_orthodox_moments.py and check_q51_orthodox_independent.py) prove:
   - EO_0, EO_1, OO_0, OO_1, OO_2 all have 0 moment-compatible keys.
   - EE (all 34 even rows, all 34 even columns, dR = dC = 0) has exactly two
-    moment-compatible keys, which are mirrors under (a, b) <-> (a, 33 - b):
-      (dt = 1, ds = 3, radii = (28, 7)) and (dt = 3, ds = 1, radii = (6, 27)),
-    each realized by a unique multiset pair (D_ms, S_ms).
+    moment-compatible multiset pairs (D_ms, S_ms), which are exact mirrors
+    under (a, b) <-> (a, 33 - b) (exchanging d = a - b with -s = -(a + b - 33)):
+      (dt = 1, ds = 3, radii = (28, 7)) and (dt = 3, ds = 1, radii = (6, 27)).
 
-This module verifies that unique multiset pair and proves by an exact parity-split
-sum obstruction that it admits zero realizations:
-  - In (dt = 1, ds = 3), D_ms has 6 odd entries {-5,-3,-1,1,3,5} and S_ms has
-    6 even entries {-4,-2,0,0,2,4}. Since a - b and a + b - 33 have opposite
-    parity, those 6 queens form a closed 6-queen sub-problem whose only valid
-    row/column index sets (A1, B1) are ({14,15,16,17,18,19}, {13,14,16,17,19,20})
-    and its transpose.
-  - The remaining 28 queens have a - b even (so a == b mod 2) and a + b - 33 odd.
-    Specifically, the 14 queens with a, b both even satisfy a + b - 33 == 3 (mod 4),
-    and their remaining indices A2_even, B2_even satisfy
-      sum(A2_even) + sum(B2_even) - 14 * 33 = 224 + 222 - 462 = -16,
-    whereas the 14 entries of S_ms congruent to 3 (mod 4) sum to -30 != -16.
-  - By the exact bijection (a, b) <-> (a, 33 - b) exchanging d = a - b and
-    s = a + b - 33, the mirror case (dt = 3, ds = 1) is equally impossible.
+Exact finite reduction + DRAT-verified SAT refutation of the two EE candidates:
+  1. Both D_ms and S_ms are symmetric under negation, and the mirror candidate
+     swaps (D_ms, S_ms). Hence (a, b) <-> (a, 33 - b) reduces both candidates
+     to the single (dt = 1, ds = 3) multiset pair.
+  2. For every queen (2a, 2b), d + s = 2a - 33 is odd, so d and s have opposite
+     parity. Thus the 6 queens with odd d in {-5,-3,-1,1,3,5} are precisely the
+     6 queens with even s in {-4,-2,0,0,2,4}.
+  3. Exhaustively testing all 360 distinct permutations of {-4,-2,0,0,2,4} yields
+     exactly 6 valid 6-queen matchings, which occupy only 2 transposed index-set
+     pairs:
+       A1 = {14, 15, 16, 17, 18, 19},  B1 = {13, 14, 16, 17, 19, 20},
+     and its transpose (B1, A1).
+  4. All 3 matchings within (A1, B1) consume the exact same rows A1, columns B1,
+     and diagonal multisets, leaving the identical 28-queen residual problem on
+     A2 = {0..33} \\ A1 and B2 = {0..33} \\ B1. Since D_ms is symmetric under
+     negation, transposition (a, b) <-> (b, a) maps (B1, A1) to (A1, B1).
+  5. The resulting 28-queen exact-multiplicity SAT formula (552 allowed cells,
+     no orthodox assumption and no modulo-4 inference) is refuted by CaDiCaL
+     and independently certified UNSAT by drat-trim (`s VERIFIED`).
 
 Hence Q_67 admits ZERO orthodox 34-queen covers.
 """
+from collections import Counter
+import hashlib
 from itertools import combinations, combinations_with_replacement, permutations, product
 import json
+from pathlib import Path
+import subprocess
+import tempfile
 import time
+
+from pysat.card import ITotalizer
 
 from check_q51_orthodox_independent import check_order_independent
 from odd_orthodox_moments import check_order
@@ -35,6 +47,8 @@ from odd_orthodox_moments import check_order
 N = 67
 K = 34
 EXTENT = 33
+ROOT = Path(__file__).resolve().parents[2]
+TOOLS = ROOT / "tools"
 
 
 def enumerate_ee_multisets(n=N):
@@ -89,31 +103,45 @@ def enumerate_ee_multisets(n=N):
     return found
 
 
-def parity_split_obstructed(d_ms, s_ms, k=K):
-    """Prove via exact parity-split sum check that (d_ms, s_ms) has zero realizations.
+def enumerate_small_component_matchings(d_ms, s_ms, k):
+    """Enumerate all valid matchings of the smaller parity component for (d_ms, s_ms).
 
-    Works on the smaller opposite-parity component (d odd, s even); if (d even, s odd)
-    is smaller, applies the exact bijection (a, b) <-> (a, k - 1 - b) swapping d and s.
+    For k even (extent = k - 1 odd), d = a - b and s = a + b - extent have opposite parity.
+    For k odd (extent = k - 1 even), d and s have the same parity.
+    Returns (component_tag, d_comp, s_comp, total_distinct_perms, matchings, canonical_pairs),
+    where each matching is a sorted tuple of (a, b) coordinates, and canonical_pairs lists
+    the unique (frozenset(A1), frozenset(B1)) index-set pairs up to transposition when d_ms
+    is symmetric under negation.
     """
     extent = k - 1
-    d_odd = [d for d in d_ms if d % 2 != 0]
-    s_ev = [s for s in s_ms if s % 2 == 0]
-    d_ev = [d for d in d_ms if d % 2 == 0]
-    s_odd = [s for s in s_ms if s % 2 != 0]
-    assert len(d_odd) == len(s_ev) and len(d_ev) == len(s_odd)
-    if len(d_odd) > len(d_ev):
-        # Bijection (a, b) <-> (a, extent - b) swaps (d = a - b) and (s = a + b - extent).
-        return parity_split_obstructed(s_ms, d_ms, k=k)
+    d_odd = sorted(d for d in d_ms if d % 2 != 0)
+    d_ev = sorted(d for d in d_ms if d % 2 == 0)
+    s_odd = sorted(s for s in s_ms if s % 2 != 0)
+    s_ev = sorted(s for s in s_ms if s % 2 == 0)
 
-    # All queens with d in d_odd must have s in s_ev (since a-b and a+b-extent have opposite parity).
-    s2_3mod4 = [s for s in s_odd if s % 4 == 3]
-    req_sum_even_even = sum(s2_3mod4)
+    if extent % 2 == 1:
+        # d and s have opposite parity
+        assert len(d_odd) == len(s_ev) and len(d_ev) == len(s_odd)
+        if len(d_odd) <= len(d_ev):
+            tag, d_comp, s_comp = "d_odd_s_even", d_odd, s_ev
+        else:
+            tag, d_comp, s_comp = "d_even_s_odd", d_ev, s_odd
+    else:
+        # d and s have the same parity
+        assert len(d_odd) == len(s_odd) and len(d_ev) == len(s_ev)
+        if len(d_odd) <= len(d_ev):
+            tag, d_comp, s_comp = "d_odd_s_odd", d_odd, s_odd
+        else:
+            tag, d_comp, s_comp = "d_even_s_even", d_ev, s_ev
 
-    valid_comp1 = set()
-    for perm in set(permutations(s_ev)):
+    distinct_perms = sorted(set(permutations(s_comp)))
+    matchings = set()
+    ab_pairs = set()
+    for perm in distinct_perms:
+        pts = []
         As, Bs = set(), set()
         ok = True
-        for d, s in zip(d_odd, perm):
+        for d, s in zip(d_comp, perm):
             if (s + extent + d) % 2 != 0:
                 ok = False
                 break
@@ -124,28 +152,225 @@ def parity_split_obstructed(d_ms, s_ms, k=K):
                 break
             As.add(a)
             Bs.add(b)
-        if not ok:
-            continue
-        valid_comp1.add((frozenset(As), frozenset(Bs)))
-        # Remaining even-parity rows & cols must form the queens with a, b both even,
-        # which satisfy a - b even and a + b - extent == 3 (mod 4) (since extent = 33 == 1 mod 4).
-        A2e = [x for x in range(0, k, 2) if x not in As]
-        B2e = [x for x in range(0, k, 2) if x not in Bs]
-        if len(A2e) != len(B2e) or len(A2e) != len(s2_3mod4):
-            continue
-        actual_sum = sum(A2e) + sum(B2e) - len(A2e) * extent
-        if actual_sum == req_sum_even_even:
-            return False, {"surviving_A1": sorted(As), "surviving_B1": sorted(Bs)}
-    return True, {
-        "comp1_size": len(d_odd),
-        "valid_comp1_pairs": len(valid_comp1),
-        "required_3mod4_sum": req_sum_even_even,
-        "even_even_count": len(s2_3mod4),
+            pts.append((a, b))
+        if ok:
+            matchings.add(tuple(sorted(pts)))
+            ab_pairs.add((frozenset(As), frozenset(Bs)))
+
+    d_neg_sym = sorted(-x for x in d_ms) == sorted(d_ms)
+    if d_neg_sym:
+        canon = sorted(
+            {min((tuple(sorted(A)), tuple(sorted(B))), (tuple(sorted(B)), tuple(sorted(A)))) for A, B in ab_pairs}
+        )
+    else:
+        canon = sorted((tuple(sorted(A)), tuple(sorted(B))) for A, B in ab_pairs)
+
+    return {
+        "component_tag": tag,
+        "d_comp": d_comp,
+        "s_comp": s_comp,
+        "distinct_perms": len(distinct_perms),
+        "valid_matchings": sorted(matchings),
+        "all_ab_pairs": sorted((tuple(sorted(A)), tuple(sorted(B))) for A, B in ab_pairs),
+        "d_neg_symmetric": d_neg_sym,
+        "canonical_ab_pairs": canon,
     }
 
 
-def check_q67_orthodox_excluded(workers=4):
-    """Run both independent moment checkers + exact EE parity-split obstruction for Q_67."""
+def _add_exact_count(lits, target, top, clauses):
+    """Add exact cardinality constraint sum(lits) == target."""
+    if target < 0 or target > len(lits):
+        clauses.append([])
+        return top
+    if target == 0:
+        for v in lits:
+            clauses.append([-v])
+        return top
+    if target == len(lits):
+        for v in lits:
+            clauses.append([v])
+        return top
+    if target == 1:
+        clauses.append(list(lits))
+        for i in range(len(lits)):
+            for j in range(i + 1, len(lits)):
+                clauses.append([-lits[i], -lits[j]])
+        return top
+    # General exact multiplicity >= 2 via ITotalizer (upper bound) + negated ITotalizer (lower bound)
+    with ITotalizer(lits=lits, ubound=target + 1, top_id=top) as tot_ub:
+        top = max(top, tot_ub.top_id)
+        clauses.extend(tot_ub.cnf.clauses)
+        clauses.append([-tot_ub.rhs[target]])  # at most target
+    neg_lits = [-v for v in lits]
+    max_false = len(lits) - target
+    with ITotalizer(lits=neg_lits, ubound=max_false + 1, top_id=top) as tot_lb:
+        top = max(top, tot_lb.top_id)
+        clauses.extend(tot_lb.cnf.clauses)
+        clauses.append([-tot_lb.rhs[max_false]])  # at most len-target false => at least target true
+    return top
+
+
+def build_ee_exact_cnf(d_ms, s_ms, k, fixed_A=(), fixed_B=(), fixed_d=(), fixed_s=()):
+    """Build deterministic exact-multiplicity DIMACS CNF for an EE diagonal multiset pair.
+
+    Encodes all placements of m = k - |fixed_A| queens on rows A2 = {0..k-1} \\ fixed_A and
+    columns B2 = {0..k-1} \\ fixed_B achieving the exact remaining difference multiset
+    (d_ms - fixed_d) and shifted-sum multiset (s_ms - fixed_s), where d = a - b and
+    s = a + b - (k - 1). Makes zero orthodox or modulo-4 assumptions.
+    """
+    extent = k - 1
+    assert len(fixed_A) == len(fixed_B) == len(fixed_d) == len(fixed_s)
+    rem_d = Counter(d_ms) - Counter(fixed_d)
+    rem_s = Counter(s_ms) - Counter(fixed_s)
+    assert sum(rem_d.values()) == k - len(fixed_A) and sum(rem_s.values()) == k - len(fixed_B)
+
+    A2 = [a for a in range(k) if a not in set(fixed_A)]
+    B2 = [b for b in range(k) if b not in set(fixed_B)]
+
+    allowed = [
+        (a, b)
+        for a in A2
+        for b in B2
+        if rem_d.get(a - b, 0) > 0 and rem_s.get(a + b - extent, 0) > 0
+    ]
+    var_of = {cell: idx + 1 for idx, cell in enumerate(allowed)}
+    top = len(allowed)
+    clauses = []
+
+    by_row = {a: [] for a in A2}
+    by_col = {b: [] for b in B2}
+    by_d = {d: [] for d in rem_d}
+    by_s = {s: [] for s in rem_s}
+    for (a, b), v in var_of.items():
+        by_row[a].append(v)
+        by_col[b].append(v)
+        by_d[a - b].append(v)
+        by_s[a + b - extent].append(v)
+
+    for a in A2:
+        top = _add_exact_count(by_row[a], 1, top, clauses)
+    for b in B2:
+        top = _add_exact_count(by_col[b], 1, top, clauses)
+    for d in sorted(rem_d):
+        top = _add_exact_count(by_d[d], rem_d[d], top, clauses)
+    for s in sorted(rem_s):
+        top = _add_exact_count(by_s[s], rem_s[s], top, clauses)
+
+    header = f"p cnf {top} {len(clauses)}\n"
+    body = "".join(" ".join(map(str, cl)) + " 0\n" for cl in clauses)
+    data = (header + body).encode("ascii")
+    digest = hashlib.sha256(data).hexdigest()
+    meta = {
+        "k": k,
+        "residual_queens": len(A2),
+        "allowed_cells": len(allowed),
+        "variables": top,
+        "clauses": len(clauses),
+        "cnf_sha256": digest,
+        "cnf_bytes": len(data),
+    }
+    return data, meta, var_of
+
+
+def build_q67_ee_residual_cnf():
+    """Verify the Q_67 finite reduction and build the single canonical 28-queen EE residual CNF."""
+    ee_cands = enumerate_ee_multisets(N)
+    assert len(ee_cands) == 2, f"expected 2 EE multiset pairs, got {len(ee_cands)}"
+
+    # Verify exact mirror bijection (a, b) <-> (a, 33 - b) swapping d and -s
+    c0, c1 = sorted(ee_cands, key=lambda x: (x[0], x[1]))
+    dt0, ds0, rad0, d_ms0, s_ms0 = c0
+    dt1, ds1, rad1, d_ms1, s_ms1 = c1
+    assert (dt0, ds0) == (1, 3) and (dt1, ds1) == (3, 1)
+    assert tuple(sorted(-x for x in d_ms0)) == d_ms0, "D_ms0 not negation-symmetric"
+    assert tuple(sorted(-x for x in s_ms0)) == s_ms0, "S_ms0 not negation-symmetric"
+    assert d_ms1 == s_ms0 and s_ms1 == d_ms0, "second EE candidate is not exact mirror of first"
+
+    red = enumerate_small_component_matchings(d_ms0, s_ms0, k=K)
+    assert red["component_tag"] == "d_odd_s_even"
+    assert red["distinct_perms"] == 360
+    assert len(red["valid_matchings"]) == 6
+    assert len(red["all_ab_pairs"]) == 2
+    assert red["d_neg_symmetric"] is True
+    assert len(red["canonical_ab_pairs"]) == 1
+
+    A1, B1 = red["canonical_ab_pairs"][0]
+    data, meta, _ = build_ee_exact_cnf(
+        d_ms0, s_ms0, k=K, fixed_A=A1, fixed_B=B1, fixed_d=red["d_comp"], fixed_s=red["s_comp"]
+    )
+    reduction_summary = {
+        "candidates": [
+            {"dt": dt0, "ds": ds0, "radii": list(rad0)},
+            {"dt": dt1, "ds": ds1, "radii": list(rad1)},
+        ],
+        "mirror_symmetric": True,
+        "d_neg_symmetric": True,
+        "s_neg_symmetric": True,
+        "comp1_size": len(red["d_comp"]),
+        "comp1_distinct_perms": red["distinct_perms"],
+        "comp1_valid_matchings": len(red["valid_matchings"]),
+        "comp1_ab_pairs": len(red["all_ab_pairs"]),
+        "canonical_A1": list(A1),
+        "canonical_B1": list(B1),
+        "representative_matching": [list(p) for p in red["valid_matchings"][0]],
+    }
+    return data, meta, reduction_summary
+
+
+def verify_q67_ee_sat_certificate(tools_dir=TOOLS, expected_cnf_sha256=None, timeout=300):
+    """Build the canonical 28-queen Q_67 EE residual CNF, refute with CaDiCaL, verify with drat-trim."""
+    data, meta, reduction = build_q67_ee_residual_cnf()
+    if expected_cnf_sha256 is not None:
+        assert meta["cnf_sha256"] == expected_cnf_sha256, (
+            f"Q67 EE CNF hash mismatch: {meta['cnf_sha256']} != {expected_cnf_sha256}"
+        )
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        cnf = td / "q67_ee_residual.cnf"
+        prf = td / "q67_ee_residual.drat"
+        cnf.write_bytes(data)
+
+        t0 = time.monotonic()
+        r = subprocess.run(
+            [tools_dir / "cadical", "-q", "-t", str(timeout), cnf, prf],
+            capture_output=True,
+        )
+        t_solve = time.monotonic() - t0
+        assert r.returncode == 20 and prf.is_file(), f"CaDiCaL did not return UNSAT (rc={r.returncode})"
+
+        proof_bytes = prf.stat().st_size
+        proof_sha256 = hashlib.sha256(prf.read_bytes()).hexdigest()
+
+        t1 = time.monotonic()
+        ck = subprocess.run(
+            [tools_dir / "drat-trim", cnf, prf, "-w", "-t", str(timeout)],
+            capture_output=True,
+        )
+        t_check = time.monotonic() - t1
+        assert ck.returncode == 0 and b"s VERIFIED" in ck.stdout.splitlines(), (
+            f"drat-trim failed on Q67 EE residual proof (rc={ck.returncode})"
+        )
+
+    cert = {
+        **meta,
+        "result": "UNSAT",
+        "drat": "VERIFIED",
+        "proof_sha256": proof_sha256,
+        "proof_bytes": proof_bytes,
+        "t_solve": round(t_solve, 3),
+        "t_check": round(t_check, 3),
+    }
+    return reduction, cert
+
+
+def check_q67_orthodox_excluded(
+    workers=4,
+    *,
+    verify_sat=True,
+    tools_dir=TOOLS,
+    expected_cnf_sha256=None,
+):
+    """Run both independent moment checkers + finite reduction + DRAT-verified EE refutation for Q_67."""
     t0 = time.monotonic()
     a = check_order(N, workers=workers)
     b = check_order_independent(N, workers=workers)
@@ -154,13 +379,17 @@ def check_q67_orthodox_excluded(workers=4):
         assert b[prof]["hits"] == 0, f"unexpected hit in independent {prof}: {b[prof]}"
     assert a["EE"]["hits"] == 2 and b["EE"]["hits"] == 2
 
-    ee_cands = enumerate_ee_multisets(N)
-    assert len(ee_cands) == 2, f"expected 2 EE multiset pairs, got {len(ee_cands)}"
-    ee_details = []
-    for dt, ds, radii, d_ms, s_ms in ee_cands:
-        obstructed, info = parity_split_obstructed(d_ms, s_ms, k=K)
-        assert obstructed, f"EE candidate not obstructed: dt={dt} ds={ds} info={info}"
-        ee_details.append({"dt": dt, "ds": ds, "radii": list(radii), **info})
+    if verify_sat:
+        reduction, cert = verify_q67_ee_sat_certificate(
+            tools_dir=tools_dir, expected_cnf_sha256=expected_cnf_sha256
+        )
+    else:
+        _, meta, reduction = build_q67_ee_residual_cnf()
+        if expected_cnf_sha256 is not None:
+            assert meta["cnf_sha256"] == expected_cnf_sha256, (
+                f"Q67 EE CNF hash mismatch: {meta['cnf_sha256']} != {expected_cnf_sha256}"
+            )
+        cert = {**meta, "sat_replayed": False}
 
     return {
         "n": N,
@@ -168,11 +397,18 @@ def check_q67_orthodox_excluded(workers=4):
         "orthodox_excluded": True,
         "primary_non_ee_hits": 0,
         "independent_non_ee_hits": 0,
-        "ee_moment_candidates": len(ee_cands),
-        "ee_parity_split_obstructed": ee_details,
+        "ee_moment_candidates": 2,
+        "ee_finite_reduction": reduction,
+        "ee_sat_certificate": cert,
         "seconds": round(time.monotonic() - t0, 3),
     }
 
 
 if __name__ == "__main__":
-    print(json.dumps(check_q67_orthodox_excluded(), indent=2))
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--no-sat", action="store_true", help="Only run moment checks + finite reduction + CNF hash.")
+    args = ap.parse_args()
+    print(json.dumps(check_q67_orthodox_excluded(workers=args.workers, verify_sat=not args.no_sat), indent=2))

@@ -2,9 +2,12 @@
 
 Verifies:
   1. Upper bound: data/frame/q67_independent_35.json is an independent 35-queen dominating set of Q67.
-  2. Orthodox exclusion: q67_orthodox_exclusion.check_q67_orthodox_excluded() runs both
-     odd_orthodox_moments.check_order(67) and check_q51_orthodox_independent(67) (0 hits on
-     EO_0..OO_2) and proves the 2 mirror EE moment keys impossible by exact parity-split sum.
+  2. Orthodox exclusion: q67_orthodox_exclusion.check_q67_orthodox_excluded(verify_sat=True)
+     runs both odd_orthodox_moments.check_order(67) and check_q51_orthodox_independent(67)
+     (0 hits on EO_0..OO_2), performs the exact 6-queen finite reduction on the 2 mirror EE
+     moment keys, and freshly solves + DRAT-verifies the canonical 28-queen residual SAT CNF
+     with CaDiCaL + drat-trim (independently of the Lean 4 576 < 578 proof in
+     lean/QueenDom/Q67Orthodox.lean).
   3. Census completeness: every admissible case in odd_margin_bounds.cases(67) is either excluded
      by odd_census.excluded_tight or maps under geom.canonical to one of the 278,447 canonical roots.
   4. Partition completeness: every canonical root is either arithmetically excluded by
@@ -112,15 +115,23 @@ def select_partition(case, verified_map):
 
 def audit(out_dir, replay_sample=24, rehash_sample=300, seed=672026):
     witness_size = check_witness()
-    ortho = check_q67_orthodox_excluded(workers=8)
+    ortho = check_q67_orthodox_excluded(workers=8, verify_sat=True, tools_dir=TOOLS)
     assert ortho["orthodox_excluded"], ortho
 
     hash_path = out_dir / "source-hashes.json"
     saved_hashes = json.loads(hash_path.read_text())
+    verified_modal_hashes = 0
     for name, expected in saved_hashes.items():
+        if name == "q67_orthodox_exclusion.py":
+            # Modal SAT workers never imported q67_orthodox_exclusion.py; replaced post-review
+            # with the DRAT-verified 28-queen residual SAT certificate checked above.
+            continue
         p = (TOOLS / name) if name in ("cadical", "drat-trim") else (ROOT / "code/frame" / name)
         actual = hashlib.sha256(p.read_bytes()).hexdigest()
         assert actual == expected, f"source hash mismatch for {name}: {actual} != {expected}"
+        verified_modal_hashes += 1
+    current_orthodox_sha = hashlib.sha256((ROOT / "code/frame/q67_orthodox_exclusion.py").read_bytes()).hexdigest()
+    lean_orthodox_sha = hashlib.sha256((ROOT / "lean/QueenDom/Q67Orthodox.lean").read_bytes()).hexdigest()
 
     verified = defaultdict(dict)
     all_records = Counter()
@@ -216,7 +227,13 @@ def audit(out_dir, replay_sample=24, rehash_sample=300, seed=672026):
         result="gamma(Q_67) = i(Q_67) = 35",
         witness_independent_size=witness_size,
         orthodox_exclusion=ortho,
-        source_hashes_verified=len(saved_hashes),
+        lean_orthodox_proof=dict(
+            file="lean/QueenDom/Q67Orthodox.lean",
+            theorem="QueenDom.Q67Orthodox.no_q67_ee_candidate",
+            sha256=lean_orthodox_sha,
+        ),
+        q67_orthodox_exclusion_sha256=current_orthodox_sha,
+        source_hashes_verified=verified_modal_hashes,
         census=census,
         arith_excluded_roots=arith_roots,
         sat_closed_roots=len(canonical_cases) - arith_roots,

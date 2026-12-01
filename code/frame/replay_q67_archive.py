@@ -1,13 +1,18 @@
 """Verify the Q67 proof release from its portable proof index.
 
 Run with --index-only to verify the independent 35-queen placement, the global
-orthodox exclusion (dual moment checkers + exact EE parity-split obstruction),
-the full census, all symmetry references, all 27,291 arithmetic colour-perimeter
-exclusions, and all 251,156 exact hybrid cube partitions (~30 s).
+orthodox exclusion (dual moment checkers + 6-queen finite reduction + pinned 28-queen
+EE residual CNF SHA-256), the full census, all symmetry references, all 27,291
+arithmetic colour-perimeter exclusions, and all 251,156 exact hybrid cube partitions (~30 s).
+
+Run with --check-orthodox-sat to also freshly solve and DRAT-verify the 28-queen EE
+orthodox residual CNF with CaDiCaL + drat-trim (~61 s), independently of the formal
+Lean 4 proof in lean/QueenDom/Q67Orthodox.lean.
 
 Run with --regenerate to reconstruct every SAT leaf CNF, check its SHA-256 digest
 against the index, generate a fresh DRAT proof with CaDiCaL, and verify it with
-drat-trim. Supports --case, --cube, --workers, and resumable --record checkpoints.
+drat-trim (and, when no --case filter is given, also freshly DRAT-verify the 28-queen
+EE orthodox residual CNF). Supports --case, --cube, --workers, and resumable --record checkpoints.
 """
 import argparse
 from collections import Counter
@@ -66,8 +71,27 @@ def check_witness():
         raise ValueError("Q67 witness misses a square")
 
 
-def check_orthodox(workers=4):
-    res = check_q67_orthodox_excluded(workers=workers)
+EXPECTED_EE_CNF_SHA256 = "0e281f988655929f578e960db257cff8ad356a8b67bb3d4e6d0381e2374b4b37"
+
+
+def _expected_ee_cnf_sha256(index_path):
+    summary_path = index_path.with_name("release-summary.json")
+    if summary_path.is_file():
+        summary = json.loads(summary_path.read_text())
+        sat_cert = summary.get("orthodox_exclusion", {}).get("ee_sat_certificate", {})
+        if "cnf_sha256" in sat_cert:
+            return sat_cert["cnf_sha256"]
+    return EXPECTED_EE_CNF_SHA256
+
+
+def check_orthodox(index_path, workers=4, verify_sat=False):
+    expected_sha = _expected_ee_cnf_sha256(index_path)
+    res = check_q67_orthodox_excluded(
+        workers=workers,
+        verify_sat=verify_sat,
+        tools_dir=TOOLS,
+        expected_cnf_sha256=expected_sha,
+    )
     if not res["orthodox_excluded"]:
         raise ValueError("Q67 orthodox exclusion check failed")
     return res
@@ -294,7 +318,11 @@ def audited_rows(index, selected_cases, cube, index_only, counts):
 
 def run(args, selected_cases, record):
     check_witness()
-    check_orthodox(workers=min(args.workers, 8))
+    verify_orthodox_sat = args.check_orthodox_sat or (args.regenerate and not selected_cases)
+    ortho = check_orthodox(args.index, workers=min(args.workers, 8), verify_sat=verify_orthodox_sat)
+    if args.check_orthodox_sat:
+        print(json.dumps(ortho, indent=2, sort_keys=True))
+        return
     counts = Counter()
     frames = audited_rows(args.index, selected_cases, args.cube, args.index_only, counts)
     previous = dict(record.completed) if record else {}
@@ -350,12 +378,15 @@ def run(args, selected_cases, record):
 
     if previous:
         raise ValueError("checkpoint contains roots outside this selection")
+    out = dict(counts)
+    out["orthodox_ee_cnf_sha256"] = ortho["ee_sat_certificate"]["cnf_sha256"]
+    out["orthodox_ee_sat_replayed"] = (ortho["ee_sat_certificate"].get("drat") == "VERIFIED")
     if record:
         scope = "selected-proofs" if selected_cases else "full"
-        final = {"result": scope, "inputs_sha256": record.inputs_hash, "counts": dict(counts)}
+        final = {"result": scope, "inputs_sha256": record.inputs_hash, "counts": out}
         if record.last != final:
             record.append(final, force_sync=True)
-    print(json.dumps(dict(counts), sort_keys=True))
+    print(json.dumps(out, sort_keys=True))
 
 
 def main():
@@ -363,6 +394,7 @@ def main():
     parser.add_argument("index", type=Path)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--index-only", action="store_true")
+    mode.add_argument("--check-orthodox-sat", action="store_true")
     mode.add_argument("--regenerate", action="store_true")
     parser.add_argument("--record", type=Path)
     parser.add_argument("--case", action="append", type=lambda x: tuple(map(int, x.split(","))))
@@ -374,6 +406,8 @@ def main():
     if not __debug__:
         parser.error("proof checks require Python assertions")
     selected_cases = set(args.case or ())
+    if args.check_orthodox_sat and (selected_cases or args.cube is not None):
+        parser.error("--check-orthodox-sat cannot be combined with --case or --cube")
     if args.cube is not None and (len(selected_cases) != 1 or args.index_only):
         parser.error("--cube requires --case and --regenerate")
     if args.record is None:

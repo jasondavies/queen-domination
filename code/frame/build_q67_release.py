@@ -63,7 +63,7 @@ def sha256_file(path):
 
 def build_release(src_dir, dst_dir):
     dst_dir.mkdir(parents=True, exist_ok=True)
-    ortho = check_q67_orthodox_excluded(workers=8)
+    ortho = check_q67_orthodox_excluded(workers=8, verify_sat=True, tools_dir=ROOT / "tools")
     assert ortho["orthodox_excluded"], f"Q67 orthodox not excluded: {ortho}"
 
     canonical_list = canonical_surviving_cases(N)
@@ -168,6 +168,8 @@ def build_release(src_dir, dst_dir):
     tmp_jsonl.unlink()
 
     selected_sat_leaves = sum(v for k, v in rule_counts.items() if k != "arith-colour-q59")
+    source_hashes = json.loads((src_dir / "source-hashes.json").read_text())
+    source_hashes["q67_orthodox_exclusion.py"] = sha256_file(ROOT / "code/frame/q67_orthodox_exclusion.py")
     summary = {
         "board": N,
         "domination_number": 35,
@@ -175,6 +177,11 @@ def build_release(src_dir, dst_dir):
         "witness_file": "data/frame/q67_independent_35.json",
         "witness_sha256": sha256_file(ROOT / "data/frame/q67_independent_35.json"),
         "orthodox_exclusion": ortho,
+        "lean_orthodox_proof": {
+            "file": "lean/QueenDom/Q67Orthodox.lean",
+            "theorem": "QueenDom.Q67Orthodox.no_q67_ee_candidate",
+            "sha256": sha256_file(ROOT / "lean/QueenDom/Q67Orthodox.lean"),
+        },
         "census": {
             "admissible_on_canonical_frames": total_admissible,
             "excluded_prop21": prop21_excl,
@@ -201,7 +208,7 @@ def build_release(src_dir, dst_dir):
             "selected_total_cpu_hours": round((total_solve_s + total_check_s) / 3600.0, 2),
             "selected_drat_proof_gb": round(total_proof_bytes / 1e9, 2),
         },
-        "source_hashes": json.loads((src_dir / "source-hashes.json").read_text()),
+        "source_hashes": source_hashes,
     }
     summary_path = dst_dir / "release-summary.json"
     summary_path.write_text(json.dumps(summary, indent=2) + "\n")
