@@ -39,8 +39,9 @@ four ingredients:
 distinct missing diagonals;
 (ii) global arithmetic exclusion of orthodox covers on odd boards via
 two independent diagonal-moment enumerators, supplemented at $Q_{67}$ by
-an exact parity-split sum obstruction that closes two mirror-symmetric
-even-axis moment candidates without SAT, together with an analogous
+a Lean~4-formalised sum-of-maxima contradiction ($576<578$) and an
+independent DRAT-verified 28-queen SAT certificate closing the two
+mirror-symmetric even-axis moment candidates, together with an analogous
 odd-line monochromatic moment exclusion for even boards;
 (iii) arithmetic colour-perimeter elimination, forced corner-waste
 bounds, colour-split square profiles, box-diagonal splitting, and
@@ -345,9 +346,9 @@ difference neighbourhoods directly on the target grid, verifying the
 same necessary moment identities independently of the prefix order.
 \end{itemize}
 As a positive control, both enumerators recover the known orthodox
-covers on $Q_{43}$ (Neuhaus's $\mathrm{EE}$ 22-cover) and $Q_{55}$ (an
-$\mathrm{EE}$ 28-cover), and find 0 hits across all six profiles on
-$Q_{47}$ in under 1\,s.
+cover profile on $Q_{43}$ (Neuhaus's $\mathrm{EO}_0$ 22-cover) and
+retain $\mathrm{EE}$/$\mathrm{EO}_0$ candidates on $Q_{55}$, and find 0
+hits across all six profiles on $Q_{47}$ in under 1\,s.
 
 \begin{proposition}\label{prop:ortho_enum}
 Both independent moment enumerators establish:
@@ -365,9 +366,12 @@ and its mirror with $(\delta_T,\delta_S)=(3,1)$ (verified in $5.3\,\mathrm{s}$).
 
 At $n=67$, first and second diagonal moments alone leave two mirror
 $\mathrm{EE}$ candidates, making $Q_{67}$ the first odd board in this
-series where global orthodox exclusion requires a further arithmetic
-argument. A short parity-split sum check eliminates both candidates
-completely.
+series where global orthodox exclusion requires a further step beyond
+moment matching. A self-contained sum-of-maxima inequality ($576<578$)
+eliminates both candidates completely; it is formally proved in Lean~4
+(\file{lean/QueenDom/Q67Orthodox.lean}) and also confirmed independently
+by a DRAT-verified 28-queen SAT certificate
+(\file{code/frame/q67_orthodox_exclusion.py}).
 
 \begin{proposition}\label{prop:q67_ee}
 The board $Q_{67}$ admits no $\mathrm{EE}$ orthodox 34-queen cover.
@@ -377,8 +381,8 @@ In an $\mathrm{EE}$ cover of $Q_{67}$, write the 34 queens as
 $(2a_i,2b_i)$ where $\{a_i\}_{i=1}^{34}=\{b_i\}_{i=1}^{34}=\{0,1,\ldots,33\}$,
 and set $d_i=a_i-b_i$ and $s_i=a_i+b_i-33$. The involution
 $(a,b)\mapsto(a,33-b)$ preserves the set of even-line permutations and
-exchanges $d_i$ with $-s_i$ (and hence $(\delta_T,\delta_S)$ with
-$(\delta_S,\delta_T)$). It therefore suffices to refute the unique
+exchanges $d_i$ with $s_i$ identically (and hence $(\delta_T,\delta_S)$
+with $(\delta_S,\delta_T)$). It therefore suffices to refute the unique
 moment-compatible multiset pair $(D_{\mathrm{ms}},S_{\mathrm{ms}})$
 returned by Proposition~\ref{prop:ortho_enum} for
 $(\delta_T,\delta_S)=(1,3)$:
@@ -391,49 +395,77 @@ S_{\mathrm{ms}} &= \{-25,-23,\ldots,-17,-17,\ldots,-1,1,\ldots,17,17,\ldots,23,2
 where the repeated entries are $0$ in $D_{\mathrm{ms}}$ (deficit $1$)
 and $-17,0,17$ in $S_{\mathrm{ms}}$ (deficit $3$).
 
-For every queen $i$, $d_i+s_i=2a_i-33$ is odd, so $d_i$ and $s_i$ have
-opposite parity. Consequently, the six queens $I_1$ carrying the six
-odd entries $\{-5,-3,-1,1,3,5\}$ of $D_{\mathrm{ms}}$ must carry
-precisely the six even entries $\{-4,-2,0,0,2,4\}$ of $S_{\mathrm{ms}}$.
-Since $a_i=(33+s_i+d_i)/2$ and $b_i=(33+s_i-d_i)/2$, every queen
-$i\in I_1$ satisfies
-\[
-a_i,\;b_i \;\le\; \frac{33+4+5}{2} = 21.
-\]
-Let $A_1=\{a_i:i\in I_1\}$ and $B_1=\{b_i:i\in I_1\}$. Every even
-integer in $A_1$ or $B_1$ is at most $20$.
+Set $x_i=2a_i-33=d_i+s_i$ and $y_i=2b_i-33=s_i-d_i$. Using the universal
+identity $|d+s|+|s-d|=2\max(|d|,|s|)$ for all $d,s\in\mathbb{Z}$, summing
+over all 34 queens of any permutation of $\{0,\ldots,33\}$ gives
+\begin{equation}\label{eq:q67_578}
+\sum_{i=1}^{34} \max(|d_i|,|s_i|)
+= \frac{1}{2}\sum_{i=1}^{34}(|x_i|+|y_i|)
+= \sum_{a=0}^{33}|2a-33|
+= 2(1+3+\cdots+33) = 2\cdot 17^2 = 578.
+\end{equation}
+Because $d_i+s_i=2a_i-33$ is odd, $d_i$ and $s_i$ have opposite parity
+for every queen $i$. Partition $\{1,\ldots,34\}=I_1\cup I_2$, where
+$I_1$ consists of the 6 queens carrying the odd entries
+$\{\pm 1,\pm 3,\pm 5\}$ of $D_{\mathrm{ms}}$ (and hence the 6 even
+entries $\{0,0,\pm 2,\pm 4\}$ of $S_{\mathrm{ms}}$), and $I_2$ consists
+of the remaining 28 queens carrying the 28 even entries of
+$D_{\mathrm{ms}}$ and the 28 odd entries of $S_{\mathrm{ms}}$.
 
-Every remaining queen $i\notin I_1$ has $d_i=a_i-b_i$ even, so
-$a_i\equiv b_i\pmod 2$. If $a_i,b_i$ are both even then
-$s_i=a_i+b_i-33\equiv 3\pmod 4$, whereas if $a_i,b_i$ are both odd then
-$s_i\equiv 1\pmod 4$. The odd entries of $S_{\mathrm{ms}}$ contain
-exactly 14 elements congruent to $3\pmod 4$, namely
+On $I_2$, the elementary inequality
+$\max(u,v)\le 14+\max(u-14,0)+\max(v-14,0)$ for all $u,v\ge 0$ yields
+\begin{align}
+\sum_{i\in I_2}\max(|d_i|,|s_i|)
+&\le 28\cdot 14
+  + \sum_{i\in I_2}\max(|d_i|-14,0)
+  + \sum_{i\in I_2}\max(|s_i|-14,0) \nonumber\\
+&= 392 + 2(2+4+6+8+10+12) + 2(1+3+3+5+7+9+11) \nonumber\\
+&= 392 + 84 + 78 = 554.\label{eq:q67_554}
+\end{align}
+
+On $I_1$, the sets $X=\{x_i:i\in I_1\}$ and $Y=\{y_i:i\in I_1\}$ are
+6-element sets of distinct odd integers satisfying
 \[
-\{-25,-21,-17,-17,-13,-9,-5,-1,3,7,11,15,19,23\},
+\sum_{x\in X}x^2 + \sum_{y\in Y}y^2
+= \sum_{i\in I_1}\bigl((d_i+s_i)^2+(s_i-d_i)^2\bigr)
+= 2\sum_{i\in I_1}(d_i^2+s_i^2)
+= 2(70+40) = 220.
 \]
-whose sum is $-30$. Hence exactly 14 queens outside $I_1$ have
-$a_i,b_i$ both even. Since $\{0,2,\ldots,32\}$ has 17 elements with sum
-$272$, the sets $A_1\cap 2\mathbb{Z}$ and $B_1\cap 2\mathbb{Z}$ each
-consist of $17-14=3$ distinct even integers at most $20$. Therefore
+Define $f(z)=z^2-8|z|$ on odd integers: then $f(\pm 3)=f(\pm 5)=-15$,
+$f(\pm 1)=f(\pm 7)=-7$, and $f(z)\ge 9$ for $|z|\ge 9$. Consequently,
+every 6-element set $Z$ of distinct odd integers satisfies
+$\sum_{z\in Z}f(z)\ge 4(-15)+2(-7)=-74$, with equality if and only if
+$Z$ contains $\{\pm 3,\pm 5\}$ together with two elements of
+$\{\pm 1,\pm 7\}$, in which case
+$\sum_{z\in Z}z^2\in\{70,118,166\}$. Summing $f$ over $X$ and $Y$ gives
 \[
-\sum_{a\in A_1\cap 2\mathbb{Z}} a \;\le\; 16+18+20 = 54,
-\qquad
-\sum_{b\in B_1\cap 2\mathbb{Z}} b \;\le\; 16+18+20 = 54.
+220 - 16\sum_{i\in I_1}\max(|d_i|,|s_i|)
+= \sum_{x\in X}f(x) + \sum_{y\in Y}f(y) \;\ge\; -148.
 \]
-Summing $s_i=a_i+b_i-33$ over the 14 even--even queens outside $I_1$
-then gives
-\[
-\sum_{\substack{i\notin I_1\\ a_i,b_i\text{ even}}} s_i
-= \Bigl(272-\sum_{a\in A_1\cap 2\mathbb{Z}} a\Bigr)
- +\Bigl(272-\sum_{b\in B_1\cap 2\mathbb{Z}} b\Bigr) - 14\cdot 33
-\;\ge\; 544 - 108 - 462 = -26 > -30,
-\]
-a contradiction. (Exhaustively checking all matchings on the 6-queen
-subproblem in \file{q67_orthodox_exclusion.py} leaves only one
-transpose pair, $A_1=\{14,\ldots,19\}$ and
-$B_1=\{13,14,16,17,19,20\}$, which forces the tighter exact sum
-$-16\ne -30$.)
+Equality at $-148$ would force $\sum_{x\in X}x^2+\sum_{y\in Y}y^2$ to be
+a sum of two elements of $\{70,118,166\}$, which is impossible since none
+of $140,188,236,284,332$ equals $220$. Therefore
+$220-16\sum_{i\in I_1}\max(|d_i|,|s_i|)>-148$, whence
+$\sum_{i\in I_1}\max(|d_i|,|s_i|)<23$, so
+\begin{equation}\label{eq:q67_22}
+\sum_{i\in I_1}\max(|d_i|,|s_i|)\;\le\; 22.
+\end{equation}
+Combining \eqref{eq:q67_578}, \eqref{eq:q67_554}, and \eqref{eq:q67_22}
+gives $578\le 22+554=576$, a contradiction.
 \end{proof}
+
+As independent machine verification of Proposition~\ref{prop:q67_ee},
+\file{lean/QueenDom/Q67Orthodox.lean} formalises the exact $576<578$
+proof above in pure Lean~4 core (theorem \texttt{no\_q67\_ee\_candidate},
+zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]} only). In addition,
+\file{code/frame/q67_orthodox_exclusion.py} exhaustively enumerates the
+360 distinct permutations of the 6-queen component $I_1$ (yielding 6
+feasible matchings on 2 transposed index-set pairs, canonical to 1) and
+encodes the exact-multiplicity 28-queen residual problem ($336$ allowed
+cells, $598$ variables, $8{,}547$ clauses, with zero orthodox or
+modulo-$4$ assumptions); CaDiCaL refutes it in $24.1\,\mathrm{s}$ and
+\texttt{drat-trim} verifies the DRAT proof in $27.9\,\mathrm{s}$.
 
 \begin{corollary}\label{cor:nonortho}
 For $n\in\{51,59,63,67\}$, no orthodox $(n+1)/2$-queen cover of $Q_n$
@@ -738,11 +770,19 @@ excluded $Q_{15}$ cases).
 \item \file{test_even_enc_opt.py} verifies positive satisfiability on
 25 known even-board covers (including Weakley's $Q_{30}$ 15-cover) and
 runs full DRAT-verified refutations of $Q_{14}$ and $Q_{16}$.
+\item \file{test_q67_orthodox_exclusion.py} tests the $Q_{67}$
+$\mathrm{EE}$ reduction and exact-multiplicity SAT encoder on realized
+permutations (all 24 permutations at $k=4$, all 720 at $k=6$ including
+a valid 6-queen $\mathrm{EE}$ cover of $Q_{11}$, a $k=34$ swap, 21
+random permutations through $k=34$, and Neuhaus's $Q_{43}$ 0-1-cover)
+and checks exact equality between \file{enumerate_ee_multisets(67)} and
+the multisets formalised in \file{lean/QueenDom/Q67Orthodox.lean}.
 \item For each of the nine boards, an independent audit script
 (\file{check_q<N>_closeout.py} for $N\in\{51,59,63,66,67\}$ and
 \file{check_even_closeout.py} for $Q_{68},Q_{70},Q_{72},Q_{74}$)
 verifies the upper-bound witness, re-runs both independent moment
-checkers (and Proposition~\ref{prop:q67_ee} for $Q_{67}$), checks all
+checkers (and freshly DRAT-verifies the 28-queen $\mathrm{EE}$
+residual CNF for $Q_{67}$), checks all
 pinned encoder and tool SHA-256 digests, rebuilds the complete census
 and partition cover, re-hashes 333--583 sampled leaf CNFs (including
 every \texttt{diagrep} and \texttt{no-odd-perm} leaf), and performs
@@ -750,7 +790,7 @@ every \texttt{diagrep} and \texttt{no-odd-perm} leaf), and performs
 \end{itemize}
 
 \paragraph{Portable replay from a clean checkout.}
-At repository revision \texttt{3120b24} \cite{software}, each board
+At repository revision \texttt{be01145} \cite{software}, each board
 $N\in\{51,59,63,66,67,68,70,72,74\}$ has a self-contained portable
 release under \file{data/frame/q<N>_release/} containing
 \file{proof-index.jsonl.zst}, \file{release-summary.json}, and
@@ -781,7 +821,6 @@ appear in each board's \file{release-summary.json}).}
 \label{tab:digests}
 \end{table}
 
-\newpage
 After installing \file{requirements.txt} and building the pinned
 CaDiCaL and \texttt{drat-trim} binaries via
 \texttt{sh scripts/get\_tools.sh},
@@ -797,15 +836,24 @@ board) or full resumable SAT+DRAT replay for any board $N$:
 \end{verbatim}
 Adding \texttt{-{}-case ml,mr,mb,mt,dR,dC,dT,dS} (and optionally
 \texttt{-{}-cube <bits>}) regenerates, hash-checks, solves, and
-DRAT-verifies any single leaf.
+DRAT-verifies any single leaf. For $Q_{67}$, passing
+\texttt{-{}-check-orthodox-sat} freshly replays the 28-queen
+$\mathrm{EE}$ residual DRAT proof ($\sim 56\,\mathrm{s}$), and running
+\texttt{lean} \file{QueenDom/Q67Orthodox.lean} inside \file{lean/}
+independently verifies the Lean~4 $576<578$ proof ($\sim 3\,\mathrm{s}$).
 
-\paragraph{AI assistance.}
+\paragraph{AI assistance and review.}
 AI systems assisted in designing and implementing the arithmetic
-reductions, SAT encoders, verification and replay software,
-computational audits, and manuscript drafting under the author's
-direction. All claims are backed by the executable checks, independent
-dual enumerators, soundness test suites, and portable proof indices in
-\cite{software}.
+reductions, Lean~4 formalisation, SAT encoders, verification and replay
+software, computational audits, and manuscript drafting under the
+author's direction. An independent external review of an earlier draft
+caught a faulty modulo-$4$ inference in Proposition~\ref{prop:q67_ee}
+and provided an independent SAT refutation of that step; we replaced the
+argument with the $576<578$ proof above, formalised it in Lean~4, added
+the independent DRAT-verified 28-queen SAT certificate, and expanded the
+positive-control test suite. All claims are backed by the executable
+checks, Lean~4 theorem, independent dual enumerators, soundness test
+suites, and portable proof indices in \cite{software}.
 
 \appendix
 \section{Explicit upper-bound placements}\label{app:witnesses}
@@ -894,7 +942,7 @@ queen domination numbers up to $n=46$}, Hexagon, 2026.
 queen domination on odd boards}, Hexagon, 2026.
 \href{https://hexagonmath.org/2611.01246v1}{2611.01246v1}.
 \bibitem{software} J.~Davies, \emph{Queen domination} (repository),
-\href{https://github.com/jasondavies/queen-domination/tree/3120b24c06f6f07b8de2c21ab72eec0b14fb0182}{revision \texttt{3120b24}}.
+\href{https://github.com/jasondavies/queen-domination/tree/be01145794defbe30ff9620c43a3577273c0248c}{revision \texttt{be01145}}.
 \bibitem{Djukic} A.~\DJ uki\'c, \emph{The Queen Domination Number of the
 $48\times48$ Chessboard: $\gamma(Q_{48})=25$}, Zenodo, 2026.
 \href{https://doi.org/10.5281/zenodo.24537290}{doi:10.5281/zenodo.24537290}.
