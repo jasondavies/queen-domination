@@ -8,6 +8,8 @@ Computer-assisted, DRAT-certified proofs determining the domination and independ
 
 Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions including $\gamma(Q_{71}) = 36$ ([dissertation](https://kups.ub.uni-koeln.de/2916/)), and E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), this determines $\gamma(Q_n)$ for every **$n \le 74$**.
 
+![Independent dominating sets for Q67 (35 queens) and Q74 (38 queens)](paper/q67_q74_witnesses.svg)
+
 ## Summary of certified results
 
 | Board | Result | Upper-bound witness | Canonical roots | Arith. excluded | SAT leaves | Selected CPU | Portable release |
