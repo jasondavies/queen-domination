@@ -62,7 +62,7 @@ To verify **all four pre-SAT mathematical pruning layers** across $Q_{47}\text{�
 # Clean from-scratch pure Lean 4 core build + axiom audit (~2.8 min wall):
 bash lean/check_q74.sh
 
-# Cross-check executable Lean predicates vs Python (266,246 evaluations, 0 mismatches):
+# Cross-check executable Lean predicates vs Python (296,717 evaluations, 0 mismatches):
 .venv/bin/python code/frame/test_lean_q74_equivalence.py
 ```
 
@@ -125,7 +125,7 @@ Every mathematical pruning layer applied before SAT across $Q_{47}\text{–}Q_{7
 3. **Even-board odd-line monochromatic moment exclusion** ([EvenOddlineMoments.lean](lean/QueenDom/EvenOddlineMoments.lean)): proves `evenOddlineExcluded_sound` and kernel-verifies `no_oddline_cover_q66`, `q68`, `q70`, `q72`, and `q74` (`by decide`).
 4. **End-to-end six-profile odd-board orthodox exclusion** ([OddOrthodoxComplete.lean](lean/QueenDom/OddOrthodoxComplete.lean), built on [OddOrthodoxProfiles.lean](lean/QueenDom/OddOrthodoxProfiles.lean), [OddOrthodoxArith.lean](lean/QueenDom/OddOrthodoxArith.lean), [OddOrthodoxPureCheckers.lean](lean/QueenDom/OddOrthodoxPureCheckers.lean), [OddOrthodoxHoleCheckers.lean](lean/QueenDom/OddOrthodoxHoleCheckers.lean), and [Q67Orthodox.lean](lean/QueenDom/Q67Orthodox.lean)): proves the six-profile classification, Combinatorial Nullstellensatz forcing of $(x_0, y_0) \in D$ in `OO_2`, general `OO_1` without assuming $y_{\mathrm{dup}} = y_0$, soundness of all six moment checkers, and kernel-verified `no_orthodox_cover_q47`, `q51`, `q59`, `q63`, and `q67` (composing $Q_{67}$ `EE` directly with `Q67Orthodox.no_q67_ee_candidate`).
 
-Running [lean/check_q74.sh](lean/check_q74.sh) builds all 16 modules cleanly from scratch in ~2.8 min wall-clock and audits every `#print axioms` output; [test_lean_q74_equivalence.py](code/frame/test_lean_q74_equivalence.py) cross-checks the executable Lean predicates against Python across 266,246 evaluations (`0` mismatches).
+Running [lean/check_q74.sh](lean/check_q74.sh) builds all 16 modules cleanly from scratch in ~2.8 min wall-clock and audits every `#print axioms` output; [test_lean_q74_equivalence.py](code/frame/test_lean_q74_equivalence.py) cross-checks the executable Lean predicates against Python across 296,717 evaluations (all $Q_{14}\text{–}Q_{23}$ cases, all $Q_{47}\text{–}Q_{74}$ square cases, and 2,000 stratified nonsquare cases per production board; `0` mismatches).
 
 ---
 

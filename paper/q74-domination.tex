@@ -839,9 +839,10 @@ A clean from-scratch check via \texttt{bash lean/check\_q74.sh} runs in
 $2.8\,\mathrm{min}$ wall-clock, and
 \file{code/frame/test_lean_q74_equivalence.py} cross-checks the
 executable Lean census and colour-perimeter predicates against the live
-Python pipeline on 266,246 evaluations across $Q_{14}\text{--}Q_{23}$
-(exhaustive) and $Q_{47}\text{--}Q_{74}$ (all square frames plus
-stratified samples) with zero mismatches.
+Python pipeline on 296,717 evaluations across $Q_{14}\text{--}Q_{23}$
+(exhaustive) and $Q_{47}\text{--}Q_{74}$ (all square frames plus 2,000
+stratified nonsquare cases per board covering every span-parity,
+deficit, boundary, and outcome stratum) with zero mismatches.
 \item For each of the nine boards, an independent audit script
 (\file{check_q<N>_closeout.py} for $N\in\{51,59,63,66,67\}$ and
 \file{check_even_closeout.py} for $Q_{68},Q_{70},Q_{72},Q_{74}$)
@@ -855,7 +856,7 @@ every \texttt{diagrep} and \texttt{no-odd-perm} leaf), and performs
 \end{itemize}
 
 \paragraph{Portable replay from a clean checkout.}
-At repository revision \texttt{b2836f0} \cite{software}, each board
+At repository revision \texttt{404af8d} \cite{software}, each board
 $N\in\{51,59,63,66,67,68,70,72,74\}$ has a self-contained portable
 release under \file{data/frame/q<N>_release/} containing
 \file{proof-index.jsonl.zst}, \file{release-summary.json}, and
