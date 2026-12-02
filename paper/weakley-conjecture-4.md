@@ -6,14 +6,14 @@
 
 $$2,\quad4,\quad6,\quad10,\quad12,\quad18,\quad30,\quad130,\quad238.$$
 
-At every other even order $\gamma(Q_n)\ge n/2+1$. Through order 120 this inequality is an equality outside the displayed list. The same upper-bound source also gives $\gamma(Q_{122})=62$, $\gamma(Q_{126})=64$, and $\gamma(Q_{132})=67$. Also, for every even $n\le120$ except $2,10$, the independent domination number is $n/2+1$; at $2,10$ it is $n/2$. These conclusions follow by combining the theorem with the [monochromatic classification](monochromatic-half-bound.tex), Weakley’s classification of independent monochromatic half-size sets in [Proposition 19](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12), and the small orders and upper bounds in [Proposition 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=17).
+At every other even order $\gamma(Q_n)\ge n/2+1$. Through order 120 this inequality is an equality outside the displayed list. The same upper-bound source also gives $\gamma(Q_{122})=62$, $\gamma(Q_{126})=64$, and $\gamma(Q_{132})=67$. Also, for every even $n\le120$ except $2,10$, the independent domination number is $n/2+1$; at $2,10$ it is $n/2$. These conclusions follow by combining the theorem with the [monochromatic classification](queen-domination-half-bound.tex#L98), Weakley’s classification of independent monochromatic half-size sets in [Proposition 19](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12), and the small orders and upper bounds in [Proposition 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=17).
 
 ## Proof by board order
 
 | Orders | Proof |
 |---|---|
 | $n\equiv4\pmod8$ | [Odd quarter and empty-line profiles](bichromatic-odd-quarter-frames.md) |
-| $n\equiv6\pmod8$ | [Unrestricted half-size theorem](monochromatic-half-bound.tex) |
+| $n\equiv6\pmod8$ | [Unrestricted half-size covers, Proposition 8](queen-domination-half-bound.tex#L410) |
 | $n\equiv10\pmod{16}$ | [Grid means and parity](bichromatic-half-bound-mod16.md) |
 | $n\equiv18\pmod{32}$ | [Odd-half frame and fifth moments](bichromatic-odd-half-frames.md) |
 | $n\equiv2\pmod{32}$ | [Reflection and two square-sum bounds](bichromatic-remaining-odd-half.md) |

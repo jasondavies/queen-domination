@@ -4,7 +4,7 @@
 
 **Finite result.** At $n=88,104,120$, the ordinary and independent domination numbers both equal $n/2+1$.
 
-We use board indices $0,\ldots,n-1$, with $n=8h$ and $h\ge3$ odd. The [monochromatic classification](monochromatic-half-bound.tex) rules out a monochromatic half-size set at every multiple of eight. Suppose a bichromatic half-size set exists. Its queens occupy distinct rows and columns by the [empty-line reduction](bichromatic-eight-unequal.md). Each residue modulo four occurs exactly $h$ times in each empty axis by the [balanced-grid argument](bichromatic-eight-balanced.md). About the board midpoint, the empty axes are symmetric and the full difference and sum multisets coincide and are symmetric about zero. [Midpoint and label symmetries](bichromatic-eight-means.md)
+We use board indices $0,\ldots,n-1$, with $n=8h$ and $h\ge3$ odd. The [monochromatic classification](queen-domination-half-bound.tex#L98) rules out a monochromatic half-size set at every multiple of eight. Suppose a bichromatic half-size set exists. Its queens occupy distinct rows and columns by the [empty-line reduction](bichromatic-eight-unequal.md). Each residue modulo four occurs exactly $h$ times in each empty axis by the [balanced-grid argument](bichromatic-eight-balanced.md). About the board midpoint, the empty axes are symmetric and the full difference and sum multisets coincide and are symmetric about zero. [Midpoint and label symmetries](bichromatic-eight-means.md)
 
 ## The radius representation
 

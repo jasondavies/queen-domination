@@ -190,7 +190,7 @@ The checker verifies the scaling, leading and linear coefficients and discrimina
 $$d_i=W-2(H_i+L_i)$$
 because the minority and its low empty class have equal coordinate sums, and the majority and high empty class have equal sizes. Thus $d_x,d_y$ are odd, congruent modulo four, and different modulo eight. They are neither equal nor negatives of one another. The second-moment identity $d_x^2-h_x^2=d_y^2-h_y^2$ yields $|h_x|\ne|h_y|$.
 
-This contradicts the theorem for $m\ge8$. Order $18$ is covered by the complete small-order search cited by Weakley immediately before Conjecture 4. The [monochromatic classification](monochromatic-half-bound.tex) then gives the equality characterization. Weakley supplies independent covers at orders 82 and 114 of sizes 42 and 58 respectively, attaining both new lower bounds. [Weakley, Conjecture 4 and Proposition 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf)
+This contradicts the theorem for $m\ge8$. Order $18$ is covered by the complete small-order search cited by Weakley immediately before Conjecture 4. The [monochromatic classification](queen-domination-half-bound.tex#L98) then gives the equality characterization. Weakley supplies independent covers at orders 82 and 114 of sizes 42 and 58 respectively, attaining both new lower bounds. [Weakley, Conjecture 4 and Proposition 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf)
 
 ## The remaining $17$-by-$17$ grid at order 130
 

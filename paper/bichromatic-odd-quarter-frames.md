@@ -4,7 +4,7 @@
 $$
  \gamma(Q_{84})=i(Q_{84})=43,\quad \gamma(Q_{100})=i(Q_{100})=51,\quad \gamma(Q_{116})=i(Q_{116})=59.
 $$
-More generally, for every $n\equiv4\pmod8$ with $20\le n\le116$, the theorem and the monochromatic classification give $\gamma(Q_n)=i(Q_n)=n/2+1$ using Weakley's independent upper bounds. The small orders give $\gamma(Q_4)=2$, $i(Q_4)=3$, $\gamma(Q_{12})=6$ and $i(Q_{12})=7$. At $n=132$ his ordinary upper bound gives $\gamma(Q_{132})=67$. At $124$ this argument gives $\gamma(Q_{124})\ge63$. [Weakley, Proposition 21](https://doi.org/10.37236/10617) · [Monochromatic classification](monochromatic-half-bound.tex)
+More generally, for every $n\equiv4\pmod8$ with $20\le n\le116$, the theorem and the monochromatic classification give $\gamma(Q_n)=i(Q_n)=n/2+1$ using Weakley's independent upper bounds. The small orders give $\gamma(Q_4)=2$, $i(Q_4)=3$, $\gamma(Q_{12})=6$ and $i(Q_{12})=7$. At $n=132$ his ordinary upper bound gives $\gamma(Q_{132})=67$. At $124$ this argument gives $\gamma(Q_{124})\ge63$. [Weakley, Proposition 21](https://doi.org/10.37236/10617) · [Monochromatic classification](queen-domination-half-bound.tex#L98)
 
 The case $m\equiv3\pmod4$ is proved separately. [Proof for orders 12 modulo 16](bichromatic-wide-frames.md)
 
