@@ -90,17 +90,17 @@
       "drat": "VERIFIED",
       "proof_sha256": "c932bafb4c3525f7d3d9b2015217836f1289305f1ccec673ab53cbca7a9f9759",
       "proof_bytes": 82853837,
-      "t_solve": 24.177,
-      "t_check": 28.149
+      "t_solve": 28.372,
+      "t_check": 46.434
     },
-    "seconds": 56.548
+    "seconds": 80.854
   },
   "lean_orthodox_proof": {
     "file": "lean/QueenDom/Q67Orthodox.lean",
     "theorem": "QueenDom.Q67Orthodox.no_q67_ee_candidate",
     "sha256": "30fca7d72235dafdc9a9fa4900aafa05bd3ed4c7f0d7ca9a098bac2217abe1d2"
   },
-  "q67_orthodox_exclusion_sha256": "a19819bb7c7b2344ef3cf6f97fca53c6b0075824938c969c4944963717c88ffa",
+  "q67_orthodox_exclusion_sha256": "58f2bb4fdaa57bc4eefb9a07010ccc7117fdc677b6fbd505fc830a5fc01eb535",
   "source_hashes_verified": 17,
   "census": {
     "total_admissible_on_canonical_frames": 1360917,

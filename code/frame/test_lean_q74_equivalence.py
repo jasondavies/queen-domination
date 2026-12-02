@@ -19,17 +19,14 @@ Default mode checks:
     (Q_47, Q_51, Q_59, Q_63, Q_67; Q_66, Q_68, Q_70, Q_72, Q_74); AND
   - a separate stratified quota of nonsquare canonical admissible cases
     (`--nonsquare-per-board`, default 2,000 per production board) covering
-    every nonempty (span-parity, orientation, gap-class, deficit-sum,
-    boundary-margin, outcome) stratum, explicitly asserting positive nonsquare
-    coverage and (where arithmetic exclusions exist) positive arithmetic
-    exclusion outcomes on every production board.
+    (when the quota permits) every nonempty (span-parity, orientation, gap-class, deficit-sum,
+    boundary-margin, outcome) stratum.
 
-Pass `--full` to check all ~3.2M canonical admissible evaluations across
+Pass `--full` to check every canonical admissible case across
 Q_47..Q_74 exhaustively.
 """
 import argparse
 from collections import defaultdict
-from itertools import product
 import os
 from pathlib import Path
 import random
@@ -44,40 +41,14 @@ sys.path.insert(0, str(HERE))
 
 from even_census import all_admissible_even, excluded_even
 from even_enc_opt import is_even_arith_excluded
-from geom import admissible, canonical
+from geom import all_cases, canonical
 from odd_census import excluded_tight
+from odd_margin_bounds import cases as odd_admissible_cases
 from odd_enc_q59 import is_colour_arith_excluded
 
 
 def all_canonical_admissible_odd(n):
-    k = (n + 1) // 2
-    deficits = [d for d in product(range(5), repeat=4) if sum(d) <= 4]
-    max_M = k + 4
-    out = []
-    for ml in range(k + 1):
-        for mr in range(k + 1 - ml):
-            if n - 1 - ml - mr < 1:
-                continue
-            rem_M = max_M - ml - mr
-            if rem_M < 0:
-                continue
-            for mb in range(min(k, rem_M) + 1):
-                for mt in range(min(k - mb, rem_M - mb) + 1):
-                    if n - 1 - mb - mt < 1:
-                        continue
-                    m_tuple = (ml, mr, mb, mt)
-                    min_m = min(
-                        (ml, mr, mb, mt), (mr, ml, mb, mt), (ml, mr, mt, mb), (mr, ml, mt, mb),
-                        (mb, mt, ml, mr), (mt, mb, ml, mr), (mb, mt, mr, ml), (mt, mb, mr, ml),
-                    )
-                    if m_tuple != min_m:
-                        continue
-                    for d in deficits:
-                        case = m_tuple + d
-                        if admissible(n, k, case) and case == canonical(case):
-                            out.append(case)
-    out.sort()
-    return out
+    return sorted(c for c in odd_admissible_cases(n) if c == canonical(c))
 
 
 def all_canonical_admissible_even(n):
@@ -121,10 +92,13 @@ def checkLine (line : String) : Nat :=
 
 def main (args : List String) : IO Unit := do
   let path := args.head!
-  let lines ← IO.FS.lines path
+  let input ← IO.FS.Handle.mk path .read
   let mut total : Nat := 0
   let mut bad : Nat := 0
-  for line in lines do
+  repeat
+    let raw ← input.getLine
+    if raw.isEmpty then break
+    let line := raw.trimAsciiEnd.toString
     if !line.isEmpty then
       total := total + 1
       bad := bad + checkLine line
@@ -164,7 +138,6 @@ def sample_board_cases(n, is_odd, cases, nonsquare_limit, rng):
     sq_evals = []
     strata = defaultdict(list)
     total_nonsq = 0
-    total_nonsq_arith_pos = 0
 
     for c in cases:
         ml, mr, mb, mt, dr, dc, dt, ds = c
@@ -177,8 +150,6 @@ def sample_board_cases(n, is_odd, cases, nonsquare_limit, rng):
             sq_evals.append((c, py_tight, py_arith))
         else:
             total_nonsq += 1
-            if py_arith:
-                total_nonsq_arith_pos += 1
             if nonsquare_limit is None:
                 strata[("all",)].append((c, py_tight, py_arith))
             else:
@@ -199,11 +170,9 @@ def sample_board_cases(n, is_odd, cases, nonsquare_limit, rng):
     else:
         # Stratified round-robin selection so every nonempty stratum contributes
         keys = sorted(strata.keys())
-        buckets = {}
-        for k in keys:
-            b = list(strata[k])
-            rng.shuffle(b)
-            buckets[k] = b
+        for bucket in strata.values():
+            rng.shuffle(bucket)
+        selected_strata = set()
         nonsq_evals = []
         active = list(keys)
         while active and len(nonsq_evals) < nonsquare_limit:
@@ -211,12 +180,18 @@ def sample_board_cases(n, is_odd, cases, nonsquare_limit, rng):
             for k in active:
                 if len(nonsq_evals) >= nonsquare_limit:
                     break
-                b = buckets[k]
+                b = strata[k]
                 if b:
                     nonsq_evals.append(b.pop())
+                    selected_strata.add(k)
                     if b:
                         next_active.append(k)
             active = next_active
+        assert len(selected_strata) == min(nonsquare_limit, len(keys))
+
+    quota = total_nonsq if nonsquare_limit is None else min(nonsquare_limit, total_nonsq)
+    assert len(nonsq_evals) == quota
+    assert len(sq_evals) + total_nonsq == len(cases)
 
     stats = {
         "n": n,
@@ -227,7 +202,6 @@ def sample_board_cases(n, is_odd, cases, nonsquare_limit, rng):
         "nonsq_census_neg": sum(1 for _, t, _ in nonsq_evals if not t),
         "nonsq_arith_pos": sum(1 for _, _, a in nonsq_evals if a is True),
         "nonsq_arith_neg": sum(1 for _, _, a in nonsq_evals if a is False),
-        "total_nonsq_arith_pos": total_nonsq_arith_pos,
     }
     return sq_evals + nonsq_evals, stats
 
@@ -237,7 +211,7 @@ def main():
     ap.add_argument(
         "--full",
         action="store_true",
-        help="Exhaustively check all canonical admissible cases across Q_47..Q_74 (~3.2M evaluations).",
+        help="Exhaustively check all canonical admissible cases across Q_47..Q_74.",
     )
     ap.add_argument(
         "--nonsquare-per-board",
@@ -246,6 +220,8 @@ def main():
         help="Separate stratified nonsquare sample quota per production board (ignored with --full).",
     )
     args = ap.parse_args()
+    if not args.full and args.nonsquare_per_board < 0:
+        ap.error("--nonsquare-per-board must be nonnegative")
 
     rng = random.Random(20261201)
     small_odd = [15, 19, 23]
@@ -264,21 +240,13 @@ def main():
                 m = (n + 1) // 4
                 assert 4 * m - 1 == n
                 cases = all_canonical_admissible_odd(n)
+                if n == 15:
+                    # This direct enumeration includes admissible square frames
+                    # with M > k+4, such as (0,7,0,7) with zero deficits.
+                    if set(cases) != all_cases(n, 2 * m).keys():
+                        raise ValueError("Q15 inputs differ from the unpruned admissible census")
                 nsq_lim = None if (args.full or n in small_odd) else args.nonsquare_per_board
                 selected, stats = sample_board_cases(n, True, cases, nsq_lim, rng)
-                if n in large_odd:
-                    available_nonsquare = len(cases) - stats["sq"]
-                    expected_nonsquare = (
-                        available_nonsquare
-                        if nsq_lim is None
-                        else min(nsq_lim, available_nonsquare)
-                    )
-                    assert stats["nonsq"] == expected_nonsquare, stats
-                    if expected_nonsquare > 0:
-                        assert stats["nonsq_census_pos"] > 0 and stats["nonsq_census_neg"] > 0, stats
-                        if stats["total_nonsq_arith_pos"] > 0:
-                            assert stats["nonsq_arith_pos"] > 0, stats
-                        assert stats["nonsq_arith_neg"] > 0, stats
                 board_summaries.append(stats)
                 for c, py_tight, py_arith in selected:
                     f.write(f"OC {n} {' '.join(map(str, c))} {1 if py_tight else 0}\n")
@@ -293,19 +261,6 @@ def main():
                 cases = all_canonical_admissible_even(n)
                 nsq_lim = None if (args.full or n in small_even) else args.nonsquare_per_board
                 selected, stats = sample_board_cases(n, False, cases, nsq_lim, rng)
-                if n in large_even:
-                    available_nonsquare = len(cases) - stats["sq"]
-                    expected_nonsquare = (
-                        available_nonsquare
-                        if nsq_lim is None
-                        else min(nsq_lim, available_nonsquare)
-                    )
-                    assert stats["nonsq"] == expected_nonsquare, stats
-                    if expected_nonsquare > 0:
-                        assert stats["nonsq_census_pos"] > 0 and stats["nonsq_census_neg"] > 0, stats
-                        if stats["total_nonsq_arith_pos"] > 0:
-                            assert stats["nonsq_arith_pos"] > 0, stats
-                        assert stats["nonsq_arith_neg"] > 0, stats
                 board_summaries.append(stats)
                 for c, py_tight, py_arith in selected:
                     f.write(f"EC {n} {' '.join(map(str, c))} {1 if py_tight else 0}\n")

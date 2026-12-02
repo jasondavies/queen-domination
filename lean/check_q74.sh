@@ -17,7 +17,7 @@ compile_mod() {
   local mod="$1"
   echo "  [lean] $mod"
   LEAN_PATH="$TMPDIR_LEAN" lean -R . -o "$TMPDIR_LEAN/QueenDom/${mod}.olean" "QueenDom/${mod}.lean" \
-    > "$TMPDIR_LEAN/${mod}.out" 2>&1
+    > "$TMPDIR_LEAN/${mod}.out" 2>&1 || { cat "$TMPDIR_LEAN/${mod}.out" >&2; return 1; }
   cat "$TMPDIR_LEAN/${mod}.out" >> "$LOG"
 }
 
@@ -69,12 +69,8 @@ fi
 # Final umbrella module
 compile_mod OddOrthodoxComplete
 
-# Axiom audit: forbid sorryAx, ofReduceBool (native_decide), trustCompiler, warnings
-if grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" "$LOG"; then
-  echo "ERROR: Forbidden axiom detected in #print axioms output!" >&2
-  grep -nE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" "$LOG" >&2
-  exit 1
-fi
+# Audit transitive dependencies using the kernel environment of the fresh build.
+LEAN_PATH="$TMPDIR_LEAN" lean scripts/CheckQ74Axioms.lean | tee -a "$LOG"
 
 if grep -qE "warning:|error:" "$LOG"; then
   echo "ERROR: Unexpected warning or error in build log!" >&2

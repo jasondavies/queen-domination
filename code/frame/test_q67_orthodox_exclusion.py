@@ -23,7 +23,9 @@ from pathlib import Path
 import random
 import re
 import subprocess
+import sys
 import tempfile
+from unittest import TestCase, mock
 
 import geom
 import odd_orthodox_moments
@@ -32,6 +34,7 @@ from q67_orthodox_exclusion import (
     build_q67_ee_residual_cnf,
     enumerate_ee_multisets,
     enumerate_small_component_matchings,
+    verify_q67_ee_sat_certificate,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -224,6 +227,26 @@ def test_q67_reduction_and_lean_multisets():
     )
 
 
+def test_failed_certificate():
+    # A timeout can leave a partial proof. Exercise both exit codes and the
+    # checker's verdict text, including when Python strips assert statements.
+    checks = TestCase()
+    for solver_rc, checker_rc, verdict, error in (
+        (0, 0, b"s VERIFIED", "CaDiCaL did not return UNSAT"),
+        (20, 1, b"s VERIFIED", "drat-trim failed"),
+        (20, 0, b"s NOT VERIFIED", "drat-trim failed"),
+    ):
+        def run_tool(args, **kwargs):
+            if args[0].name == "cadical":
+                args[-1].write_bytes(b"partial proof")
+                return subprocess.CompletedProcess(args, solver_rc)
+            return subprocess.CompletedProcess(args, checker_rc, stdout=verdict)
+
+        with mock.patch("q67_orthodox_exclusion.subprocess.run", side_effect=run_tool):
+            with checks.assertRaisesRegex(RuntimeError, error):
+                verify_q67_ee_sat_certificate(timeout=1)
+
+
 def main():
     test_q11_reviewer_regression()
     test_exhaustive_k4()
@@ -231,6 +254,13 @@ def main():
     test_reviewer_k34_swap_and_random()
     test_q43_neuhaus_eo_positive()
     test_q67_reduction_and_lean_multisets()
+    test_failed_certificate()
+    subprocess.run(
+        [sys.executable, "-O", "-c",
+         "from test_q67_orthodox_exclusion import test_failed_certificate; test_failed_certificate()"],
+        cwd=Path(__file__).resolve().parent, check=True,
+    )
+    print("PASS: incomplete and rejected proofs fail under normal and optimized Python")
     print("ALL Q67 ORTHODOX EXCLUSION POSITIVE & REGRESSION TESTS PASSED!")
 
 

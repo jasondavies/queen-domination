@@ -121,14 +121,16 @@ def enumerate_small_component_matchings(d_ms, s_ms, k):
 
     if extent % 2 == 1:
         # d and s have opposite parity
-        assert len(d_odd) == len(s_ev) and len(d_ev) == len(s_odd)
+        if len(d_odd) != len(s_ev) or len(d_ev) != len(s_odd):
+            raise ValueError("opposite-parity component sizes differ")
         if len(d_odd) <= len(d_ev):
             tag, d_comp, s_comp = "d_odd_s_even", d_odd, s_ev
         else:
             tag, d_comp, s_comp = "d_even_s_odd", d_ev, s_odd
     else:
         # d and s have the same parity
-        assert len(d_odd) == len(s_odd) and len(d_ev) == len(s_ev)
+        if len(d_odd) != len(s_odd) or len(d_ev) != len(s_ev):
+            raise ValueError("same-parity component sizes differ")
         if len(d_odd) <= len(d_ev):
             tag, d_comp, s_comp = "d_odd_s_odd", d_odd, s_odd
         else:
@@ -219,10 +221,12 @@ def build_ee_exact_cnf(d_ms, s_ms, k, fixed_A=(), fixed_B=(), fixed_d=(), fixed_
     s = a + b - (k - 1). Makes zero orthodox or modulo-4 assumptions.
     """
     extent = k - 1
-    assert len(fixed_A) == len(fixed_B) == len(fixed_d) == len(fixed_s)
+    if not len(fixed_A) == len(fixed_B) == len(fixed_d) == len(fixed_s):
+        raise ValueError("fixed component sizes differ")
     rem_d = Counter(d_ms) - Counter(fixed_d)
     rem_s = Counter(s_ms) - Counter(fixed_s)
-    assert sum(rem_d.values()) == k - len(fixed_A) and sum(rem_s.values()) == k - len(fixed_B)
+    if rem_d.total() != k - len(fixed_A) or rem_s.total() != k - len(fixed_B):
+        raise ValueError("residual diagonal multiplicities disagree with component size")
 
     A2 = [a for a in range(k) if a not in set(fixed_A)]
     B2 = [b for b in range(k) if b not in set(fixed_B)]
@@ -272,32 +276,35 @@ def build_ee_exact_cnf(d_ms, s_ms, k, fixed_A=(), fixed_B=(), fixed_d=(), fixed_
     return data, meta, var_of
 
 
-def build_q67_ee_residual_cnf():
+def build_q67_ee_residual_cnf(expected_cnf_sha256=None):
     """Verify the Q_67 finite reduction and build the single canonical 28-queen EE residual CNF."""
     ee_cands = enumerate_ee_multisets(N)
-    assert len(ee_cands) == 2, f"expected 2 EE multiset pairs, got {len(ee_cands)}"
+    if len(ee_cands) != 2:
+        raise ValueError(f"expected 2 EE multiset pairs, got {len(ee_cands)}")
 
     # Verify exact mirror bijection (a, b) <-> (a, 33 - b) swapping d and s
     c0, c1 = sorted(ee_cands, key=lambda x: (x[0], x[1]))
     dt0, ds0, rad0, d_ms0, s_ms0 = c0
     dt1, ds1, rad1, d_ms1, s_ms1 = c1
-    assert (dt0, ds0) == (1, 3) and (dt1, ds1) == (3, 1)
-    assert tuple(sorted(-x for x in d_ms0)) == d_ms0, "D_ms0 not negation-symmetric"
-    assert tuple(sorted(-x for x in s_ms0)) == s_ms0, "S_ms0 not negation-symmetric"
-    assert d_ms1 == s_ms0 and s_ms1 == d_ms0, "second EE candidate is not exact mirror of first"
+    if (dt0, ds0, dt1, ds1) != (1, 3, 3, 1) or d_ms1 != s_ms0 or s_ms1 != d_ms0:
+        raise ValueError("Q67 EE candidates are not the expected mirror pair")
+    if tuple(sorted(-x for x in s_ms0)) != s_ms0:
+        raise ValueError("Q67 shifted-sum multiset lacks negation symmetry")
 
     red = enumerate_small_component_matchings(d_ms0, s_ms0, k=K)
-    assert red["component_tag"] == "d_odd_s_even"
-    assert red["distinct_perms"] == 360
-    assert len(red["valid_matchings"]) == 6
-    assert len(red["all_ab_pairs"]) == 2
-    assert red["d_neg_symmetric"] is True
-    assert len(red["canonical_ab_pairs"]) == 1
+    if red["component_tag"] != "d_odd_s_even" or not red["d_neg_symmetric"]:
+        raise ValueError("Q67 small component cannot use the transpose reduction")
+    if red["distinct_perms"] != 360 or len(red["valid_matchings"]) != 6:
+        raise ValueError("unexpected number of Q67 small-component matchings")
+    if len(red["all_ab_pairs"]) != 2 or len(red["canonical_ab_pairs"]) != 1:
+        raise ValueError("Q67 matchings do not reduce to a single transpose pair")
 
     A1, B1 = red["canonical_ab_pairs"][0]
     data, meta, _ = build_ee_exact_cnf(
         d_ms0, s_ms0, k=K, fixed_A=A1, fixed_B=B1, fixed_d=red["d_comp"], fixed_s=red["s_comp"]
     )
+    if expected_cnf_sha256 is not None and meta["cnf_sha256"] != expected_cnf_sha256:
+        raise ValueError(f"Q67 EE CNF hash mismatch: {meta['cnf_sha256']} != {expected_cnf_sha256}")
     reduction_summary = {
         "candidates": [
             {"dt": dt0, "ds": ds0, "radii": list(rad0)},
@@ -319,11 +326,7 @@ def build_q67_ee_residual_cnf():
 
 def verify_q67_ee_sat_certificate(tools_dir=TOOLS, expected_cnf_sha256=None, timeout=300):
     """Build the canonical 28-queen Q_67 EE residual CNF, refute with CaDiCaL, verify with drat-trim."""
-    data, meta, reduction = build_q67_ee_residual_cnf()
-    if expected_cnf_sha256 is not None:
-        assert meta["cnf_sha256"] == expected_cnf_sha256, (
-            f"Q67 EE CNF hash mismatch: {meta['cnf_sha256']} != {expected_cnf_sha256}"
-        )
+    data, meta, reduction = build_q67_ee_residual_cnf(expected_cnf_sha256)
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         cnf = td / "q67_ee_residual.cnf"
@@ -336,7 +339,10 @@ def verify_q67_ee_sat_certificate(tools_dir=TOOLS, expected_cnf_sha256=None, tim
             capture_output=True,
         )
         t_solve = time.monotonic() - t0
-        assert r.returncode == 20 and prf.is_file(), f"CaDiCaL did not return UNSAT (rc={r.returncode})"
+        if r.returncode != 20:
+            raise RuntimeError(f"CaDiCaL did not return UNSAT (rc={r.returncode})")
+        if not prf.is_file():
+            raise RuntimeError("CaDiCaL returned UNSAT without writing a proof")
 
         proof_bytes = prf.stat().st_size
         proof_sha256 = hashlib.sha256(prf.read_bytes()).hexdigest()
@@ -347,9 +353,8 @@ def verify_q67_ee_sat_certificate(tools_dir=TOOLS, expected_cnf_sha256=None, tim
             capture_output=True,
         )
         t_check = time.monotonic() - t1
-        assert ck.returncode == 0 and b"s VERIFIED" in ck.stdout.splitlines(), (
-            f"drat-trim failed on Q67 EE residual proof (rc={ck.returncode})"
-        )
+        if ck.returncode != 0 or b"s VERIFIED" not in ck.stdout.splitlines():
+            raise RuntimeError(f"drat-trim failed on Q67 EE residual proof (rc={ck.returncode})")
 
     cert = {
         **meta,
@@ -371,6 +376,8 @@ def check_q67_orthodox_excluded(
     expected_cnf_sha256=None,
 ):
     """Run both independent moment checkers + finite reduction + DRAT-verified EE refutation for Q_67."""
+    if not __debug__:
+        raise RuntimeError("Q67 moment checks require Python assertions")
     t0 = time.monotonic()
     a = check_order(N, workers=workers)
     b = check_order_independent(N, workers=workers)
@@ -384,11 +391,7 @@ def check_q67_orthodox_excluded(
             tools_dir=tools_dir, expected_cnf_sha256=expected_cnf_sha256
         )
     else:
-        _, meta, reduction = build_q67_ee_residual_cnf()
-        if expected_cnf_sha256 is not None:
-            assert meta["cnf_sha256"] == expected_cnf_sha256, (
-                f"Q67 EE CNF hash mismatch: {meta['cnf_sha256']} != {expected_cnf_sha256}"
-            )
+        _, meta, reduction = build_q67_ee_residual_cnf(expected_cnf_sha256)
         cert = {**meta, "sat_replayed": False}
 
     return {

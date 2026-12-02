@@ -92,10 +92,10 @@
       "drat": "VERIFIED",
       "proof_sha256": "c932bafb4c3525f7d3d9b2015217836f1289305f1ccec673ab53cbca7a9f9759",
       "proof_bytes": 82853837,
-      "t_solve": 24.062,
-      "t_check": 27.88
+      "t_solve": 28.372,
+      "t_check": 46.434
     },
-    "seconds": 56.2
+    "seconds": 80.854
   },
   "lean_orthodox_proof": {
     "file": "lean/QueenDom/Q67Orthodox.lean",
@@ -160,7 +160,7 @@
     "q47_batch.py": "f3cafec2e3c7762ddf3fdf0443113fa9d8f1d73c0b6aedac2fb6bad1726c9b1b",
     "q59_batch.py": "7a53e291f2de4e272d121fb54e172c64e41d6eb4ad2999ffbb19f472e21277a0",
     "q59_closeout.py": "c23a2ef5a47c8e435f26533604996b43e21ea4e4796491b890786064cb607c19",
-    "q67_orthodox_exclusion.py": "a19819bb7c7b2344ef3cf6f97fca53c6b0075824938c969c4944963717c88ffa",
+    "q67_orthodox_exclusion.py": "58f2bb4fdaa57bc4eefb9a07010ccc7117fdc677b6fbd505fc830a5fc01eb535",
     "run_hard.py": "67f9be00bc6b84f029fb7e6f32eefac20b90f147645c3b72280623c3b8a6d50c",
     "cadical": "d5bd1ba36091716fefebea77db9c43a6f3d6ce402f202b2291bafe44d62a65fa",
     "drat-trim": "890a7f1d66f482265518096a433a07cc949fdfba3595602755a018ca20ce2fdc"
