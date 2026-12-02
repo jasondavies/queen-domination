@@ -33,7 +33,14 @@ Since $A,B$ have opposite parities, $\delta$ is an odd integer.
 
 Put $a=A/\delta$ and henceforth use units of $\delta$. The largest positive matched-colour label $2h-1$ is strictly smaller than $a+(a-1)$, since the tangent hits just one boundary cell, so $a>h$. Also $a\notin\{h+1,\ldots,2h\}$. Indeed for any such integer choose $1\le i,i'\le h$ with $i+i'=a$; then the interior coordinates $a-2i,a-2i'$ are opposite, or zero if the indices coincide, contrary to their distinct absolute projections.
 
-Let $1\le j\le h$ be the index for $|q|=|a-2j|$. Write $U_i=2i$, $V_i=2a-2i$. In these units the perimeter of $Z^2$ at outer coordinate $a$ requires one positive label of $N$ from each pair $\{U_i,V_i\}$ for $1\le i\le h$, $i\ne j$. The perimeter of $K^2$ at $a-1$ requires one from each pair $\{U_i,V_{i+1}\}$ for $1\le i<h$. Each list selects $h-1$ labels, the full number of positive members of $N$. The $U$'s and $V$'s are disjoint, since $U_i=V_{i'}$ would give the forbidden integer $a=i+i'$. In the first list $V_1$ cannot be used and in the second list $U_h$ cannot be used. Propagating from either end until the omitted index yields
+Let $1\le j\le h$ be the index for $|q|=|a-2j|$. Write $U_i=2i$, $V_i=2a-2i$. In these units the perimeter of $Z^2$ at outer coordinate $a$ requires one positive label of $N$ from each pair $\{U_i,V_i\}$ for $1\le i\le h$, $i\ne j$. The perimeter of $K^2$ at $a-1$ requires one from each pair $\{U_i,V_{i+1}\}$ for $1\le i<h$. Each list selects $h-1$ labels, the full number of positive members of $N$. The $U$'s and $V$'s are disjoint, since $U_i=V_{i'}$ would give the forbidden integer $a=i+i'$. The second list contains no $V_1$ and no $U_h$, so neither can belong
+to $N_{>0}$. If $1<j$, the first pair of the first list forces $U_1$.
+Selecting $U_i$ rules out $V_{i+1}$ in the second list and forces
+$U_{i+1}$ in the first whenever $i+1<j$. From the other end, if $j<h$,
+the last pair of the first list forces $V_h$. Selecting $V_i$ rules
+out $U_{i-1}$ in the second list and forces $V_{i-1}$ in the first
+whenever $i-1>j$. These choices already account for all $h-1$ labels,
+including when $j$ is an endpoint. Hence
 
 \begin{equation}\label{eq:aligned-transversal}
 N_{>0}=\{2i:1\le i<j\}\ \cup\ \{2a-2i:j<i\le h\}.

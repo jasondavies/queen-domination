@@ -75,8 +75,8 @@ monochromaticity assertion, leading Weakley to state his conjecture
 half-size covers at the first eight
 orders in Theorem~\ref{thm:classification} and identified 238 as the
 first possible addition~\cite{Weakley}. Section~\ref{sec:construction}
-gives a placement at 238. An asymptotic bound of Kong~\cite{Kong} makes
-the search for further monochromatic examples finite. Korsky's general
+gives a placement at 238. For $n\equiv2\pmod4$ above $400000$ the monochromatic exclusion relies on
+Theorem~2.3 of Kong's preprint~\cite{Kong}. We enumerate the remaining profiles below that cutoff. Korsky's general
 lower bound~\cite{Korsky} implies finiteness for unrestricted covers as
 well.
 
@@ -120,8 +120,9 @@ independent domination numbers coincide and are $40,44,48$, respectively.
 \paragraph{Reading the proof.}
 The two placements at order 238 are given in Section~\ref{sec:construction}. Section~\ref{sec:weights} excludes
 the remaining monochromatic profiles. For Theorem~\ref{thm:weakley} the
-following cases exhaust the even orders. We write $k=n/2$ for the size of the proposed cover. Each congruence
-case introduces the parameters required for its own proof.
+following cases exhaust the even orders. We write $k=n/2$ for the size of the proposed cover. In Section~\ref{sec:odd-body}, $n=4m+2$ and $k=2m+1$.
+In Sections~\ref{sec:quarters-body} and~\ref{sec:all-eight}, $n=4m$ and $k=2m$.
+Coordinate origins and moment parameters are local to each case.
 \begin{center}
 \begin{tabular}{@{}ll@{}}\toprule
 Board order & Main argument \\\midrule
@@ -489,7 +490,13 @@ symmetries. The routine \file{canonical_surviving_even} in
 \file{code/frame/even_census.py} returns $2070$ tuples. Applying the five
 odd-$k$ deficit exclusions and the span congruence leaves $366$.
 For each tuple we use the even-board domination encoder
-of \cite{Davies74}. Its variable $q_{xy}$ asserts that a queen occupies
+of \cite{Davies74}. Proposition~2.1 of that paper gives the corner-capacity
+census bound, and its Section~2 gives the perimeter and side waste identities
+and the reduction by board symmetry. On square frames the encoder also
+enforces the colour-specific waste balances and square-profile bounds of
+\cite[Section~5, Proposition~5.1]{Davies74}. Within each frame it retains
+a lexicographically least row and column occupancy vector under the
+symmetries fixing the frame~\cite[Lemma~2.5]{Davies46}. Its variable $q_{xy}$ asserts that a queen occupies
 $(x,y)$. We append, for $p=0,1$, the clause
 \[
  \bigvee_{x+y\equiv p\ (\mathrm{mod}\ 2)} q_{xy}.
@@ -793,9 +800,7 @@ The small-board enumeration reported in \cite[discussion preceding
 Conjecture~4]{Weakley} gives monochromaticity at 6. Section~\ref{sec:thirty}
 does so at 30, and Neuhaus gives it at 238. Since Weakley's Proposition~19
 permits independent monochromatic half-size covers only at 2 and 10,
-each of these three orders requires an attacking pair. The independent bound
-in Proposition~\ref{thm:six} follows also at the other orders from
-$i(Q_n)\ge\gamma(Q_n)$. The numerical values in the corollary were obtained in
+each of these three orders requires an attacking pair. At every other order in this progression, $i(Q_n)\ge\gamma(Q_n)>n/2$. The numerical values in the corollary were obtained in
 Sections~\ref{sec:construction} and~\ref{sec:gaps}.
 \end{proof}
 
@@ -960,6 +965,10 @@ LaTeX sources of this paper. The scripts
 for residue counts which use only the standard library run with the same
 commands. In particular the determinant and polynomial factorizations
 in the final aligned frame can be checked with the last two commands.
+The reflection-coefficient script checks the cubic and quintic transpose
+determinants in Appendix~\ref{hb:odd-half-frames}, the two cubic ratios
+in the wide-rectangle lemma and the quintic ratio difference in
+Appendix~\ref{hb:even-square-variance}.
 \begin{small}
 \begin{verbatim}
 python3 code/frame/check_odd_half_moments.py
@@ -967,7 +976,7 @@ python3 code/frame/check_odd_half_quarters.py
 python3 code/frame/check_odd_half_symmetry.py
 python3 code/frame/check_wide_block_moments.py
 python3 code/frame/check_single_repeat_moments.py
-python3 code/frame/check_eight_balanced_residues.py
+python3 code/frame/check_reflection_coefficients.py
 python3 code/frame/check_eight_grid_means.py
 python3 code/frame/check_eight_grid_reflection.py
 python3 code/frame/check_eight_symmetric_rectangle.py
@@ -1015,8 +1024,11 @@ J.~Davies, \emph{Queen domination}, manuscript, proof sources and computational
 certificates, Git revision
 \href{https://github.com/jasondavies/queen-domination/tree/8490e61ef5accb13de881e5c2e8fb59782a40fff}{\texttt{8490e61ef5ac}}.
 \bibitem{Dubiel}
-S.~Dubiel, Reproducibility artifacts for queen domination at order 70,
-\href{https://doi.org/10.5281/zenodo.24707719}{Zenodo record 24707719} (2026).
+S.~Dubiel, Reproducibility artifacts for queen domination at orders
+66, 68 and 70, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24689170}{24689170},
+\href{https://doi.org/10.5281/zenodo.24707692}{24707692},
+\href{https://doi.org/10.5281/zenodo.24707719}{24707719}.
 \bibitem{FW}
 D.~Finozhenok and W.~D.~Weakley, An improved lower bound for domination
 numbers of the queen's graph, \emph{Australas. J. Combin.} \textbf{37}

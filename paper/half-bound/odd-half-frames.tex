@@ -25,10 +25,10 @@ Let $F$ and $G$ be the monic root polynomials of the $m$ minority difference and
 \[C_H\times Y,\qquad Y=R_L\cup(-R_L).\]
 
 In the translated coordinates both colours have mean row coordinate zero. Indeed the \HBref{hb:grid-bound}{grid mean identity} applies with equality to both grids using $R_H$, and the even set $R_H$ has mean zero. The occupied rows occur once each, so their coordinates sum to zero. Writing $k=2m+1$ and $s$ for the first board row, the small empty row set consequently has sum
-\[T=\sum_{r\in R_L}r=\sum_{r=s}^{s+2k-1}r=k(2s+2k-1).\]
-Thus $T$ is odd and $|T|\ge k$. As $R_L$ is a single parity class, its elements are odd.
+\[\sigma=\sum_{r\in R_L}r=\sum_{r=s}^{s+2k-1}r=k(2s+2k-1).\]
+Thus $\sigma$ is odd and $|\sigma|\ge k$. As $R_L$ is a single parity class, its elements are odd.
 
-Diagonal coverage of $C_H\times Y$ by $m$ queens gives $(m+2)/2+\lceil |Y|/2\rceil\le m+1$. Hence $|Y|\le m$. The set $Y$ is symmetric and consists of nonzero odd integers. Its size is even and at least $|R_L|=m-1$, so $|Y|=m$. The one element omitted from $Y$ to form $R_L$ is $-T$, and both $\pm T$ belong to $Y$. Those two rows are separated by at least $2k=n$, exceeding the column span of $C_H$. Each minority diagonal therefore covers at most one of the $2(m+2)$ targets in these rows. There are at most $2m$ minority diagonals, a contradiction.
+Diagonal coverage of $C_H\times Y$ by $m$ queens gives $(m+2)/2+\lceil |Y|/2\rceil\le m+1$. Hence $|Y|\le m$. The set $Y$ is symmetric and consists of nonzero odd integers. Its size is even and at least $|R_L|=m-1$, so $|Y|=m$. The one element omitted from $Y$ to form $R_L$ is $-\sigma$, and both $\pm \sigma$ belong to $Y$. Those two rows are separated by at least $2k=n$, exceeding the column span of $C_H$. Each minority diagonal therefore covers at most one of the $2(m+2)$ targets in these rows. There are at most $2m$ minority diagonals, a contradiction.
 
 \subsection{Moments of the surviving profile}\label{hb:odd-half-frames:moments-of-the-surviving-profile}
 
@@ -75,7 +75,7 @@ Use the two cross grids, the high majority grid, the full empty grid, and the lo
  \frac{T^3(2T+1)^2}{512(T+1)^2(T+2)^2(2T-3)^2(2T-1)^2}.
 \end{gathered}
 \]
-All are nonzero for $T\ge2$. Two of the resulting fourth-degree equations, expressed as right sides for $0$, are
+All are nonzero for $T\ge2$. At weight four the $x^2$ equation on $C_H\times R_H$ and the unmultiplied equation on $C_L\times R_L$ give, respectively, the following right sides for zero.
 \[
 -\frac{4(T+1)}{(2T+1)^2}B(h_x^2-d_x^2),\qquad
 \frac{4T(T+1)}{(2T+1)^2}B a_xa_y.
@@ -117,7 +117,7 @@ For odd $r\ge7$, at least three successive odd indices are available. The two-st
 
 Suppose $|h_x|\ne|h_y|$, and transpose to put the shared mean on the column axis, so $a_x=0$. There is exactly one such axis. Its common mean, in the board coordinates $0,\ldots,2k-1$, is one of $k-1,k$. The high empty columns together with one additional coordinate outside the board are symmetric about this mean. The low empty columns are already symmetric. When high empty coordinates are even, the common mean is $k$, column zero is high and empty, and the additional coordinate is $2k$.
 
-\textbf{Proof.} Keep the origin at the minority means. Write $F,G$ for the minority difference and sum root polynomials. In addition to the two fourth-degree expressions above, the same elimination gives
+\textbf{Proof.} Keep the origin at the minority means. Write $F,G$ for the minority difference and sum root polynomials. In addition to the two fourth-degree expressions above, the $xy$ equation on the high square gives
 \[
 -\frac{T+1}{2(2T+1)^2}B\big((2T+1)(p_2(D_{\rm maj})-p_2(S_{\rm maj}))+4a_xa_y\big)=0 .
 \]
@@ -144,7 +144,7 @@ The majority difference and sum moments also agree in degree four. In the coeffi
 \frac{T^6(T-3)(T-1)(2T+1)^2}
 {250000(T+1)^2(T+2)^2(2T-3)^4(2T-1)^4},
 \]
-nonzero for $T=m/2\ge4$. The checker (\file{code/frame/check_odd_half_moments.py}) obtains the unused equation
+nonzero for $T=m/2\ge4$. The checker (\file{code/frame/check_odd_half_moments.py}) reduces the $x^3$ equation on the high square to
 \[
 -\frac{(T+1)h_y}{2(2T-1)(2T+1)}
 \big(p_4(D_{\rm maj})-p_4(S_{\rm maj})\big)=0 .
@@ -159,7 +159,7 @@ Both colours' diagonals are now invariant under column reflection. Hence their u
 
 \begin{lemma}\label{lem:odd-signs}For $m\ge8$, a bichromatic half-size cover must satisfy $|h_x|=|h_y|$ and $|d_x|=|d_y|$.\end{lemma}
 
-\textbf{Proof.} Retain the conclusions obtained under the contrary assumption, and orient the shared axis so its origin is original column $k$. Write $h_x=-k$ and $h_y=kw$ for the odd integer $w$ with $|w|\ge3$. Let $l=l_x=l_y$, and let $b,f$ denote the square sums of one family of minority and majority labels respectively. The two families coincide within each colour. Set $T=m/2$. One further fifth-weight equation, in the same specialization as above, is the following product times $2h_y/(T^2(T+2)(2T-1)^2(4T+1))$:
+\textbf{Proof.} Retain the conclusions obtained under the contrary assumption, and orient the shared axis so its origin is original column $k$. Write $h_x=-k$ and $h_y=kw$ for the odd integer $w$ with $|w|\ge3$. Let $l=l_x=l_y$, and let $b,f$ denote the square sums of one family of minority and majority labels respectively. The two families coincide within each colour. Set $T=m/2$. The $x^3y$ equation on $C_L\times R_H$ at weight five, in the same specialization, is the following product times $2h_y/(T^2(T+2)(2T-1)^2(4T+1))$:
 \[
 \big(m(m-1)h_y^2-(m-1)l-(T+1)b\big)
 \big(2(2T-1)l+(2T^2-2T+2)b-T(2T-1)f\big)=0 .
@@ -184,7 +184,7 @@ V={}&(192w^2-256)T^3+(240w^2-304)T^2+(54w^2-118)T+15w^2-15,\\
 \Delta={}&-15552\,T w^2(2T-1)^4 V .
 \end{aligned}
 \]
-The unused fourth-weight right side of index $5$ (zero based) is exactly
+The reduced right side from the $y^2$ equation on the full empty grid at weight four is exactly
 \[
 \frac{T(4T+1)}{18(2T-1)^4(2T+1)(4T-1)}
 \frac{(2Af+B)^2-\Delta}{4A}.
@@ -222,7 +222,7 @@ In particular reflecting the rows about the board midpoint changes the full empt
 
 \textbf{Proof.} Start in minority-centred coordinates and abbreviate $l=l_x=l_y$, $b=p_2(S_{\rm min})$ and $f=p_2(D_{\rm maj})$. Put
 \[\Phi=2(2T-1)l+(2T^2-2T+2)b-T(2T-1)f.\]
-In the weight-four calculation, substitute $h_y=-h_x$ and $d_y=d_x$. The sum of unused right sides 5 and 7 is
+In the weight-four calculation, substitute $h_y=-h_x$ and $d_y=d_x$. The sum of the reduced right sides from the $y^2$ and $x^2$ equations on the full empty grid is
 \[\frac{8d h_x\Phi}{(2T-1)(2T+1)(4T+1)^2}.\]
 Since $d$ is an odd integer, $\Phi=0$. At degree three the same specialization gives
 \[

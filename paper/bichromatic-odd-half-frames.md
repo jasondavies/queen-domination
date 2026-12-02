@@ -175,7 +175,7 @@ V={}&(192w^2-256)T^3+(240w^2-304)T^2+(54w^2-118)T+15w^2-15,\\
 \Delta={}&-15552\,T w^2(2T-1)^4 V .
 \end{aligned}
 $$
-The unused fourth-weight right side of index $5$ (zero based) is exactly
+The reduced right side from the $y^2$ equation on the full empty grid at weight four is exactly
 $$
 \frac{T(4T+1)}{18(2T-1)^4(2T+1)(4T-1)}
 \frac{(2Af+B)^2-\Delta}{4A}.
@@ -238,7 +238,7 @@ In particular reflecting the rows about the board midpoint changes the full empt
 
 **Proof.** Start in minority-centred coordinates and abbreviate $l=l_x=l_y$, $b=p_2(S_{\rm min})$ and $f=p_2(D_{\rm maj})$. Put
 $$\Phi=2(2T-1)l+(2T^2-2T+2)b-T(2T-1)f.$$
-In the weight-four calculation, substitute $h_y=-h_x$ and $d_y=d_x$. The sum of unused right sides 5 and 7 is
+In the weight-four calculation, substitute $h_y=-h_x$ and $d_y=d_x$. The sum of the reduced right sides from the $y^2$ and $x^2$ equations on the full empty grid is
 $$\frac{8d h_x\Phi}{(2T-1)(2T+1)(4T+1)^2}.$$
 Since $d$ is an odd integer, $\Phi=0$. At degree three the same specialization gives
 $$

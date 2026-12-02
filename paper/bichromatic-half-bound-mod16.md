@@ -11,7 +11,7 @@ Weakley’s Conjecture 4 asks whether every $n/2$-queen dominating set at even $
 | Board orders $n>4$ | Orders attaining the half-board bound | Proof |
 |---|---|---|
 | $n\equiv4\pmod8$ | $12$ | [All odd values of $n/4$](bichromatic-odd-quarter-frames.md) |
-| $n\equiv6\pmod8$ | $6,30,238$ | [Unrestricted half-size covers, Proposition 8](queen-domination-half-bound.tex#L410) |
+| $n\equiv6\pmod8$ | $6,30,238$ | [Unrestricted half-size covers, Proposition 8](queen-domination-half-bound.tex#L411) |
 | $n\equiv10\pmod{16}$ | $10$ | Grid means and parity, below |
 | $n\equiv18\pmod{32}$ | $18$ | [Fifth-moment exclusion](bichromatic-odd-half-frames.md) |
 | $n\equiv2\pmod{32}$ | $130$ | [Low-axis reflection and nested square sums](bichromatic-remaining-odd-half.md) |
@@ -98,7 +98,7 @@ $$\gamma(Q_{90})=i(Q_{90})=46,\qquad \gamma(Q_{106})=i(Q_{106})=54,\qquad \gamma
 
 For these three finite values, Weakley’s monochromatic classification below 238 already suffices. [Weakley, *Queen Domination of Even Square Boards*](https://doi.org/10.37236/10617) · [Monochromatic classification, Theorem 3](queen-domination-half-bound.tex#L98)
 
-Together with the result here, the [classification for $n\equiv6\pmod8$](queen-domination-half-bound.tex#L410), the [proof for all $4$ modulo $8$](bichromatic-odd-quarter-frames.md), and the [proof for $18$ modulo $32$](bichromatic-odd-half-frames.md) leave two progressions unresolved: multiples of eight and orders congruent to two modulo 32.
+Together with the result here, the [classification for $n\equiv6\pmod8$](queen-domination-half-bound.tex#L411), the [proof for all $4$ modulo $8$](bichromatic-odd-quarter-frames.md), and the [proof for $18$ modulo $32$](bichromatic-odd-half-frames.md) leave two progressions unresolved: multiples of eight and orders congruent to two modulo 32.
 
 At any remaining order congruent to two modulo 32, a hypothetical bichromatic half-size cover has an additional [axis symmetry](bichromatic-odd-half-frames.md). After orienting the high empty parity classes to be even, either the empty rows have exactly the same indices as the empty columns, or reflecting the rows in the board midpoint gives those columns translated by one.
 

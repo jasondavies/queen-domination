@@ -27,7 +27,7 @@ Conversely at least one label must serve a pair on both extreme rows. It belongs
 
 \subsection{The complete empty-column set after reflection}\label{hb:odd-quarter-frames:the-complete-empty-column-set-after-reflection}
 
-Let $n=4m$, $k=2m$, $M=4m-1$, and suppose a mixed $k$-queen cover exists. We may assume $m\equiv1\pmod4$ and $m\ge21$. Orders $4m$ with $1<m\le17$ in this congruence class are $20,36,52,68$, whose established ordinary domination numbers exceed $2m$ \cite{Neuhaus,Chan,Davies74}.
+Let $n=4m$, $k=2m$, $M=4m-1$, and suppose a mixed $k$-queen cover exists. We may assume $m\equiv1\pmod4$ and $m\ge21$. Orders $4m$ with $1<m\le17$ in this congruence class are $20,36,52,68$, whose established ordinary domination numbers exceed $2m$ \cite{Neuhaus,Chan,Dubiel,Davies74}.
 
 Use the \HBref{hb:balanced-colours}{balanced-colour reduction}. The empty row parity sets $R_0,R_1$ have size $m$ each. There are $m+1$ empty columns of the high parity and $m-1+e$ of the low parity, where $e\in\{0,1,2\}$ is the number of excess occupied column occurrences. The high class and both colours of queens have a common integer column mean $t$. Centre the columns at $t$, retaining the original row indices. The one-more-column lemma proves that the high class is symmetric and within each colour the sum and difference label sets coincide. These labels are all distinct within their respective families. Thus the full label set $L$ also covers $X\times R$ where $R=R_0\cup R_1$ and $X$ is the union of the true empty-column set $C$ with $-C$. The grid bound gives $|X|\le k+2$. The high class is unaltered.
 
@@ -91,7 +91,12 @@ If $W<D$, only distance $C$ occurs. The graph on the real line with edges of len
 \]
 as multisets. As $(D-W)/2>0$, equality of their even power sums shows inductively that all odd power sums of $H-c$ vanish: the leading odd power of $v$ in $(v+e)^{2j}-(v-e)^{2j}$ is $4je\,v^{2j-1}$. Hence $H$ and $R$ are symmetric about $c$, and $c=M/2$ by the row mean. This gives the wide-frame contradiction above.
 
-It remains that $W=D$. Translate the lower extreme row to zero. The only possible row pair at distance $D$ is then $0,D$. The global corner labels $A$ and $a$ are forced, and they both match $0$ and $D$ in their respective colours. Removing those endpoints leaves only edges of distance $C$, again forcing identical matchings on the remaining rows. About the frame midpoint $D/2$, the exceptional pair contributes rows $\pm D/2$ and labels $\pm C/2$. Each other pair has a signed centre $u$, rows $u\pm C/2$ and labels $u\pm D/2$. Here $|u|<a$ since these rows are strictly interior. The horizontal-side hits of the regular labels give the radii $|u|$, alongside the exceptional radius $a$ and the outer radius $A$. Denote the set of regular centres by $T$. These hits cannot repeat or be zero. In coordinates with lower row zero the complete lists read
+It remains that $W=D$. Translate the lower extreme row to zero. The only possible row pair at distance $D$ is then $0,D$. At radius $A$ on row zero the two possible labels are $A,-A$;
+the latter is tangent and cannot have its second boundary hit. At radius
+$A$ on row $D$ the tangent label $D+A$ is likewise excluded, leaving
+$D-A=a$. The label $A$ also serves radius $a$ on row $D$ since $D-a=A$,
+and the label $a$ serves radius $a$ on row zero. Thus each of the two
+colour matchings pairs row zero with row $D$, exchanging the two radii. Removing those endpoints leaves only edges of distance $C$, again forcing identical matchings on the remaining rows. About the frame midpoint $D/2$, the exceptional pair contributes rows $\pm D/2$ and labels $\pm C/2$. Each other pair has a signed centre $u$, rows $u\pm C/2$ and labels $u\pm D/2$. Here $|u|<a$ since these rows are strictly interior. The horizontal-side hits of the regular labels give the radii $|u|$, alongside the exceptional radius $a$ and the outer radius $A$. Denote the set of regular centres by $T$. These hits cannot repeat or be zero. In coordinates with lower row zero the complete lists read
 \[
  \begin{aligned}
  X&=\{\pm A,\pm a\}\cup(\pm T),\\

@@ -7,12 +7,12 @@
 
 Write $A=\max X$, $B=\max Y$ and transpose if necessary so $A\ge B$.
 First suppose $A=B$. If $0\in L$, symmetry and the even cardinality
-of $L$ give at least two zero occurrences. The perimeter of the
-$4h\times4h$ empty grid needs at least $8h-2$ distinct lines, so each
-slope has precisely one repeated zero and every distinct diagonal hits
-two boundary targets. If $0\notin L$, the four tangent diagonals at
+of $L$ give at least two zero occurrences. There are then at most $8h-2$ distinct diagonals on the $4h\times4h$
+grid. By Lemma~\ref{hb:radius-boundary} the two axes have the same
+multiset of radii. Both are symmetric about zero, so $X=Y$.
+If $0\notin L$, the four tangent diagonals at
 the corners must all occur. Their four single hits exhaust the incidence
-slack, and every other diagonal hits twice. In both cases a line covering
+slack, and every other diagonal hits twice. Thus a line covering
 a target of an open horizontal side also meets an open vertical side
 at the same absolute coordinate, and conversely. Thus symmetry of each
 axis gives $X=Y$.

@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FRAME = Path("code/frame")
 SYMBOLIC = (
     "odd_half_moments", "odd_half_quarters", "odd_half_symmetry",
-    "wide_block_moments", "single_repeat_moments", "eight_balanced_residues",
+    "wide_block_moments", "single_repeat_moments", "reflection_coefficients",
     "eight_grid_means", "eight_grid_reflection", "eight_symmetric_rectangle",
     "even_square_one_repeat", "aligned_anti_reflection", "aligned_frame_hole",
 )
