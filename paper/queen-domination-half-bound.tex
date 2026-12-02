@@ -105,11 +105,11 @@ At every even order through 134 outside the list in Theorem~\ref{thm:classificat
 we obtain $\gamma(Q_n)=n/2+1$. For example, $\gamma(Q_{80})=41$. At orders 124 and 128, placements of 63 and 65 queens attain the bound.
 Section~\ref{sec:sequence} gives these constructions and determines 23 of the 33 even terms from 134 through 198.
 Write $i(Q_n)$ for the minimum size of a dominating set of pairwise nonattacking queens.
+By Theorem~\ref{thm:weakley} and Weakley's classification of independent monochromatic covers, $i(Q_n)=n/2$ at exactly two even orders, 2 and 10
+(at order four, $i(Q_4)=3$). His upper bounds give $i(Q_n)=n/2+1$ at every other even order through 120~\cite[Propositions~19 and~21]{Weakley}.
+
 At order 74, the parity argument for $n\equiv10\pmod{16}$ in Section~\ref{odd:profiles} excludes a bichromatic 37-queen cover, and Weakley's profile equation~\eqref{eq:weakley} excludes a monochromatic one.
 The known independent placement of 38 queens therefore gives a second proof of $\gamma(Q_{74})=i(Q_{74})=38$, previously established by certified search~\cite{Davies74}.
-By Theorem~\ref{thm:weakley} and Weakley's classification of independent monochromatic covers, $i(Q_n)=n/2$ at exactly two even orders, 2 and 10
-(at order four, $i(Q_4)=3$). His upper bounds give $i(Q_n)=n/2+1$ at
-every other even order through 120~\cite[Propositions~19 and~21]{Weakley}.
 
 \begin{corollary}\label{cor:finite}
 The ordinary domination numbers at orders $237,238,239$ are $119,119,120$,
@@ -250,6 +250,8 @@ verify the resulting bounds.
 
 \paragraph{Domination numbers.}
 The lower bound $\gamma(Q_{238})\ge119$ gives equality for $D_{119}$.
+Call a dominating set \emph{orthodox} if it occupies all rows of one parity
+and all columns of one parity, with the two parities chosen independently.
 Neuhaus proved that a half-size dominating set is orthodox when
 $n\equiv6\pmod8$ and $n\ge96$~\cite[Satz~4.25]{Neuhaus}. At size
 $n/2$ on an even board, orthodoxy puts every queen at the intersection
@@ -268,8 +270,6 @@ Weakley's neighbor relation~\cite[Proposition~15]{Weakley}.
 
 \section{Diagonal profiles and the finite exclusion}\label{sec:weights}
 
-Call a dominating set \emph{orthodox} if it occupies all rows of one parity
-and all columns of one parity, with the two parities chosen independently.
 On an even board a monochromatic half-size cover is orthodox
 \cite[Proposition~13]{Weakley}. Conversely, an orthodox cover of this size
 uses every queen to occupy the prescribed rows once each and the prescribed

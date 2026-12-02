@@ -73,6 +73,30 @@ $P=\{(2j-1)\delta:1\le j\le m\}$, the labels are distinct and
 \]
 \end{gridlemma}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.84cm,y=0.84cm,font=\small]
+  \draw[thin] (-3.5,-2.5) rectangle (3.5,2.5);
+  \node[left] at (-3.6,2.5) {$y=B$};
+  \node[left] at (-3.6,-2.5) {$y=-B$};
+  \node[below] at (-3.5,-2.6) {$x=-A$};
+  \node[below] at (3.5,-2.6) {$x=A$};
+  \foreach \x in {-3.5,-1.5,-0.5,0.5,1.5,3.5}
+    \foreach \y in {-2.5,-0.5,0.5,2.5}
+      \fill[black!65] (\x,\y) circle (1.2pt);
+  \draw[dashed] (-1.5,2.5) -- (3.5,-2.5)
+    node[pos=0.43,sloped,below] {$x+y=\delta$};
+  \draw[thick] (0.5,2.5) -- (3.5,-0.5)
+    node[midway,sloped,above] {$x+y=p$};
+  \fill (0.5,2.5) circle (2pt) node[above=2pt] {$(p-B,B)$};
+  \fill (3.5,-0.5) circle (2pt) node[right=2pt] {$(A,p-A)$};
+\end{tikzpicture}
+\caption{Boundary hits in Lemma~\ref{lem:symmetric-wide-descent}, with
+$A=7/2$, $B=5/2$ and $p=3$. The solid diagonal determines the row $p-A$
+and the column $p-B$. The dashed diagonal through the lower right corner
+has label $\delta=A-B$.}\label{fig:wide-boundary}
+\end{figure}
+
 \begin{proof}
 If $A\le B$, the two extreme rows contain $2(k+2)$ targets. Among at
 most $2k$ distinct diagonals, at most two could meet both rows (only when
@@ -88,7 +112,8 @@ and distinct labels, $|P|=m$. A vertical-side hit gives $p\ge\delta$
 for every $p\in P$. A tangent diagonal has only one boundary hit, so
 $A+B\notin P$ and the upper right corner requires $\delta\in P$.
 Consequently $\delta\le p<A+B$ throughout $P$. The line $y+x=p$ hits
-the right side at $y=p-A$ and the open top at $x=p-B$. Reflecting the
+the right side at $y=p-A$ and the open top at $x=p-B$
+(Figure~\ref{fig:wide-boundary}). Reflecting the
 lines of labels $\pm p$ gives all the stated row and column projections.
 Every side target is accounted for, so each displayed collection has
 its full cardinality.
