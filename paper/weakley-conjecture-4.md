@@ -13,7 +13,7 @@ At every other even order $\gamma(Q_n)\ge n/2+1$. This is sharp at every such or
 | Orders | Proof |
 |---|---|
 | $n\equiv4\pmod8$ | [Odd quarter and empty-line profiles](bichromatic-odd-quarter-frames.md) |
-| $n\equiv6\pmod8$ | [Unrestricted half-size covers, Proposition 8](queen-domination-half-bound.tex#L421) |
+| $n\equiv6\pmod8$ | [Unrestricted half-size covers, Proposition 13](queen-domination-half-bound.tex#L756) |
 | $n\equiv10\pmod{16}$ | [Grid means and parity](bichromatic-half-bound-mod16.md) |
 | $n\equiv18\pmod{32}$ | [Odd-half frame and fifth moments](bichromatic-odd-half-frames.md) |
 | $n\equiv2\pmod{32}$ | [Reflection and two square-sum bounds](bichromatic-remaining-odd-half.md) |
