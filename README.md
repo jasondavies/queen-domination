@@ -12,6 +12,10 @@ Weakley gave placements at the first eight orders. The paper supplies a 119-quee
 
 [Read the paper (PDF)](paper/queen-domination-half-bound.pdf) · [LaTeX source](paper/queen-domination-half-bound.tex) · [Proof notes](paper/weakley-conjecture-4.md) · [Replay the computations](#replay-the-half-board-computations) · [Earlier papers and certificates](#earlier-papers-and-certificates)
 
+![Two 238 × 238 board diagrams showing the 119-queen and independent 120-queen placements.](paper/q238_witnesses.svg)
+
+*Both placements cover all 56,644 squares using queens of one square colour. The segment on the left joins the only attacking pair.*
+
 ## Consequences for domination numbers
 
 Together with earlier work, these results determine $\gamma(Q_n)$ for every order through 74 and every even order through 134. The independent domination number $i(Q_n)$ is the fewest pairwise nonattacking queens that cover the board. [OEIS A075458](https://oeis.org/A075458)
