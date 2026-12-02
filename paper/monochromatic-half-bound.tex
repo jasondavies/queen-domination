@@ -359,8 +359,11 @@ Weakley's neighbor relation~\cite[Proposition~15]{Weakley}.
 \section{Half-size covers at order 30}\label{sec:thirty}
 
 Every dominating set of $15$ queens on $Q_{30}$ is monochromatic, and
-$i(Q_{30})=16$. We prove the two lower-bound assertions by exhaustive frame
-enumeration and checked SAT refutations. The matching independent upper bound is given in \cite[Proposition~21]{Weakley}.
+$i(Q_{30})=16$. Neuhaus reported a CPLEX computation showing that every
+such set is orthodox \cite[pp.~61--62]{Neuhaus}, hence monochromatic.
+We give independently checkable certificates for monochromaticity and the
+independent lower bound by exhaustive frame enumeration and SAT refutation.
+The matching independent upper bound is given in \cite[Proposition~21]{Weakley}.
 
 On $\{0,\ldots,2k-1\}^2$, let $X,Y$ be the sets of empty columns and
 rows of a dominating $k$-set, and let $T,S$ be the sets of occupied diagonal
@@ -437,17 +440,31 @@ $(x,y)$. We append, for $p=0,1$, the clause
 \]
 Both colours must then occur. Board symmetries preserve this pair of
 clauses. CaDiCaL refuted all $366$ formulas, and \file{drat-trim}
-verified all $366$ proofs, totalling $60\,509\,371$ bytes.
+verified every proof.
 
 For the independent check, all four deficits must be zero, since every
 queen occupies a different line in each family. There are $625$ such
 canonical tuples, of which $161$ satisfy the span restriction. The encoder
-without the two colour clauses yields $161$ verified refutations
-totalling $38\,577\,417$ proof bytes. Thus $i(Q_{30})>15$, using
+without the two colour clauses yields $161$ verified refutations.
+Thus $i(Q_{30})>15$, using
 the classical lower bound $\gamma(Q_{30})\ge15$. The replay script
 \file{code/frame/check_q30_independent.py} regenerates and verifies the
 independent check by default and the two-colour check with
 \file{--bichromatic}.
+
+We replayed both checks with four workers, PySAT 1.9.dev24 and
+CaDiCaL 3.1.0. The bichromatic proofs totalled $60\,509\,371$ bytes on
+macOS 27.2.1 (arm64, CPython 3.12.13, Apple Clang 21.0.0) and
+$60\,525\,866$ bytes on Ubuntu 24.04.5 (x86-64, CPython 3.12.3,
+GCC 13.3.0). The independent proofs totalled $38\,577\,417$ bytes on
+both. The script hashes each DIMACS formula with SHA-256, then hashes
+the concatenated 32-byte digests in census order. Both replays gave
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Bichromatic & \texttt{fd5bac46922cec09ae2990c5723ce579c11074ed0bd1e34c39975d85c45abd2e}\\
+Independent & \texttt{75d6ab9f2ed8e79701263e3cdc624d3a39ebcf88fdabcea61912c3d244169f26}
+\end{tabular}
+\end{center}
 
 \section{The orders 78, 86 and 94}\label{sec:gaps}
 
@@ -470,31 +487,50 @@ Write $t=y-x$ and $s=y+x$ for the two diagonal labels at $(x,y)$.
 
 \subsection{The residue grids and the spacing of the empty lines}
 
-We use the following inputs from Neuhaus. Proposition~4.19 of \cite{Neuhaus}
+Proposition~4.19 of \cite{Neuhaus}
 supplies a choice of row and column parities for which the corresponding
 empty columns and empty rows each number $z$. Their extreme lines bound a
 square with lossless diagonal coverage. Each minority queen covers four
-distinct boundary targets, and each boundary target is covered once. In integer coordinates centred on this square, these two sets have
-the same parity and form the distinguished grid. Its targets have the colour
+distinct boundary targets, and each boundary target is covered once.
+In integer coordinates centred on this square, write $C,R$ for the two
+sets of indices. They have the same parity and form the distinguished
+grid $C\times R$. Its targets have the colour
 of the $m$ minority queens. The other $z$ queens have the opposite colour.
 Write $C',R'$ for the empty columns and rows of the complementary parities.
 Each axis has at least $n/2$ empty lines in total, hence
 $|C'|,|R'|\ge m$.
 
-Lemmas~4.13, 4.15 and~4.17 of \cite{Neuhaus} apply at these orders.
-The spacing alternative needed here is given on pp.~85--86 of that work.
-In one case the distinguished empty columns and rows are the same two
-reflected runs, each consisting of $z/2$ indices at spacing two.
-In each other case the minority occupies at least $m-2$ distinct labels
-divisible by six in \emph{each} diagonal family. The distinguished empty
-indices on each axis avoid multiples of three and divide equally between
-the two remaining residues modulo six of their parity. Indeed, in the
-interlaced runs of spacing six the two endpoints have different residues
-modulo six, and in the alternating-spacing cases each successive pair of
-steps has total length six. In both cases the two residue classes are
-negatives of one another and occur $z/2$ times each
-\cite[proof of Lemma~4.18, pp.~85--87]{Neuhaus}.
-We exclude these other cases by the following finite count.
+\begin{lemma}[Spacing alternative]\label{lem:spacing}
+Let $n\in\{78,86,94\}$ and suppose a nonorthodox half-size cover has
+distinguished grid $C\times R$ as above. At least one of the following holds.
+\begin{enumerate}
+\item\label{spacing:runs} For some integer $a\ge1$,
+  $C=R=H_a:=\{\pm(a+2j):0\le j<z/2\}$.
+\item\label{spacing:six} The minority queens occupy at least $m-2$ distinct
+  labels divisible by six in each diagonal family. On each axis the
+  distinguished indices avoid multiples of three, with exactly $z/2$ in
+  each of the two remaining residue classes of their parity modulo six.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The distinguished square has lossless coverage and $m=z-1$ is odd.
+Neuhaus's Lemma~4.13 gives $C=R=-C$ with $0\notin C$.
+His Lemmas~4.14, 4.15 and~4.17 apply for $n\ge74$. They give either
+two reflected runs of length $z/2$ at spacing two or six, or alternating
+gaps $2,4$ or $4,2$ \cite[pp.~85--86]{Neuhaus}.
+Spacing two gives $H_a$. In the other three configurations
+the two main diagonals have label zero, and the opening of the proof of
+Lemma~4.18 gives the $m-2$ multiples of six in each family.
+The interlaced spacing-six runs have distinct residues modulo six.
+For alternating gaps each successive pair of gaps sums to six, so the
+two residues again occur $z/2$ times each. In either case reflection
+interchanges the residues, so neither is a multiple of three
+\cite[proof of Lemma~4.18, p.~86]{Neuhaus}.
+\end{proof}
+
+Neuhaus excludes the modulo-six configurations for $n\ge96$ in
+Lemma~4.18. For the three orders here we exclude
+case~\ref{spacing:six} of Lemma~\ref{lem:spacing} by the following finite count.
 
 At least $m-4$ minority queens have both diagonal labels divisible by six.
 For each family at most two queens can lie outside the $m-2$ specified
@@ -566,16 +602,13 @@ n&78&86&94\\ \hline
 \text{upper bound in \eqref{gap:cap}}&33&36&39
 \end{array}
 \]
-Thus the two reflected runs of spacing two are forced.
+The lower bound exceeds the upper bound at each order, forcing
+case~\ref{spacing:runs} of Lemma~\ref{lem:spacing}.
 
 \subsection{The minority diagonal labels}
 
-Return to coordinates centred on the distinguished square. Define
-\[
- H_a=\{\pm(a+2j):0\le j<z/2\}.
-\]
-The distinguished empty columns and rows both have index set $H_a$
-for some $a\ge1$, since their two reflected runs are disjoint.
+Return to coordinates centred on the distinguished square, so that
+$C=R=H_a$ as in Lemma~\ref{lem:spacing}.
 Put $h=a+z-2$. Both $-h$ and $h$ belong to each board axis, so
 $2h\le n-1$ and every board coordinate has absolute value at most $n-1-h$.
 

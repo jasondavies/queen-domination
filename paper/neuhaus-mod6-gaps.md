@@ -90,7 +90,8 @@ Consequently $a=2,\ \alpha=c_p/2$ at these orders.
 ## Finite elimination after the spacing lemma
 
 In coordinates centred on the distinguished square, its empty column and row
-sets coincide. Lemmas 4.13 and 4.18 give each of them the form
+sets coincide by Neuhaus's Lemma 4.13. The finite exclusion above leaves
+the reflected spacing-two runs, so both sets have the form
 $$H_a=\{\pm a,\pm(a+2),\ldots,\pm(a+z-2)\}.$$
 Indeed the square has two reflected runs of $z/2$ lines of spacing two on
 each axis, as in (4.13). The runs are disjoint since their union has $z$
