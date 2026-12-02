@@ -1,4 +1,4 @@
-"""Check the low-degree binomial comparisons in Appendices C, G and J over Q(T)."""
+"""Check the low-degree binomial comparisons for grid reflections over Q(T)."""
 
 from sympy.polys.matrices import DomainMatrix
 
@@ -14,7 +14,7 @@ def transpose_coefficients(half, parity, offset, degree):
 
 
 def main():
-    # Appendix C: columns of the cubic system are H, L, u, v.
+    # Columns of the cubic transpose system are H, L, u, v.
     rows = []
     for offset in (0, -1):
         column, row, difference = transpose_coefficients(T, 0, offset, 3)
@@ -33,11 +33,11 @@ def main():
         rows.append([column, difference])
     assert DomainMatrix.from_list(rows, FIELD).det() == -5*T*(T+1)/(2*(2*T-1)*(2*T-3)*(T+2))
 
-    # Appendix G: compare f and the shifted c at j=g+1,g-1, for r=3.
+    # On the wide rectangle compare f and the shifted c at j=g+1,g-1, for r=3.
     assert coefficient(T, 0, 1, 3, 0)/coefficient(T, 0, -1, 3, 0) == -(T-3)/T
     assert coefficient(T, 0, 4, 0, 0)/coefficient(T, 0, 2, 0, 0) == -(T-1)/(T+2)
 
-    # Appendix J: the fifth-degree ratios at the two reversed even indices.
+    # On the centred even square compare the fifth-degree ratios at the two reversed even indices.
     def ratio(offset):
         return coefficient(T, 0, offset, 5, 0)/coefficient(T, 0, offset, 0, 0)
 

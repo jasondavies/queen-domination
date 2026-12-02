@@ -120,7 +120,11 @@ Section~\ref{odd:profiles} excludes a bichromatic 37-queen cover and
 placement of 38 queens then gives $\gamma(Q_{74})=i(Q_{74})=38$.
 
 \begin{corollary}\label{cor:finite}
-For every even $n\le134$ outside the nine orders in Theorem~\ref{thm:classification}, $\gamma(Q_n)=n/2+1$; for every even $n\le120$ outside $\{2,10\}$, $i(Q_n)=n/2+1$ (in particular $\gamma(Q_n)=i(Q_n)=n/2+1$ at $n=78,86,94$). At orders $237,238,239,240$, the ordinary domination numbers are $119,119,120,121$, respectively, and $i(Q_{238})=120$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item For every even $n\le134$ outside the nine orders in Theorem~\ref{thm:classification}, $\gamma(Q_n)=n/2+1$.
+\item For every even $n\le120$ outside $\{2,10\}$, $i(Q_n)=n/2+1$. In particular, $\gamma(Q_n)=i(Q_n)=n/2+1$ at $n=78,86,94$.
+\item At orders $237,238,239,240$, the ordinary domination numbers are $119,119,120,121$, respectively, and $i(Q_{238})=120$.
+\end{enumerate}
 \end{corollary}
 
 \paragraph{Reading the proof.}
@@ -575,6 +579,9 @@ $b=\sum_{y\in Y}y$, $U=\sum u_i$, $V=\sum v_i$, and $J=\sum u_iv_i$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
+For $g=1$, write $X=\{x\}$ and $Y=\{y\}$. Diagonal coverage gives
+$(u_1-x)^2=(v_1-y)^2$. This proves the odd identity since its two
+variance terms vanish. Now assume $g\ge2$.
 Put $P(x,y)=\prod_{i=1}^g\big((y-v_i)^2-(x-u_i)^2\big)$ and $L=y^2-x^2$.
 Write $K=\sum u_i^2$ and $M=\sum v_i^2$. The three highest homogeneous
 parts of $P$ are
@@ -582,7 +589,7 @@ parts of $P$ are
  L^g,\qquad 2(Ux-Vy)L^{g-1},\qquad
  (M-K)L^{g-1}+\bigl(2(U^2-K)x^2-4(UV-J)xy+2(V^2-M)y^2\bigr)L^{g-2}.
 \]
-At $g=1$ the bracket multiplying $L^{g-2}$ is identically zero and that term is omitted. For~\ref{sq:odd}, translate each axis to its grid mean so that $a=b=0$,
+For~\ref{sq:odd}, translate each axis to its grid mean so that $a=b=0$,
 and write $Q_X=\sum x^2$, $Q_Y=\sum y^2$. Then $L_X$ takes values
 $1,0,Q_X/2$ on degrees $g-1,g,g+1$, and likewise for $L_Y$. Set
 $s=(g-1)/2$. Applying $L_XL_Y$ to $P$ and dividing by
@@ -1468,10 +1475,12 @@ both axes. The centred-colour lemma in Section~\ref{hb:centred-even-square:the-c
 then forces a corner queen whose deletion would attain the lower bound on $Q_{4m-1}$.
 
 We can thus assume $ab\ne0$. Translate each axis to its overall empty
-mean and scale both by $2/a$. The empty column sets now have sums
-$1,-1$ and the empty row sets have sums $t,-t$, where $t=b/a$.
-The mixed moment identity gives the two queen colours' column and row
-sums in the form
+mean and scale both by $2/a$. Write $X_i,Y_i$ for the empty columns
+and rows of original index parity $i$. The sums of $X_0,X_1$ are
+$1,-1$, and those of $Y_0,Y_1$ are $t,-t$, where $t=b/a$.
+The even-colour queens cover $X_i\times Y_i$ diagonally, and the
+odd-colour queens cover $X_i\times Y_{1-i}$. By the mixed moment identity
+their respective pairs of column and row sums have the form
 \[
  (u,-tu),\qquad (v,tv).
 \]
@@ -1963,8 +1972,9 @@ $g=2h$, direct expansion gives
 for $r\ge5$, the interval contains an interior odd triple
 $\{j-2,j,j+2\}\subset[0,N]$ and
 Lemma~\ref{hb:binomial-recurrence}(\ref{bin:indep}) applies. Thus
-$p_r(X)=0$ and $p_r(D)=p_r(S)$ for all $r\le g$, and Newton's identities
-give $D=S$. Their label terms therefore cancel at every weight. At $r=g+1$, comparing at $j=g-1$ ($a=2$) leaves only
+$p_r(D)=p_r(S)$ for every $1\le r\le g$, and $p_r(X)=0$ for every odd
+$r$ in that range. Newton's identities applied to the two $g$-element
+label multisets give $D=S$. Their label terms therefore cancel at every weight. At $r=g+1$, comparing at $j=g-1$ ($a=2$) leaves only
 $c_{2g}p_{g+1}(X)=0$ with $c_{2g}\ne0$. All odd moments of $X$ through
 $g+1$ vanish, so $X=-X$ in the translated frame. Returning to board coordinates gives $X=2t-X$ and $S=D+2t$.
 \end{proof}
@@ -2493,6 +2503,10 @@ Let $K=\{-m,-m+2,\ldots,m\}$ and let $a,b$ count its missing difference and sum 
  a\ge 2(m-|s|)\quad (s\in K\text{ missing as a sum}).
 \]
 If $a>0$, some missing magnitude is at most $m-2\lfloor(a-1)/2\rfloor$. Thus $b\ge2a-4$, which also holds at $a=0$. Likewise $a\ge2b-4$. It follows that $a,b\le4$ and every missing magnitude is at least $m-2$.
+
+We now discard at most eight majority queens. The remaining queens have
+bounded diagonal labels, giving an upper bound on their coordinate
+square sum. Their distinct columns and rows give a conflicting lower bound.
 
 Let $q_D\le a$ and $q_S\le b$ count the majority queens whose difference or sum label, respectively, lies outside $K$. Let $q$ count the majority queens with at least one label outside $K$. Then $q\le q_D+q_S\le a+b\le8$. Retain all $m$ minority queens and those majority queens whose two labels belong to $K$. These $N=2m+1-q$ queens all have both labels in $[-m,m]$. Among the $m+1-q_D$ majority differences in $K$, all $m+1-a$ present members of $K$ contribute one occurrence each, leaving $a-q_D\ge0$ additional occurrences of square at most $m^2$, while each of the $a$ absent members removes at least $(m-2)^2$. Add the $m$ odd minority differences once each. Discarding from the counted majority differences those belonging to queens whose sum lies outside $K$ can only decrease the square sum. Thus
 \[
@@ -3160,7 +3174,7 @@ Finally Lemma~\ref{hb:square-moments}(\ref{sq:even}) at these origins gives $J_j
 
 Suppose $2m$ queens of both colours dominate $Q_{4m}$, where $m$ is even. The \HBref{hb:eight-unequal}{unequal-grid exclusion} leaves $m$ empty rows and columns of each parity, with every occupied line used once. Work first in coordinates about the board midpoint, retaining the original indices for the parity classes.
 
-Write $A$ for the sum of all empty column indices and $a$ for the sum in parity zero minus the sum in parity one. Define $B,b$ for the empty rows. Let $p$ be the difference of the sums of the column coordinates of the two queen colours, even colour minus odd, and define $q$ likewise for rows. Then
+Let $A$ be the sum of the empty column coordinates measured from the board midpoint, and let $a$ be the sum over even indices minus the sum over odd indices in these coordinates. Define $B,b$ in the same way for the empty rows. Let $p$ be the difference of the sums of the column coordinates of the two queen colours, even colour minus odd, and define $q$ likewise for rows. Then
 \begin{equation}\label{eq:four-mean-products}
 bp=2aB,\qquad aq=2bA,\qquad pq=4AB.
 \end{equation}

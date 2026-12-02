@@ -2,7 +2,7 @@
 
 Suppose $2m$ queens of both colours dominate $Q_{4m}$, where $m$ is even. The [unequal-grid exclusion](bichromatic-eight-unequal.md) leaves $m$ empty rows and columns of each parity, with every occupied line used once. Work first in coordinates about the board midpoint, retaining the original indices for the parity classes.
 
-Write $A$ for the sum of all empty column indices and $a$ for the sum in parity zero minus the sum in parity one. Define $B,b$ for the empty rows. Let $p$ be the difference of the sums of the column coordinates of the two queen colours, even colour minus odd, and define $q$ likewise for rows. Then
+Let $A$ be the sum of the empty column coordinates measured from the board midpoint, and let $a$ be the sum over even indices minus the sum over odd indices in these coordinates. Define $B,b$ in the same way for the empty rows. Let $p$ be the difference of the sums of the column coordinates of the two queen colours, even colour minus odd, and define $q$ likewise for rows. Then
 $$
  bp=2aB,\qquad aq=2bA,\qquad pq=4AB.                                      \tag{1}
 $$
