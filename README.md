@@ -45,7 +45,7 @@ sh scripts/get_tools.sh
 
 Each run writes a JSON manifest with the Git revision, environment, checks run or skipped, and finite counts. A SAT replay also records the five aggregate formula digests and proof-byte totals. Pass `--neuhaus-dir` and `--kong-json` to replay the nine independent constructions from the published coordinates. [Neuhaus's coordinate directory](https://github.com/stefanneuhaus/queens-domination-solutions/tree/d0773ff20979af17d78cc2180bf219f96196f278/phd_thesis_appendix) · [Kong's coordinate file](https://github.com/YixiangKong/q221-queen-domination/blob/db39360417574c8ff1b3dc39952a7740a35b408f/data/q221_111_queens.json)
 
-A clean checkout of the paper’s cited revision passed all 27 checks with both coordinate sources supplied. DRAT-trim verified all 1,677 proofs. [Reference run manifest](data/replay/half-bound.json) · [Cited revision `1579c2d494b6`](https://github.com/jasondavies/queen-domination/tree/1579c2d494b699af8f0a9dbdc4d7a92166cb9f31)
+A clean checkout of revision `1579c2d494b6` passed all 27 checks with both coordinate sources supplied. DRAT-trim verified all 1,677 proofs. The paper cites revision `a744a04d7fb3`, which also includes the Lean formalization. [Reference run manifest](data/replay/half-bound.json) · [Cited revision](https://github.com/jasondavies/queen-domination/tree/a744a04d7fb398ab3e4c9c2c59b80c0146bef9ba)
 
 The universal conclusion follows from the geometric and inductive arguments in the paper. Appendix B identifies what each computation checks and lists the individual replay commands. To build the PDF with TeX Live, run `latexmk -cd -pdf paper/queen-domination-half-bound.tex`. [Manuscript source](paper/queen-domination-half-bound.tex)
 
