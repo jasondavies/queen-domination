@@ -4,7 +4,7 @@
 $$
  \gamma(Q_{84})=i(Q_{84})=43,\quad \gamma(Q_{100})=i(Q_{100})=51,\quad \gamma(Q_{116})=i(Q_{116})=59.
 $$
-More generally, for every $n\equiv4\pmod8$ with $20\le n\le116$, the theorem and the monochromatic classification give $\gamma(Q_n)=i(Q_n)=n/2+1$ using Weakley's independent upper bounds. The small orders give $\gamma(Q_4)=2$, $i(Q_4)=3$, $\gamma(Q_{12})=6$ and $i(Q_{12})=7$. At $n=132$ his ordinary upper bound gives $\gamma(Q_{132})=67$. At $124$ this argument gives $\gamma(Q_{124})\ge63$. [Weakley, Proposition 21](https://doi.org/10.37236/10617) · [Monochromatic classification](queen-domination-half-bound.tex#L98)
+More generally, for every $n\equiv4\pmod8$ with $20\le n\le116$, the theorem and the monochromatic classification give $\gamma(Q_n)=i(Q_n)=n/2+1$ using Weakley's independent upper bounds. The small orders give $\gamma(Q_4)=2$, $i(Q_4)=3$, $\gamma(Q_{12})=6$ and $i(Q_{12})=7$. At $n=132$ his ordinary upper bound gives $\gamma(Q_{132})=67$. At order $124$, the lower bound of $63$ and the explicit 63-queen placement give $\gamma(Q_{124})=63$. [Placement at order 124](../data/frame/q124_63.json) · [Weakley, Proposition 21](https://doi.org/10.37236/10617) · [Monochromatic classification](queen-domination-half-bound.tex#L100)
 
 The case $m\equiv3\pmod4$ is proved separately. [Proof for orders 12 modulo 16](bichromatic-wide-frames.md)
 
@@ -32,7 +32,7 @@ Conversely at least one label must serve a pair on both extreme rows. It belongs
 
 ## The complete empty-column set after reflection
 
-Let $n=4m$, $k=2m$, $M=4m-1$, and suppose a mixed $k$-queen cover exists. We may assume $m\equiv1\pmod4$ and $m\ge21$. Orders $4m$ with $1<m\le17$ in this congruence class are $20,36,52,68$, whose established ordinary domination numbers exceed $2m$. [Neuhaus, orders 20 and 36](https://kups.ub.uni-koeln.de/2916/1/diss__stefan_neuhaus.pdf) · [Chan, order 52](https://hexagonmath.org/pdf/2611.01169v1) · [Certified order-68 result](q74-domination.tex)
+Let $n=4m$, $k=2m$, $M=4m-1$, and suppose a mixed $k$-queen cover exists. We may assume $m\equiv1\pmod4$ and $m\ge17$. Orders $4m$ with $1<m\le13$ in this congruence class are $20,36,52$, whose established ordinary domination numbers exceed $2m$. [Neuhaus, orders 20 and 36](https://kups.ub.uni-koeln.de/2916/1/diss__stefan_neuhaus.pdf) · [Chan, order 52](https://hexagonmath.org/pdf/2611.01169v1)
 
 Use the [balanced-colour reduction](bichromatic-balanced-colours.md). The empty row parity sets $R_0,R_1$ have size $m$ each. There are $m+1$ empty columns of the high parity and $m-1+e$ of the low parity, where $e\in\{0,1,2\}$ is the number of excess occupied column occurrences. The high class and both colours of queens have a common integer column mean $t$. Centre the columns at $t$, retaining the original row indices. The one-more-column lemma proves that the high class is symmetric and within each colour the sum and difference label sets coincide. These labels are all distinct within their respective families. Thus the full label set $L$ also covers $X\times R$ where $R=R_0\cup R_1$ and $X$ is the union of the true empty-column set $C$ with $-C$. The grid bound gives $|X|\le k+2$. The high class is unaltered.
 
@@ -72,7 +72,7 @@ Reflect the rows if necessary so the missing endpoint is $+A$ in centred coordin
 $$
  K=(s+K_A)\setminus\{s+A\}\cup\{h\},\qquad h=A-ms.
 $$
-Thus $m\mid A$ and $A$ is even, so $A=2m$. Either $s=1$, $h=m$ or $s=3$, $h=-m$. The smallest coordinate on the right is $s-2m$ (as $m\ge21$), so $a=2m-s$. For $s=1$ the larger row centre is $2m+1$, since $z_0+z_1=M+2$. Its upper endpoint is $4m$, outside the board.
+Thus $m\mid A$ and $A$ is even, so $A=2m$. Either $s=1$, $h=m$ or $s=3$, $h=-m$. The smallest coordinate on the right is $s-2m$ (as $m\ge17$), so $a=2m-s$. For $s=1$ the larger row centre is $2m+1$, since $z_0+z_1=M+2$. Its upper endpoint is $4m$, outside the board.
 
 For $s=3$, let $P(Z)=\sum_{u\in K_A}Z^u$. Reflection of $K$ about zero gives
 $$
@@ -84,7 +84,7 @@ $$
 $$
 where the subscript is the step. The two progressions cannot overlap since their Laurent coefficients add and $P$ has no repeated coordinate. If $3\mid m$ they do overlap. Otherwise they avoid multiples of three, as do $K$ and $h$. Since $K=-K$, each nonzero residue modulo three contains $(m+1)/2$ of its members.
 
-For each colour consider its coverage of $K\times(K\setminus\{h\})$ in the translated coordinates. Fix a nonzero row residue $y$ and either nonzero column residue. One of the two diagonal labels is zero modulo three and the other is $-y$ modulo three. When the chosen row class has $(m+1)/2$ elements the perimeter bound needs at least $m-1$ such diagonal occurrences, counting the two families separately. Here each family draws from a different residue of the common pool, so at most one pool member lies in the third residue. The other row class, with $(m-1)/2$ elements, similarly allows at most two. Hence each colour has at most three labels outside residue zero. At least $m-6$ queens per colour have both centred labels divisible by three and therefore have column coordinate divisible by three. Together they require $2m-12>\lceil4m/3\rceil+1$ such occurrences, for $m\ge21$. This exceeds the board capacity since the centre column accounts for the sole repeat. This rules out $w=2a$.
+For each colour consider its coverage of $K\times(K\setminus\{h\})$ in the translated coordinates. Fix a nonzero row residue $y$ and either nonzero column residue. One of the two diagonal labels is zero modulo three and the other is $-y$ modulo three. When the chosen row class has $(m+1)/2$ elements, the perimeter bound requires at least $m-1$ diagonal occurrences. The two slopes draw from different residues of the same $m$-element pool, so at most one member lies in the third residue. The other row class has $(m-1)/2$ rows against $(m+1)/2$ columns. Since the side lengths differ by one, the perimeter-tight coefficient test raises the bound from $m-2$ to $m-1$. Thus at most one pool member lies in each nonzero residue. At least $m-4$ queens per colour have both centred labels divisible by three, so their original column indices are congruent to the common column origin $t$ modulo three. Together they require $2m-8>\lceil4m/3\rceil+1$ such occurrences for $m\ge17$. This exceeds the board capacity since the centre column accounts for the sole repeat. This rules out $w=2a$.
 
 ### When $w<2a$
 
@@ -126,7 +126,7 @@ Suppose $I$ is proper and contains a nonzero residue. Choose a nonzero $i$ with 
 $$
  J+k_{-i}+2J-2\le2k_0+2k_{2i}\le2+2J.
 $$
-Thus $J\le4$, whereas $J\ge m/|I|>m/p\ge p$. This is impossible for $p\ge5$; for $p=3$ it also fails since $m\ge21$.
+Thus $J\le4$, whereas $J\ge m/|I|>m/p\ge p$. This is impossible for $p\ge5$; for $p=3$ it also fails since $m\ge17$.
 
 Consequently $I$ is the full group. For any nonzero $j$, if $k_j+k_{-j}\ge2q+1$, the perimeter bound on columns of residue $j$ and rows of residue $i$ gives, by integrality,
 $$
@@ -136,7 +136,7 @@ for all $i$. Summation forces equality everywhere. With $u_i=k_i-q$, the recurre
 
 For $j\ne0$, restrict to columns of residue zero and rows of residue $j$. This is a full wide grid of size $(2q+2)\times2q$, covered by $2q$ labels of residue $j$ in each family. Its column set is symmetric and has extrema $\pm A$. Its rows are $T_j+\{a,A\}$ and its labels are $T_j+\{0,D\}$. Thus it has the paired form used in the case $W<D$, with row separation $C$, label separation $D$, and pair centres $T_j+D/2$. Its row span is $\operatorname{span}(T_j)+C<D$ since every member of $T$ has absolute value less than $a$. The same upper- and lower-side argument gives central symmetry of both the rows and the labels about the subframe midpoint. The positive-label descent for a symmetric, lossless wide frame now proves that the $2q$ labels form an arithmetic progression. This part of the [wide-frame proof](bichromatic-wide-frames.md) uses only the full rectangle and its labels. The lower half of this progression is $T_j$ and the upper half is $T_j+D$, since $\operatorname{span}(T_j)<D$. Its step $d$ is divisible by $p$ and $D=qd$, so $m\mid D$. As $2m<D<4m$, this gives $D=3m$ and $d=3p$.
 
-The span of $T_j$ is now $D-3p$. As $T_j\subseteq[1-a,a-1]$, we have $D-3p\le2a-2=D-C-2$. Thus $C\le3p-2$; since $C$ is an odd positive multiple of the odd prime $p$, $C=p$. The relations $C<m$ and $m\mid C^2$ give $m=p^2$. In particular $p\ge5$ as $m\ge21$.
+The span of $T_j$ is now $D-3p$. As $T_j\subseteq[1-a,a-1]$, we have $D-3p\le2a-2=D-C-2$. Thus $C\le3p-2$; since $C$ is an odd positive multiple of the odd prime $p$, $C=p$. The relations $C<m$ and $m\mid C^2$ give $m=p^2$. In particular $p\ge5$ as $m\ge17$.
 
 We finish by comparing the residue progressions. For $j=1,\ldots,p-1$ let $h_j$ be the midpoint of the $p$-term progression $T_j$. It belongs to $T_j$, so $h_j\equiv j\pmod p$. Using $a=(3p^2-p)/2$ and the half-span $3p(p-1)/2$, the interval $[1-a,a-1]$ gives $|h_j|\le p-1$. Hence $h_j=j+p\epsilon_j$ with $\epsilon_j\in\{0,-1\}$. All labels of residue $j$ are congruent to $h_j$ modulo $3p$. The rows of this residue occupy the two distinct residues $h_j+p,h_j-p$ modulo $3p$, since $\{a,A\}\equiv\{p,-p\}\pmod{3p}$.
 

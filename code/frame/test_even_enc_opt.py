@@ -1,7 +1,7 @@
 """Soundness and end-to-end DRAT validation for even_census.py and even_enc_opt.py.
 
 Checks:
-  1. Positive covers on Q4, Q6, Q10, Q12 (all deficit vectors with sum(d) <= 2) AND
+  1. Positive covers on Q4, Q6, Q10 (all deficit vectors with sum(d) <= 2) AND
      Weakley's monochromatic 15-queen cover of Q30 pass excluded_even(), pass
      is_even_arith_excluded(), and satisfy build_even_opt(..., use_colour=True/'auto')
      as well as matching d?? box-diagonal cubes on squares.

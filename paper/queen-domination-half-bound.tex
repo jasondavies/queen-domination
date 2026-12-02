@@ -146,7 +146,7 @@ $8\mid n$ & Equal parity grids and their reflections (\S\ref{sec:all-eight}) & $
 \end{tabularx}
 \end{center}
 Thus outside $n\equiv6\pmod8$, the bichromatic exclusion relies only on established small-board values with $n\le52$ and the odd-board theorem of Finozhenok and Weakley~\cite{FW,Weakley}.
-The appendices contain the coordinate certificates (Appendix~\ref{app:coordinates}), replay information (Appendix~\ref{app:verification}), general reflection and boundary-descent lemmas (Appendix~\ref{hb:general-lemmas}), and the case-specific calculations (Appendices~\ref{app:odd-details}--\ref{hb:aligned-frame}), ordered so that every lemma is proved before it is used.
+The appendices contain the coordinate certificates (Appendix~\ref{app:coordinates}), replay information (Appendix~\ref{app:verification}), general reflection and boundary-descent lemmas (Appendix~\ref{hb:general-lemmas}), and the case-specific calculations (Appendices~\ref{app:odd-details}--\ref{hb:aligned-anti-reflection}), ordered so that every lemma is proved before it is used.
 
 \clearpage
 \pdfbookmark[1]{Contents}{contents}
@@ -1543,7 +1543,7 @@ in translated coordinates, as $K\cup F$ and $K\cup(-F)$, with
 $K=-K$ and $F$ of nonzero mean. Completing $F$ to $F\cup(-F)$ adds
 one or two coordinates. In the first case $F$ is an arithmetic
 progression too long for the board. In the second a cubic identity
-forces the exceptional radius to be $|A-2h\delta|$, the entry of index $h$ in the progression described in Section~\ref{hb:aligned-frame}.
+forces the exceptional index to be the last index in the progression.
 The occupied-column count then contradicts the integrality of the
 two physical centres (Section~\ref{hb:aligned-frame}).
 \end{proof}
@@ -1901,7 +1901,7 @@ bash lean/check_half_bound.sh
 \section{General reflection and boundary-descent lemmas}\label{hb:general-lemmas}
 
 This appendix collects the reflection and boundary-descent results used
-across multiple congruence classes in Appendices~\ref{app:odd-details}--\ref{hb:aligned-frame}.
+across multiple congruence classes in Appendices~\ref{app:odd-details}--\ref{hb:aligned-anti-reflection}.
 
 \subsection{Even-sided squares and wide rectangles}\label{hb:sharp-squares:diagonal-coverage-of-an-even-sided-square-grid}
 
@@ -3575,9 +3575,7 @@ p_3(D)^2=p_3(S)^2.
 If $p_3(D)=p_3(S)$, the grid has the column reflection $X=-X$, $D=S$.
 \end{gridlemma}
 \begin{proof}
-The weight-two equation gives $p_2(D)=p_2(S)$ even with this choice of $p_1(Y)$. Comparing the weight-three equations for the grid and its column reflection now gives $p_3(X)=0$. The induction in Lemma~\ref{lem:centred-square} applies since the row set is fixed in every comparison.
-
-Here are details of an exact coefficient check for \eqref{eq:one-matched-cubics}. Order the four moments as $X,Y,D,S$ and the $w-1$ rows of the weight-$w$ system by decreasing offset $b=-1,-2,\ldots,1-w$, counting from zero. Solve the following rows for the indicated columns, leaving the other moments at that weight free.
+To prove \eqref{eq:one-matched-cubics}, we eliminate moments through weight six. Order the four moments as $X,Y,D,S$ and the $w-1$ rows of the weight-$w$ system by decreasing offset $b=-1,-2,\ldots,1-w$, counting from zero. Solve the following rows for the indicated columns, leaving the other moments at that weight free.
 
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}\toprule
@@ -3595,6 +3593,13 @@ At each step the selected minor is nonzero for every integer $h\ge3$. The first 
  \frac{h\,(p_3(D)^2-p_3(S)^2)}{(2h-1)^2(2h^2-5h-6)}=0.
 \]
 The exact checker (\file{code/frame/check_single_repeat_moments.py}) computes the minors and the residual with all free moments symbolic.
+
+Now assume in addition that $p_3(D)=p_3(S)$. The weight-two equation
+gives $p_2(D)=p_2(S)$ for arbitrary $p_1(Y)$. Comparing the weight-three
+equations for the grid and its column reflection then gives $p_3(X)=0$.
+The reflected inputs thus agree through degree three. Since the row set
+is fixed in every comparison, the induction in Lemma~\ref{lem:centred-square}
+gives $X=-X$ and $D=S$.
 \end{proof}
 
 Suppose now that one colour covers two parity grids. Translate to that colour's queen means. Assume the first grid has column mean zero and the second has row mean zero. The label sums on both grids vanish. If their cubics agree, the first grid has the column reflection just proved. Otherwise \eqref{eq:one-matched-cubics} gives $p_3(D)=-p_3(S)$. Transpose the second grid to replace $D$ by $-D$ and apply the same result there. Its row class is symmetric and $D=-S$. Both conclusions hold when both label cubics vanish.
