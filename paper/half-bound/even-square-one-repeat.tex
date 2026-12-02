@@ -1,13 +1,12 @@
 \subsection{A square sum identity for symmetric labels}\label{hb:even-square-one-repeat}
 
-\begin{lemma}[The sixth-degree identity] Let $g=2q\ge6$ and let $Z$ be a set of $g$ real coordinates with nonzero mean $t$. Suppose $Z\times Z$ is covered by $g-1$ difference occurrences $D$ and $g$ sum occurrences $S$, where both multisets are symmetric about zero. Then
+\begin{gridlemma}[The sixth-degree identity]\label{lem:sixth-degree-identity} Let $g=2q\ge6$ and let $Z$ be a set of $g$ real coordinates with nonzero mean $t$. Suppose $Z\times Z$ is covered by $g-1$ difference occurrences $D$ and $g$ sum occurrences $S$, where both multisets are symmetric about zero. Then
 \[
  \sum_{s\in S}s^2=\frac43g(g^2-1)t^2,\qquad
  \sum_{z\in Z}(z-t)^3=0.
 \]
 In coordinates centred at $t$, the augmented sum multiset $(S-2t)\mathbin{\dot\cup}\{2gt\}$ has zero first and third power sums.
-
-\end{lemma}
+\end{gridlemma}
 \begin{proof}
 Divide all coordinates and labels by $t$, so that the axis mean is one. Translate both axes by $-1$ and call the resulting set $X$. Write $D_i,S_i$ for the coefficients $i$ places below the leading terms of the original monic difference and sum polynomials, respectively. Both polynomials have zero coefficients at odd depths, and $D_0=S_0=1$. The translated differences are unchanged. For the translated sums the coefficient is
 \[G_s=\sum_{i=0}^s\binom{g-i}{s-i}2^{s-i}S_i,\]

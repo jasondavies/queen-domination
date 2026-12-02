@@ -19,11 +19,7 @@ We show that $K=-K$ and $S=-S$. For odd $5\le r\le g+1$, assume that all lower o
  v_j p_r(K)=b_j p_r(S),\qquad g+1-r\le j\le g-1,
 \]
 
-where $v_j=c_{j+r}+c_j$, $c_j=[z^j](1-z)^{g-1}(1+z)^{g+1}$ and $b_j=[z^j](1-z)^{g-1}(1+z)^{g+1-r}$. The two vectors are independent. Indeed with $N=2g-r$ the $b_j$ satisfy
-
-\[ (j+1)b_{j+1}+(N-j+1)b_{j-1}=(2-r)b_j . \]
-
-Substituting $v$ into the left side minus the right side gives $r(e_j-e_{j+r+1})$, where $e_j=c_j-c_{j-1}$ and $e_{2i}=e_{2i+1}=(-1)^i\binom gi$. The latter follows by expanding $(1-z^2)^g(1+z)$. At $r=5$ the two terms have opposite signs at an interior index. At odd $r\ge7$ there are at least four consecutive interior indices, hence at least two distinct values of $i=\lfloor j/2\rfloor$. The binomial magnitudes at $i$ and $i+(r+1)/2$ agree for at most one such $i$. Thus $v$ fails the recurrence on the interval. The $b_j$ cannot all vanish there since consecutive zeros propagate to $b_0=1$. Both moments must vanish. Newton's identities now give the two claimed symmetries.
+where $v_j=c_{j+r}+c_j$, $c_j=[z^j](1-z)^{g-1}(1+z)^{g+1}$ and $b_j=[z^j](1-z)^{g-1}(1+z)^{g+1-r}$. The two vectors are linearly independent. Apply Lemma~\ref{hb:binomial-recurrence}(\ref{bin:op}) with $d=g-1$, $s=g+1$, and $N=2g-r$: the operator $\mathcal{L}$ annihilates $b$ (which has no two consecutive zeros in $[0,N]$) and maps $v$ to $r(e_j-e_{j+r+1})$, where $e_j=[z^j](1-z^2)^g(1+z)$ satisfies $e_{2i}=e_{2i+1}=(-1)^i\binom{g}{i}$. At $r=5$ the two terms have opposite signs at an interior index. At odd $r\ge7$ there are at least four consecutive interior indices, hence at least two distinct values of $i=\lfloor j/2\rfloor$; the binomial magnitudes at $i$ and $i+(r+1)/2$ agree for at most one such $i$. Thus $v$ fails the recurrence on the interval, so both moments vanish. Newton's identities now give the two claimed symmetries.
 
 Put $w=2t$. Returning to board-centred coordinates, $T=w-T$ and $H\mathbin{\dot\cup}\{(g+1)w\}$ is symmetric about $w$. Since $H=-H$ and $w\ne0$, we obtain
 
@@ -31,6 +27,6 @@ Put $w=2t$. Returning to board-centred coordinates, $T=w-T$ and $H\mathbin{\dot\
 
 Indeed its translate $H+2w$ and $H$ differ as multisets by deleting $(1-g)w$ and adding $(1+g)w$. The displayed progression has this difference, and a finite multiset difference invariant under a nonzero translation is zero. Since $g$ is even and every member of $H$ is odd, $w$ is an odd integer.
 
-The map $(x,y)\mapsto(w-y,w-x)$ preserves $T\times T$ and fixes differences. Thus this square remains covered by $D$ and the $g-1$ sums in $H\cap(2w-H)$. After translating to the grid mean, the \HBref{hb:sharp-squares:diagonal-coverage-of-an-even-sided-square-grid}{sharp even-square lemma} identifies $D$ with $(H\cap(2w-H))-w$, the even multiples of $w$ from $-(g-2)w$ to $(g-2)w$. The full physical label set consists of the consecutive multiples of $w$ from $-(g-1)w$ to $(g-1)w$, with a second occurrence of zero.
+The map $(x,y)\mapsto(w-y,w-x)$ preserves $T\times T$ and fixes differences. Thus this square remains covered by $D$ and the $g-1$ sums in $H\cap(2w-H)$. After translating to the grid mean, Lemma~\ref{lem:quarter-sharp-square} identifies $D$ with $(H\cap(2w-H))-w$, the even multiples of $w$ from $-(g-2)w$ to $(g-2)w$. The full physical label set consists of the consecutive multiples of $w$ from $-(g-1)w$ to $(g-1)w$, with a second occurrence of zero.
 
 If $|w|\ge3$, the identity $2y=s+d$ puts all occupied raw rows in a single residue modulo $|w|$, since $|w|$ is odd. That residue contains fewer than $4h$ board rows. If $|w|=1$, every occupied row is a half-integer in $[-(g-1),g-1]$, an interval containing only $2g-2=4h-2$ such coordinates. Both cases contradict the $4h$ distinct occupied rows.

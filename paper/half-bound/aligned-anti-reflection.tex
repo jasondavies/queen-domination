@@ -45,11 +45,7 @@ For $6\le w\le m$, assume equality below weight $w$. On $X_i\times Y_{1-i}$ writ
 
 For even $w\ge6$, take $j=m-2$. The two coefficients on the left have binomial magnitudes $\binom m{h-1+w/2}$ and $\binom m{h-1}$, which differ. This gives $U_0=U_1=0$.
 
-For odd $w\ge7$ put $V_j=c_{j+w}+c_j$ and $N=2m+1-w$. The coefficients $b_j$ satisfy
-
-\[ (j+1)b_{j+1}+(N-j+1)b_{j-1}=(1-w)b_j. \]
-
-The left side minus the right side evaluated on $V_j$ is $w(e_j-e_{j+w+1})$, where $e_j=c_j-c_{j-1}=[z^j](1-z^2)^{m+1}$. At two distinct even interior indices $j=2k$, the terms have binomial magnitudes $\binom{m+1}k$ and $\binom{m+1}{k+(w+1)/2}$. These coincide for at most one $k$. Therefore $V_j$ fails the recurrence on the interval. The $b_j$ cannot vanish throughout it since consecutive zeros propagate to $b_0=1$. The two vectors are independent, giving $U_0=U_1=p_w(S_1')=0$. On grid $00$ only $2p_w(S_0)$ remains. Its coefficients come from $(1-z)^m(1+z)^{m-w}$ on $m+1-w\le j\le m-1$ and cannot all vanish, by the same consecutive-zero argument.
+For odd $w\ge7$ put $V_j=c_{j+w}+c_j$ and $N=2m+1-w$. Apply Lemma~\ref{hb:binomial-recurrence}(\ref{bin:op}) with $d=m$, $s=m+1$, and $r=w$: the operator $\mathcal{L}$ annihilates $b$ (which has no two consecutive zeros in $[0,N]$) and maps $V$ to $w(e_j-e_{j+w+1})$, where $e_j=[z^j](1-z^2)^{m+1}$. At two distinct even interior indices $j=2k$, the terms have binomial magnitudes $\binom{m+1}k$ and $\binom{m+1}{k+(w+1)/2}$, which coincide for at most one $k$. Therefore $V_j$ fails the recurrence on the interval, so the two vectors are linearly independent, giving $U_0=U_1=p_w(S_1')=0$. On grid $00$ only $2p_w(S_0)$ remains, whose coefficients come from $(1-z)^m(1+z)^{m-w}$ on $m+1-w\le j\le m-1$ and cannot all vanish by Lemma~\ref{hb:binomial-recurrence}(\ref{bin:op}).
 
 Newton's identities now identify both degree-$m$ axes and the degree-$m$ sum family with their reflected images. On grid $01$ at weight $m+1$ only the last power-sum change of $S_1'$ remains. Its coefficient at $j=m-1$ in $(1-z)^m$ is nonzero. This proves the three multiset identities.
 

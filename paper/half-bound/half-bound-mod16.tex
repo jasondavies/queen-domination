@@ -58,6 +58,24 @@ Now let $g=a+b-1$ and $|C|=2a$. Restrict $R$ to any $2b-1$ elements. Write $U=\s
 Dividing gives $\sum_{x\in C}x/(2a)=U/g$, as claimed.
 \end{proof}
 
+\begin{lemma}[Single-repeat column congruence]\label{hb:single-repeat-congruence}
+Suppose $k$ queens occupy $k-1$ columns of $\{0,\ldots,2k-1\}$, with one
+column $w$ holding two queens and the remaining $k-2$ occupied columns
+singly occupied. Then the $k+1$ empty columns and the $k$ queen column
+occurrences cannot share a common mean $t$.
+\end{lemma}
+\begin{proof}
+If they share the mean $t$, then $kt$ and $(k+1)t$ are both integers, so
+$t$ is an integer. Summing the $k+1$ empty column coordinates once and the
+$k$ queen column coordinates with multiplicity counts every board column
+once together with one extra copy of $w$, giving
+\[
+ (2k+1)t=k(2k-1)+w.
+\]
+Since $k(2k-1)\equiv1\pmod{2k+1}$, this forces $w\equiv-1\pmod{2k+1}$,
+impossible for $0\le w\le2k-1$.
+\end{proof}
+
 \subsection{Power sums on a grid}\label{hb:grid-moments}
 
 For a finite set $Z$ with $b$ coordinates, write $L_Z$ for the coefficient
@@ -104,24 +122,199 @@ coordinate or label multiset, Newton's identities identify its monic root
 polynomial with that of its image. The two multisets therefore agree,
 including multiplicities. We use the same comparison for transposed grids.
 
-\subsection{Unequal colour counts when four divides the board order}\label{hb:half-bound-mod16:unequal-colour-counts-when-four-divides-the-board-order}
+Two low-degree identities on a $g\times g$ square grid recur throughout
+the proofs.
 
-\begin{lemma}\label{hb:unequal-split} Suppose a board of order $n=4m$ admits a half-size cover using both colours in unequal numbers. Then $m\equiv1\pmod4$, the colour counts are $m-1$ and $m+1$, and the queens occupy distinct rows and distinct columns.
-
+\begin{lemma}[Low-degree square-grid identities]\label{hb:square-moments}
+Let $X,Y$ be sets of $g$ real coordinates, and suppose $g$ points
+$(u_i,v_i)$ cover $X\times Y$ diagonally. Put $a=\sum_{x\in X}x$,
+$b=\sum_{y\in Y}y$, $U=\sum u_i$, $V=\sum v_i$, and $J=\sum u_iv_i$.
+\begin{enumerate}
+\item\label{sq:odd} If $g\ge1$ is odd, then
+\[
+ (g+1)(U-a)^2+g\sum_{x\in X}x^2-a^2
+  =(g+1)(V-b)^2+g\sum_{y\in Y}y^2-b^2.
+\]
+\item\label{sq:even} If $g\ge2$ is even, then
+\[
+ gJ-UV=(g-1)(a-U)(b-V).
+\]
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-Partition the empty columns and rows into parity classes $C_0,C_1$ and
-$R_0,R_1$. Choose the names so the minority covers the two grids with
-different subscripts. Put $c_i=|C_i|$, $r_i=|R_i|$ and set
-$a_i=\lceil c_i/2\rceil$, $b_i=\lceil r_i/2\rceil$. If one column parity has no empty column, all $2m$ queens occupy that parity and all $2m$ columns of the opposite parity are empty. Both row parities must have an empty row, since the queens use both colours. Covering the $2m$ empty-column targets in one empty row of each parity takes at least $m$ queens of each colour, contrary to the unequal counts. Thus all four sets are nonempty by transposition.
+Put $P(x,y)=\prod_{i=1}^g\big((y-v_i)^2-(x-u_i)^2\big)$ and $L=y^2-x^2$.
+Write $K=\sum u_i^2$ and $M=\sum v_i^2$. The three highest homogeneous
+parts of $P$ are
+\[
+ L^g,\qquad 2(Ux-Vy)L^{g-1},\qquad
+ (M-K)L^{g-1}+\bigl(2(U^2-K)x^2-4(UV-J)xy+2(V^2-M)y^2\bigr)L^{g-2}.
+\]
+For~\ref{sq:odd}, translate each axis to its grid mean so that $a=b=0$,
+and write $Q_X=\sum x^2$, $Q_Y=\sum y^2$. Then $L_X$ takes values
+$1,0,Q_X/2$ on degrees $g-1,g,g+1$, and likewise for $L_Y$. Set
+$s=(g-1)/2$. Applying $L_XL_Y$ to $P$ and dividing by
+$(-1)^s\binom{2s}{s}$ gives $g(Q_Y-Q_X)/(g+1)+V^2-U^2=0$, so
+$(g+1)U^2+gQ_X=(g+1)V^2+gQ_Y$. Restoring the translations gives the claim.
 
-Write $d\le m-1$ for the minority size. Summing the bounds on its two grids gives
+For~\ref{sq:even}, apply $L_XL_Y$ to $P$ directly and divide by
+$(-1)^{g/2}\binom{g}{g/2}$. The degree-$2g$ term contributes $ab$, the
+degree-$(2g-1)$ term contributes $-bU-aV$, and in degree $2g-2$ only the
+mixed term contributes, giving $g(UV-J)/(g-1)$. Equating the sum to zero
+yields the identity.
+\end{proof}
 
-\[2m\le a_0+a_1+b_0+b_1\le 2(d+1)\le 2m.\]
+\subsection{Binomial duality, recurrence and linear independence}\label{hb:binomial-toolbox}
 
-Both axes have at least $2m$ empty lines. Since $a_0+a_1=b_0+b_1=m$, each axis has exactly $2m$ empty lines and all $c_i,r_i$ are even. Thus each occupied line holds one queen. Equality also gives $d=m-1$ and $a_0+b_1=a_1+b_0=m$, hence $a_i=b_i$ and $c_i=r_i$.
+\begin{lemma}[Perimeter-tight coefficient test]\label{hb:binomial-duality}
+Suppose a $c\times r$ Cartesian grid ($c,r\ge2$) is covered diagonally by
+$d$ difference and $s$ sum labels with $d+s=N:=c+r-2$. Then
+\[
+ [u^{c-1}](1-u)^d(1+u)^s=0,
+\]
+and equivalently $[u^d](1-u)^{c-1}(1+u)^{r-1}=0$, via the binomial
+duality
+\begin{equation}\label{eq:binomial-duality}
+ \binom{N}{d}[u^{c-1}](1-u)^d(1+u)^{N-d}
+  =\binom{N}{c-1}[u^d](1-u)^{c-1}(1+u)^{r-1}.
+\end{equation}
+In particular:
+\begin{enumerate}
+\item if $c=r$, then $d$ must be odd;
+\item if $|c-r|=1$, no such cover exists (hence $d+s\ge c+r-1$);
+\item if $|c-r|=2$, then $d=s$ and $d$ must be even;
+\item if $|c-r|=3$ and $p=\min(c,r)-1$ is even, no such cover exists.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $P=\prod_{t\in D}(y-x-t)\prod_{u\in S}(y+x-u)$. Its degree is
+$N=c+r-2$, so $L_CL_R(P)=0$ extracts the coefficient of $x^{c-1}y^{r-1}$ in
+its top homogeneous part $(y-x)^d(y+x)^s$, namely
+$[u^{c-1}](1-u)^d(1+u)^s$. Expanding both sides of
+\eqref{eq:binomial-duality} gives the common sum
+$\sum_i(-1)^i\frac{N!}{i!(d-i)!(c-1-i)!(r-1-d+i)!}$.
 
-The two cross parity classes contain equal numbers of minority queens, since the numbers of queens in the index-0 column and row parities agree and the majority contributes equally to both. Thus $m$ is odd and each cross class has $(m-1)/2$ queens. The majority grid bounds $2a_i\le m+2$, together with $a_0+a_1=m$, give $\{c_0,c_1\}=\{m-1,m+1\}$. Apply the grid lemma to the minority grid with $m-1$ empty columns. The sum of the minority column coordinates equals the sum of these $m-1$ empty coordinates, which is even. Exactly $(m-1)/2$ minority queens have odd column coordinate. Therefore $m\equiv1\pmod4$, as required.
+Put $p=\min(c,r)-1$. Up to replacing $u$ by $-u$ (which multiplies the
+coefficient by $(-1)^d$), $(1-u)^{c-1}(1+u)^{r-1}$ equals
+$(1-u^2)^p(1+u)^{|c-r|}$. For $|c-r|=0$ its odd coefficients vanish and
+its even coefficients are nonzero. For $|c-r|=1$ every coefficient of
+$(1-u^2)^p(1+u)$ is nonzero. For $|c-r|=2$ the odd coefficients of
+$(1-u^2)^p(1+2u+u^2)$ are $2(-1)^j\binom{p}{j}\ne0$, while the even
+coefficient at $2j$ is $(-1)^j\big(\binom{p}{j}-\binom{p}{j-1}\big)$,
+which vanishes only when $2j=p+1$, i.e.\ $d=s$ is even. For $|c-r|=3$ the
+coefficients of $(1-u^2)^p(1+3u+3u^2+u^3)$ at $2j$ and $2j+1$ vanish only
+when $4j=p+1$ or $4j=3(p+1)$, respectively; both right sides are odd when
+$p$ is even.
+\end{proof}
 
+\begin{lemma}[Binomial recurrence and linear independence]\label{hb:binomial-recurrence}
+Let $d,s\ge1$ and $1\le r\le s$, put $N=d+s-r$, and define
+\[
+ c_j=[z^j](1-z)^d(1+z)^s,\qquad
+ b_j=[z^j](1-z)^d(1+z)^{s-r},\qquad
+ e_j=c_j-c_{j-1}=[z^j](1-z)^{d+1}(1+z)^s.
+\]
+Set $\mathcal{L}(u)_j=(j+1)u_{j+1}+(N-j+1)u_{j-1}-(s-d-r)u_j$.
+\begin{enumerate}
+\item\label{bin:op} For every integer $j$, $\mathcal{L}(b)_j=0$,
+$\mathcal{L}(c)_j=r e_j$, and $\mathcal{L}(c_{\cdot+r})_j=-r e_{j+r+1}$.
+In particular $(b_j)$ has no two consecutive zeros in $[0,N]$.
+\item\label{bin:sym} When $d=s=g$, set $f_j=[z^j](1-z)^{g-r}(1+z)^g=(-1)^j b_j$.
+Then $r f_j=(j+1)f_{j+1}+(N-j+1)f_{j-1}$ for all $j$, and
+$(f_j,f_{j+2})\ne(0,0)$ for every $j\in[0,N-1]$.
+\item\label{bin:indep} When $d=s=g$ and $j\in[2,N-2]$ satisfies
+$j+r\equiv0\pmod2$, the vectors $(f_k)$ and $(c_{k+r})$ are linearly
+independent on $\{j-2,j,j+2\}$. By reversal $k\mapsto N-k$, when
+$j\in[2,N-2]$ is even, $(f_k)$ and $(c_k)$ are linearly independent on
+$\{j-2,j,j+2\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~\ref{bin:op}, write $B(z)=(1-z)^d(1+z)^{s-r}$, $C(z)=(1-z)^d(1+z)^s$,
+and $E(z)=(1-z)C(z)$. For any Laurent series $U(z)=\sum u_j z^j$,
+$\mathcal{L}(u)_j$ is the coefficient of $z^j$ in
+$(1-z^2)U'(z)+(Nz-(s-d-r))U(z)$. Logarithmic differentiation gives
+$(1-z^2)B'(z)=((s-d-r)-Nz)B(z)$ and $(1-z^2)C'(z)=((s-d)-(d+s)z)C(z)$, so
+the operator annihilates $B(z)$ and maps $C(z)$ and $z^{-r}C(z)$ to
+$rE(z)$ and $-r z^{-r-1}E(z)$, respectively. Since $N-j+1>0$ for all
+$j\le N$, two consecutive zeros of $(b_j)$ in $[0,N]$ propagate downward
+to $b_0=1$, a contradiction.
 
+For~\ref{bin:sym}, replacing $z$ by $-z$ gives $f_j=(-1)^j b_j$ and the
+stated recurrence. At $j=N-1$, direct expansion gives
+$f_{N-1}=(-1)^{g-r}r\ne0$. If $0\le j\le N-2$ and $f_j=f_{j+2}=0$, then
+the recurrence at $j+1$ gives $r f_{j+1}=0$, hence $f_{j+1}=0$, yielding
+two consecutive zeros in $[0,N]$.
+
+For~\ref{bin:indep}, set $v_k=c_{k+r}$. Since $0<j-2+r<j+2+r\le2g$ and
+$j+r$ is even, all three values $v_{j-2},v_j,v_{j+2}$ are nonzero, and
+$(f_{j-2},f_j)\ne(0,0)$ by~\ref{bin:sym}. Iterating the recurrence
+for $f$ twice at $j$ yields
+\[
+ r^2 f_j=(j+1)(j+2)f_{j+2}
+  +\bigl((j+1)(N-j)+j(N-j+1)\bigr)f_j
+  +(N-j+1)(N-j+2)f_{j-2}.
+\]
+If $f_k=\lambda v_k$ on $\{j-2,j,j+2\}$, then $\lambda\ne0$. Substituting
+$v_{j+2}/v_j=-(N-j)/(j+r+2)$ and $v_{j-2}/v_j=-(j+r)/(N-j+2)$ gives
+\[
+ r^2=r\left(\frac{(j+1)(N-j)}{j+r+2}-(N-j+1)\right)<0,
+\]
+since $j+1<j+r+2$ and $N-j\ge2$, a contradiction. Finally,
+$f_{N-k}=(-1)^{g-r}f_k$ and $c_{(N-k)+r}=c_{2g-k}=(-1)^g c_k$, so
+reversing the index transfers independence to $(f_k)$ and $(c_k)$ when
+$j$ is even.
+\end{proof}
+
+\subsection{Boundary and endpoint symmetry lemmas}\label{hb:boundary-toolbox}
+
+\begin{lemma}[Two-radius symmetry]\label{hb:two-radius-symmetry}
+Let $H$ be a finite real multiset, $c\in\mathbb{R}$, and $e>0$. If the
+multisets $\{|u-c+e|:u\in H\}$ and $\{|u-c-e|:u\in H\}$ coincide, then
+$H=2c-H$ as multisets.
+\end{lemma}
+\begin{proof}
+Translate $H$ by $-c$ so that $c=0$. For every integer $j\ge1$,
+$\sum_{v\in H}\big((v+e)^{2j}-(v-e)^{2j}\big)=0$. The leading odd power
+in $(v+e)^{2j}-(v-e)^{2j}$ is $4je\,v^{2j-1}$, with $4je>0$. Induction
+shows that every odd power sum of $H$ vanishes, and Newton's identities
+give $H=-H$.
+\end{proof}
+
+\begin{lemma}[Zero-in-hull endpoint structure]\label{hb:zero-in-hull}
+Let $k=2m\ge2$ and $M=2k-1$. Suppose $k$ queens occupy $k$ distinct rows
+of $\{0,\ldots,M\}$, with empty row set $R$. Write $x$ for the shifted
+column coordinate and $y$ for the original row index. Suppose that the
+multiset of the queens' $k$ differences $y-x$ and the multiset of their
+$k$ sums $y+x$ coincide, and denote this multiset by $L$.
+Let $X=\{0\}\cup(\pm U)$, where $U\subset(0,\infty)$ has size $m$.
+Suppose the queens' diagonals cover $X\times R$ in these coordinates.
+Then $L=R$, $0,M\in R$, there is a unique $u\in U$ with $u>M/2$,
+\[
+ R=\{0,M\}\cup U\cup(M-U)=M-R,
+\]
+and $R=H\cup(u+H)$, where $H=R\cap[0,M/2)$ has size $m$ and satisfies
+$H=(M-u)-H$.
+\end{lemma}
+\begin{proof}
+At column $x=0$ the only possible label for row $y$ is $y$ itself.
+Thus all $k$ distinct members of $R$ occur in $L$. Since $L$ has $k$
+occurrences, $L=R$ with each label occurring once. Each queen row is the average of its two labels and thus
+lies in $[\min R,\max R]$; because every board row is either occupied or
+in $R$, the endpoints $0,M$ belong to $R$. Coverage of $U\times\{0,M\}$
+by $L=R\subseteq[0,M]$ gives $U\subseteq R$ and $M-U\subseteq R$.
+If $M\in U$, the only rows that can be covered at column $M$ are $0,M$.
+This forces $R=\{0,M\}$, so $k=2$ and $M=3$. The occupied rows are $1$ and $2$,
+and neither is the average of two labels in $\{0,3\}$. Hence $M\notin U$.
+
+For any $u\in U$ with $u>M/2$, coverage at column $u$ maps every
+$y\in R\cap[0,M/2)$ to $y+u\in R\cap(M/2,M]$ and every
+$y\in R\cap(M/2,M]$ to $y-u\in R\cap[0,M/2)$. Hence $u$ equals the
+difference of the means of those two halves of $R$, so at most one such
+$u\in U$ exists. Since $M$ is odd, $U\cap(M-U)$ consists of pairs
+$\{x,M-x\}$ with $x>M/2$, and therefore has size at most two. On the
+other hand $\{0,M\}\cup U\cup(M-U)\subseteq R$ has size
+$2+2m-|U\cap(M-U)|\le2m$, forcing $|U\cap(M-U)|=2$ and equality. Thus
+$R=M-R$, a unique $u\in U$ exceeds $M/2$, and $R=H\cup(u+H)$ with
+$H=R\cap[0,M/2)$ of size $m$. Applying $r\mapsto M-r$ to $R=H\cup(u+H)$
+yields $H=(M-u)-H$.
 \end{proof}

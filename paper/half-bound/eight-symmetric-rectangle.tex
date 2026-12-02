@@ -1,7 +1,7 @@
 \section{Symmetric empty axes at the board midpoint}\label{hb:eight-symmetric-rectangle}
 
-\begin{lemma}[Coincidence of the two empty axes] Let $n=8h$, $h\ge3$. Use the board midpoint as origin on both axes. Suppose a half-size bichromatic cover has symmetric empty coordinate sets $X=-X$, $Y=-Y$ of size $4h$ and identical symmetric multisets $L=-L$ of all difference and sum occurrences. Suppose each parity occurs $2h$ times on each empty axis and in each diagonal family. If the four empty parity classes have equal variances and all four of their means are nonzero, then $X=Y$.
-\end{lemma}
+\begin{gridlemma}[Coincidence of the two empty axes]\label{lem:eight-sym-rect} Let $n=8h$, $h\ge3$. Use the board midpoint as origin on both axes. Suppose a half-size bichromatic cover has symmetric empty coordinate sets $X=-X$, $Y=-Y$ of size $4h$ and identical symmetric multisets $L=-L$ of all difference and sum occurrences. Suppose each parity occurs $2h$ times on each empty axis and in each diagonal family. If the four empty parity classes have equal variances and all four of their means are nonzero, then $X=Y$.
+\end{gridlemma}
 
 \subsection{The remaining endpoint configuration}\label{hb:eight-symmetric-rectangle:the-remaining-endpoint-configuration}
 
@@ -65,7 +65,7 @@ For $q\in Q$ put $r=q-d$ and give it sign $\epsilon=1$ on $Q_+$, $-1$ on $Q_-$. 
 \]
 Indeed a cell using the same $q$ on both axes has difference of parity $\delta$ and sum of parity $M$. Since each axis class has a single board parity, this determines its pools everywhere. The full grid has axes $\pm X_0$, $\pm Y_0$ and both its label pools are $D_0\cup S_0$.
 
-Write $U_j=\sum r^j$, $V_j=\sum\epsilon r^j$. We have $U_0=2h$, $V_0=2$, $U_1=2z$, $V_1=2hz$. The selected axis sums are $2hz+2c,2hz-2c$, so $hz\ne\pm c$ by hypothesis. Apply the \HBref{hb:centred-even-square}{square-grid interpolation equations} to the local grid of side $2h$ and the full grid of side $4h$. At weight $w$ use offsets $1-w,\ldots,-1$ in this order, first on the local grid, then on the full grid. The exact checker (\file{code/frame/check_eight_symmetric_rectangle.py}) uses the binomial theorem on the displayed sets to generate all power sums. At weight two eliminate $V_2$; at weight three eliminate $V_3,U_2$; at weight four eliminate $V_4,U_4,U_3$; at weight five eliminate $V_5$. In each step use the first equation with a nonzero linear coefficient. The only geometric factors in the pivots are $c,d$, both positive.
+Write $U_j=\sum r^j$, $V_j=\sum\epsilon r^j$. We have $U_0=2h$, $V_0=2$, $U_1=2z$, $V_1=2hz$. The selected axis sums are $2hz+2c,2hz-2c$, so $hz\ne\pm c$ by hypothesis. Apply \eqref{hb:moment-equation} (normalized by $(-1)^{g/2}\binom{g}{g/2}$ with multiplier $x^{-1-b}y^{w-1+b}$) to the local grid of side $g=2h$ and the full grid of side $g=4h$. At weight $w$ use offsets $b=1-w,\ldots,-1$ in this order, first on the local grid, then on the full grid. The exact checker (\file{code/frame/check_eight_symmetric_rectangle.py}) uses the binomial theorem on the displayed sets to generate all power sums. At weight two eliminate $V_2$; at weight three eliminate $V_3,U_2$; at weight four eliminate $V_4,U_4,U_3$; at weight five eliminate $V_5$. In each step use the first equation with a nonzero linear coefficient. The only geometric factors in the pivots are $c,d$, both positive.
 
 In units with $c=1$, the numerator polynomials of two unused weight-five
 equations have the same leading term in $z$, which cancels on subtraction.

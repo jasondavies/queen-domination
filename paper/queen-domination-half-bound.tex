@@ -18,7 +18,7 @@
 \newtheorem{gridprop}[gridlemma]{Proposition}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\HBref}[2]{\hyperref[#1]{#2 (p.~\pageref*{#1})}}
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 \setcounter{secnumdepth}{3}
 \raggedbottom
 \setlength{\headheight}{14pt}
@@ -108,32 +108,39 @@ Write $i(Q_n)$ for the minimum size of a dominating set of pairwise nonattacking
 By Theorem~\ref{thm:weakley} and Weakley's classification of independent monochromatic covers, $i(Q_n)=n/2$ at exactly two even orders, 2 and 10
 (at order four, $i(Q_4)=3$). His upper bounds give $i(Q_n)=n/2+1$ at every other even order through 120~\cite[Propositions~19 and~21]{Weakley}.
 
-At order 74, the parity argument for $n\equiv10\pmod{16}$ in Section~\ref{odd:profiles} excludes a bichromatic 37-queen cover, and Weakley's profile equation~\eqref{eq:weakley} excludes a monochromatic one.
-The known independent placement of 38 queens therefore gives a second proof of $\gamma(Q_{74})=i(Q_{74})=38$, previously established by certified search~\cite{Davies74}.
+Together with Weakley's monochromatic exclusions and upper bounds~\cite{Weakley},
+our bichromatic exclusions give a second proof of $\gamma(Q_n)=n/2+1$ at
+several orders previously settled by certified search. These are
+$n=48$~\cite{Howe}, $n\in\{50,56,58,60,64\}$~\cite{Chan},
+$n\in\{66,68\}$~\cite{Dubiel}, and $n=74$~\cite{Davies74}.
+At orders 50 and 66 the argument uses the fixed residue enumeration in
+Appendix~\ref{hb:odd-half-quarters}. At order 74 the parity argument in
+Section~\ref{odd:profiles} excludes a bichromatic 37-queen cover and
+\eqref{eq:weakley} excludes a monochromatic one. The known independent
+placement of 38 queens then gives $\gamma(Q_{74})=i(Q_{74})=38$.
 
 \begin{corollary}\label{cor:finite}
-The ordinary domination numbers at orders $237,238,239$ are $119,119,120$,
-respectively, and $i(Q_{238})=120$. At $78,86,94$ the ordinary and
-independent domination numbers coincide and are $40,44,48$, respectively.
+For every even $n\le134$ outside the nine orders in Theorem~\ref{thm:classification}, $\gamma(Q_n)=n/2+1$; for every even $n\le120$ outside $\{2,10\}$, $i(Q_n)=n/2+1$ (in particular $\gamma(Q_n)=i(Q_n)=n/2+1$ at $n=78,86,94$). At orders $237,238,239,240$, the ordinary domination numbers are $119,119,120,121$, respectively, and $i(Q_{238})=120$.
 \end{corollary}
 
 \paragraph{Reading the proof.}
 The two placements at order 238 are given in Section~\ref{sec:construction}. Section~\ref{sec:weights} excludes
-the remaining monochromatic profiles. For Theorem~\ref{thm:weakley} the
+the remaining monochromatic profiles. Section~\ref{hb:half-bound-mod16} develops the grid-interpolation, binomial-recurrence, and boundary-symmetry tools used across all congruence classes. For Theorem~\ref{thm:weakley} the
 following cases exhaust the even orders. We write $k=n/2$ for the size of the proposed cover. In Section~\ref{sec:odd-body}, $n=4m+2$ and $k=2m+1$.
 In Sections~\ref{sec:quarters-body} and~\ref{sec:all-eight}, $n=4m$ and $k=2m$.
 Coordinate origins and moment parameters are local to each case.
-\begin{center}
-\begin{tabular}{@{}ll@{}}\toprule
-Board order & Main argument \\\midrule
-$n\equiv6\pmod8$ & Neuhaus's theorem and finite frames (\S\ref{sec:six}) \\
-$n\equiv2\pmod8$ & Parity means and reflected axes (\S\ref{sec:odd-body}) \\
-$n\equiv4\pmod8$ & Equal colour counts and diagonal spacing (\S\ref{sec:quarters-body}) \\
-$8\mid n$ & Equal parity grids and their reflections (\S\ref{sec:all-eight}) \\\bottomrule
-\end{tabular}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}\toprule
+Case & Main argument & External inputs \\\midrule
+Monochromatic & Weakley profiles and line weights (\S\ref{sec:weights}) & Weakley~\cite{Weakley}; Kong ($n>400000$, knots)~\cite{Kong} \\
+$n\equiv6\pmod8$ & Neuhaus's theorem and finite frames (\S\ref{sec:six}) & Neuhaus ($n\ge96$, Lemmas~4.13--4.19)~\cite{Neuhaus}; $n\le70$ \\
+$n\equiv2\pmod8$ & Parity means and reflected axes (\S\ref{sec:odd-body}) & $n=18$~\cite{Weakley}, $n=34$~\cite{Hint,Davies46} \\
+$n\equiv4\pmod8$ & Equal colour counts and diagonal spacing (\S\ref{sec:quarters-body}) & $n=12$~\cite{Weakley}, $n\in\{20,36,52\}$~\cite{Neuhaus,Chan}; odd $Q_{4m-1}$~\cite{FW,Weakley} \\
+$8\mid n$ & Equal parity grids and their reflections (\S\ref{sec:all-eight}) & $n\in\{8,16\}$~\cite{Weakley}; odd $Q_{4m-1}$~\cite{FW,Weakley} \\\bottomrule
+\end{tabularx}
 \end{center}
-The appendices contain the coordinate certificates, replay information
-and the interpolation and frame calculations used in these proofs.
+Thus outside $n\equiv6\pmod8$, the bichromatic exclusion relies only on established small-board values with $n\le52$ and the odd-board theorem of Finozhenok and Weakley~\cite{FW,Weakley}.
+The appendices contain the coordinate certificates (Appendix~\ref{app:coordinates}), replay information (Appendix~\ref{app:verification}), general reflection and boundary-descent lemmas (Appendix~\ref{hb:general-lemmas}), and the case-specific calculations (Appendices~\ref{app:odd-details}--\ref{hb:aligned-anti-reflection}), ordered so that every lemma is proved before it is used.
 
 \clearpage
 \pdfbookmark[1]{Contents}{contents}
@@ -290,7 +297,9 @@ integers $1\le d,e\le k$ satisfying
 \begin{equation}\label{eq:weakley}
         d^2+(k-1)e^2=\frac{k(k^2+2)}3 .
 \end{equation}
-Let $r$ range over $k-e,k+e$. In the group indexed by $r$, every
+Let $r$ range over $k-e,k+e$. Since $e$ is odd, $(k+e)-(k-e)=2e\equiv2\pmod4$,
+so the two values of $r$ lie in distinct even residues modulo four and the
+two groups below are disjoint. In the group indexed by $r$, every
 difference $t=y-x$ in $T_r$ and every sum $s=x+y$ in $S_r$ below must occur.
 \[
  T_r=\{2-r,6-r,\ldots,r-2\},\qquad
@@ -446,35 +455,21 @@ of its extreme coordinates.
 
 \paragraph{Deficit exclusions.}
 Howe et al.~\cite{Howe} use interpolation on the full board for an even-$k$
-coordinate identity. Here we interpolate on the empty rows and columns.
-The polynomial
-\[
- P(x,y)=\prod_{t\in T}(y-x-t)\prod_{s\in S}(y+x-s)
-\]
-vanishes on $X\times Y$, since each of these squares needs a diagonal
-attack. The grid functional of Section~\ref{hb:half-bound-mod16} gives $L_XL_Y(P)=0$.
-
-Suppose $k$ is odd and the total deficit is two. Then
-$\deg P=|X|+|Y|-2$, so the coefficient of $x^{|X|-1}y^{|Y|-1}$ in
-the top homogeneous part must vanish. For $(0,2,0,0)$ and its transpose
-the top part is $(y^2-x^2)^k$. For $(0,0,1,1)$ it is $(y^2-x^2)^{k-1}$.
-In all three cases both exponents are even and the corresponding binomial
-coefficient is nonzero, excluding the tuple.
-
-Now suppose $(d_R,d_C,d_T,d_S)=(0,1,0,0)$. Let $A$ and $B$ be the sums
-of the queen column and row coordinates, respectively. Put $M=y^2-x^2$.
-The top two homogeneous terms of $P$ are $M^k$ and
-$(2Ax-2By)M^{k-1}$, because all diagonal labels within either family are
-distinct. Write $j=(k+1)/2$. Here $(|X|-1,|Y|-1)=(k,k-1)$, so
-$L_XL_Y(P)=0$ gives
-\[
- (-1)^j\binom{k}{j}\sum_{x\in X}x
-   +2A(-1)^{j-1}\binom{k-1}{j-1}=0 .
-\]
-Hence $\sum_{x\in X}x=(k+1)A/k$. If $u$ is the repeated column,
-this same sum is $k(2k-1)-A+u$. It follows that
-$u\equiv-1\pmod{2k+1}$, impossible for $0\le u\le2k-1$.
-Transposition also excludes $(1,0,0,0)$.
+coordinate identity; here Lemma~\ref{hb:grid-bound} on $X\times Y$
+immediately excludes five odd-$k$ deficit tuples. Suppose $k$ is odd.
+\begin{itemize}
+\item For $(0,2,0,0)$, $|X|=k+2$ and $|Y|=k$, so
+$\lceil|X|/2\rceil+\lceil|Y|/2\rceil=k+2>k+1$, excluded by
+Lemma~\ref{hb:grid-bound}; transposition excludes $(2,0,0,0)$.
+\item For $(0,0,1,1)$, pairing the $k-1$ differences and $k-1$ sums gives
+$g=k-1$ virtual points covering the $k\times k$ grid, violating
+$\lceil k/2\rceil+\lceil k/2\rceil=k+1\le g+1$.
+\item For $(0,1,0,0)$, $|X|=k+1$ (even) and $|Y|=k$ attain equality in
+Lemma~\ref{hb:grid-bound} with $g=k$. Hence the $k+1$ empty columns and
+the $k$ queen column occurrences share a common mean, contradicting
+Lemma~\ref{hb:single-repeat-congruence}; transposition excludes
+$(1,0,0,0)$.
+\end{itemize}
 
 \paragraph{The longer span.}
 Suppose the column span $w=b-a$ exceeds the row span. Each diagonal meets
@@ -641,21 +636,12 @@ x\bmod6 & y\bmod6 & \text{columns} & \text{rows}
 \end{array}
 \]
 
-For a grid with $c$ columns and $r$ rows, each at least two, a cover by
-$d$ difference and $s$ sum labels requires $d+s\ge c+r-2$. Its rectangle
-has $2c+2r-4$ boundary targets, at most two on each diagonal.
-When $d+s=c+r-2$ there is the further necessary condition
+By Section~\ref{hb:half-bound-mod16} and Lemma~\ref{hb:binomial-duality},
+a grid with $c,r\ge2$ covered by $d$ difference and $s$ sum labels
+satisfies $d+s\ge c+r-2$, and at equality requires
 \begin{equation}\label{gap:coefficient}
   [u^{c-1}](1-u)^d(1+u)^s=0 .
 \end{equation}
-Indeed the product of the diagonal factors vanishes on the grid.
-Reduce this polynomial modulo the monic polynomials with roots the column
-indices and the row indices, respectively, in their own variables.
-The remainder vanishes identically by univariate interpolation in each
-variable. Reduction preserves the coefficient of $x^{c-1}y^{r-1}$ since
-its degree equals the total degree of the original polynomial and each
-replacement of a power lowers total degree. The top homogeneous part is
-$(y-x)^d(y+x)^s$, giving \eqref{gap:coefficient}.
 
 For each allowable $r_1,r_5$, enumerate all nonnegative triples
 $(D_1,D_3,D_5)$ and $(S_1,S_3,S_5)$ of sum $z$ each. These sums suffice
@@ -696,7 +682,8 @@ those required at the leaf.
 Apply this recursion to $H_a\times H_a$ with budget $m$ in each family.
 Over all admissible $a$ the resulting leaf counts are $48,53,58$ for
 $n=78,86,94$, respectively. At every leaf the two required label sets
-are identical and invariant under negation. Call this set $L$. It has
+are identical and invariant under negation (as already guaranteed
+analytically by Lemma~\ref{lem:quarter-sharp-square} with $g=m$). Call this set $L$. It has
 $m$ elements, so each minority queen occupies one of these labels in
 each family and every label occurs exactly once in that family.
 
@@ -796,7 +783,7 @@ Every hypothetical nonorthodox cover would reach a leaf admitting the
 moments. The last column completes the exclusion at all three orders.
 
 \subsection{Completion of the progression}\label{sec:completion}
-\begin{proof}[Proof of Proposition~\ref{thm:six} and Corollary~\ref{cor:finite}]
+\begin{proof}[Proof of Proposition~\ref{thm:six}]
 Let $n\equiv6\pmod8$. For $n\ge96$, Satz~4.25 of Neuhaus
 \cite{Neuhaus} forces a half-size cover to be orthodox. At equality it is
 therefore monochromatic, and Theorem~\ref{thm:mono} leaves only $n=238$.
@@ -820,8 +807,7 @@ does so at 30, and Neuhaus gives it at 238. Since Weakley's Proposition~19
 permits independent monochromatic half-size covers only at 2 and 10,
 every half-size cover at these three orders contains an attacking pair,
 so $i(Q_n)>n/2$ at each of them. At every other order in this progression,
-$i(Q_n)\ge\gamma(Q_n)>n/2$. The numerical values in the corollary were obtained in
-Sections~\ref{sec:construction} and~\ref{sec:gaps}.
+$i(Q_n)\ge\gamma(Q_n)>n/2$.
 \end{proof}
 
 
@@ -1025,6 +1011,7 @@ With PySAT and the two solvers installed, run
 python code/frame/check_odd_eighth_frames.py
 \end{verbatim}
 
+\input{half-bound/general-lemmas}
 \input{half-bound/odd-appendices}
 \input{half-bound/quarters-appendices}
 \input{half-bound/eight-appendices}

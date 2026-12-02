@@ -7,39 +7,42 @@ modulo a prime dividing $A-a$.
 
 \subsection{A rectangle with one more column than rows}\label{hb:odd-quarter-frames:a-rectangle-with-one-more-column-than-rows}
 
-Let $g$ be an odd positive integer. Suppose $X,Y$ are finite real coordinate sets of sizes $g+1,g$, and $D,S$ are sets of $g$ difference and $g$ sum labels covering $X\times Y$ diagonally, with difference $y-x$. Translate $X$ to have mean zero, adjusting the labels. Then
+\begin{gridlemma}[Reflection with one extra column]\label{lem:one-more-column}
+Let $g$ be an odd positive integer. Suppose $X,Y$ are finite real coordinate sets of sizes $g+1,g$, and $D,S$ are sets of $g$ difference and $g$ sum labels covering $X\times Y$ diagonally, with difference $y-x$. After translating $X$ to have mean zero and adjusting the labels,
 \[
  X=-X,\qquad D=S.
 \]
-Indeed pair labels to obtain $g$ points. The \HBref{hb:grid-bound}{grid mean identity} gives equal sums for $D$ and $S$ in these coordinates. Compare the interpolation functionals for $(X,Y,D,S)$ and $(-X,Y,S,D)$ as in the \HBref{hb:sharp-squares}{square-grid argument}. At weight $r$, multiply the covering polynomial by $x^a y^{r-1-a}$, $0\le a\le r-1$. The base exponents of the functionals are $g,g-1$. If all lower moments agree under this reflection, then for odd $j=g-a$ we obtain
+\end{gridlemma}
+\begin{proof}
+For $g=1$ the assertions follow immediately from the mean identities. For odd $g\ge3$, pair labels to obtain $g$ points; Lemma~\ref{hb:grid-bound} gives equal sums for $D$ and $S$ in these coordinates. Compare \eqref{hb:moment-equation} for $(X,Y,D,S)$ and $(-X,Y,S,D)$ at weight $r$ ($2\le r\le g$), using $0\le a\le r-1$ and assuming all lower moments agree. For odd $j=g-a$ in $[g-r+1,g]$ we obtain
 \[
- {\bf1}_{r\text{ odd}} c_{j+r}p_r(X) - f_j\big(p_r(D)-p_r(S)\big)=0,
+ {\bf1}_{r\text{ odd}}\,c_{j+r}p_r(X)-f_j\big(p_r(D)-p_r(S)\big)=0,
 \]
-where $c_j=[z^j](1-z^2)^g$ and $f_j=[z^j](1-z)^{g-r}(1+z)^g$. For odd $3\le r\le g$ the odd indices are exactly $g,g-2,\ldots,g-r+1$ of the square-grid proof, which proves linear independence of the two coefficient vectors. For $r=2$, $f_g=2(-1)^{(g-1)/2}\binom{g-2}{(g-1)/2}\ne0$. For even $r\ge4$ the coefficient recurrence in that proof shows $f_g,f_{g-2}$ cannot both vanish. Newton's identities now give the assertions. For $g=1$ they follow immediately from the mean identities.
+where $c_j=[z^j](1-z^2)^g$ and $f_j=[z^j](1-z)^{g-r}(1+z)^g$. For odd $3\le r\le g$ the odd indices are $g,g-2,\ldots,g-r+1$: for $r=3$ the ratios $f_g/f_{g-2}$ and $c_{g+3}/c_{g+1}$ differ as in Lemma~\ref{lem:quarter-sharp-square}, and for $r\ge5$ Lemma~\ref{hb:binomial-recurrence}(\ref{bin:indep}) gives linear independence. For $r=2$, $f_g=2(-1)^{(g-1)/2}\binom{g-2}{(g-1)/2}\ne0$; for even $r\ge4$, $(f_{g-2},f_g)\ne(0,0)$ by Lemma~\ref{hb:binomial-recurrence}(\ref{bin:sym}). Newton's identities yield $X=-X$ and $D=S$.
+\end{proof}
 
-\textbf{Span lemma.} Write $K=X=-X$, $L=D=S$, and assume $g\ge3$. Let $A>a$ be the two largest positive members of $K$. The span $w$ of $Y$ is either $2A$ or $A+a$. If $w=2A$, then $Y$ is a translate of $K$ with one interior member deleted.
-
+\begin{gridlemma}[Span of a $(g+1)\times g$ rectangle]\label{lem:one-more-span}
+In the setting of Lemma~\ref{lem:one-more-column} with $g\ge3$, write $K=X=-X$, $L=D=S$, and let $A>a$ be the two largest positive members of $K$. The span $w$ of $Y$ is either $2A$ or $A+a$. If $w=2A$, then $Y$ is a translate of $K$ with one interior member deleted.
+\end{gridlemma}
+\begin{proof}
 Translate $Y$ to have minimum 0. At its two extreme rows $0,w$, each positive column radius gives one opposite-column pair of targets. A single label can cover at most one such pair on each row. If $w>2A$, no label can serve both rows, so the $g+1$ pairs cannot all be covered. At $w=2A$, only the label $A$ can serve two pairs. All $g$ labels must therefore hit an extreme row. For each interior row $y$, a label $y+A$ or $y-A$ is necessary to cover its extreme columns. To hit either extreme row within the column span then requires $y-A\in K$, using $K=-K$. The two endpoints also satisfy this condition.
 
 Suppose $w<2A$. Each $y\in Y$ requires a label $y+A$ or $y-A$. No such label serves two rows, so this gives a bijection between the rows and labels. If $w<A+a$, a label matched to $y$ can serve radius $a$ on at most one row, at distance $A-a$ from $y$. The sign of its $A$-shift determines which possible neighbour it serves. Every row requires a label at radius $a$, giving a permutation of $Y$ all of whose steps have length $A-a$. The graph on the real line joining points a fixed positive distance apart is bipartite on each component, so every cycle of this permutation has even length. This contradicts odd $|Y|$.
 
-Conversely at least one label must serve a pair on both extreme rows. It belongs to $K\cap(w+K)\subseteq[w-A,A]$. Its match on the extreme columns places it outside the open interval $(w-A,A)$, so it is $w-A$ or $A$. In either case $w-A\in K$. Since $w<2A$, this gives $w\le A+a$. This proves the lemma.
+Conversely at least one label must serve a pair on both extreme rows. It belongs to $K\cap(w+K)\subseteq[w-A,A]$. Its match on the extreme columns places it outside the open interval $(w-A,A)$, so it is $w-A$ or $A$. In either case $w-A\in K$. Since $w<2A$, this gives $w\le A+a$.
+\end{proof}
 
 \subsection{The complete empty-column set after reflection}\label{hb:odd-quarter-frames:the-complete-empty-column-set-after-reflection}
 
-Let $n=4m$, $k=2m$, $M=4m-1$, and suppose a mixed $k$-queen cover exists. We may assume $m\equiv1\pmod4$ and $m\ge21$. Orders $4m$ with $1<m\le17$ in this congruence class are $20,36,52,68$, whose established ordinary domination numbers exceed $2m$ \cite{Neuhaus,Chan,Dubiel,Davies74}.
+Let $n=4m$, $k=2m$, $M=4m-1$, and suppose a mixed $k$-queen cover exists. We may assume $m\equiv1\pmod4$ and $m\ge17$. Orders $4m$ with $1<m\le13$ in this congruence class are $20,36,52$, whose established ordinary domination numbers exceed $2m$ \cite{Neuhaus,Chan}.
 
 Use the \HBref{hb:balanced-colours}{balanced-colour reduction}. The empty row parity sets $R_0,R_1$ have size $m$ each. There are $m+1$ empty columns of the high parity and $m-1+e$ of the low parity, where $e\in\{0,1,2\}$ is the number of excess occupied column occurrences. The high class and both colours of queens have a common integer column mean $t$. Centre the columns at $t$, retaining the original row indices. The one-more-column lemma proves that the high class is symmetric and within each colour the sum and difference label sets coincide. These labels are all distinct within their respective families. Thus the full label set $L$ also covers $X\times R$ where $R=R_0\cup R_1$ and $X$ is the union of the true empty-column set $C$ with $-C$. The grid bound gives $|X|\le k+2$. The high class is unaltered.
 
 The sums $S_j=\sum R_j$ satisfy $S_0+S_1=mM$, and $R_0$ and $R_1$ have equal variances. All occupied rows are distinct and their mean is $M/2$. The mean of the full label set $L$ is therefore $M/2$.
 
-If $|X|=k$, then $C=X$ and $e=0$. All occupied columns are singly occupied and both empty and occupied columns sum to zero about $t$, contradicting $t\ne M/2$. If $|X|=k+1$, then $0\in X$, since $X=-X$. Write $X=\{0\}\cup(\pm U)$ with $|U|=m$ and $U>0$. Coverage at zero shows $L=R$. Each queen row is the mean of its two labels and thus lies between the extremes of $R$. Consequently the board endpoints $0,M$ are in $R$. Both $U$ and $M-U$ belong to $R$ by coverage at those endpoints. No radius equals $M$, since only the two endpoint rows could then be covered at that radius. Any radius $u>M/2$ pairs each member of $R$ below $M/2$ with a member above it at distance $u$, and conversely. There can only be one such radius as it equals the difference of the two groups' means. Thus $U$ can contain at most one pair summing to $M$. The inclusion
-\[
- \{0,M\}\cup U\cup(M-U)\subseteq R
-\]
-and $|R|=2m$ force exactly one such pair and equality. In particular $R=M-R$. With $u$ its unique large radius, $R=H\cup(u+H)$ for the $m$ lower rows $H$, and $H=M-u-H$. Since $m$ is odd the centre of $H$ is integral, so $u$ is odd.
+If $|X|=k$, then $C=X$ and $e=0$. All occupied columns are singly occupied and both empty and occupied columns sum to zero about $t$, contradicting $t\ne M/2$. If $|X|=k+1$, then $0\in X$, since $X=-X$. Write $X=\{0\}\cup(\pm U)$ with $|U|=m$ and $U>0$. Lemma~\ref{hb:zero-in-hull} gives $L=R=H\cup(u+H)$ for a unique $u\in U$ exceeding $M/2$, with $|H|=m$ and $H=(M-u)-H$. Since $m$ is odd, the centre $(M-u)/2$ of $H$ is integral, so $u$ is odd.
 
-If $e=1$ here, $C=X$ and the repeated occupied column's board index $w$ satisfies $(2k+1)t=kM+w$. Since $kM\equiv1\pmod{2k+1}$, no board index qualifies. Thus $e=0$ and $C=X\setminus\{z\}$ with nonzero signed $z$. Summing all columns gives $z=k(2t-M)$. All radii are less than $M$ because $U\subset R$ and $M\notin U$, so $|z|=k$. Hence $u=k$ is even, a contradiction.
+If $e=1$ here, $C=X$ and both the $k+1$ empty columns and the $k$ queen column occurrences have mean $t$, contradicting Lemma~\ref{hb:single-repeat-congruence}. Thus $e=0$ and $C=X\setminus\{z\}$ with nonzero signed $z$. Summing all columns gives $z=k(2t-M)$. All radii are less than $M$ because $U\subset R$ and $M\notin U$, so $|z|=k$. Hence $u=k$ is even, a contradiction.
 
 We conclude that $|X|=k+2$, with no zero and exactly $m+1$ members in each of its two symmetric parity classes. Let $Z$ be the $2-e$ signed coordinates adjoined to $C$, and $W$ the multiset of $e$ excess occupied column coordinates, all centred at $t$. Summing all columns gives
 \[
@@ -53,7 +56,7 @@ Let $A>a$ be the largest radii of the two column parity classes, and let $A'$ be
 
 The full $X\times R$ frame is wide and lossless: $A>B$ since otherwise the two extreme rows would require $2(k+2)$ hits and at most two lines could hit both. The $4k$ boundary targets exhaust the $2k$ lines, each of which hits a vertical side and an open horizontal side. In coordinates centred at $c$ on the row axis, the two corner labels $\pm(A-B)$ are forced since the alternative is tangent at its corner. In particular the positive label $A-B$ hits the upper side at column $A-2B=A-W$. Hence $W-A\in X$. Since $W\ge w>A$ and $W-A$ has the parity opposite to $A$, we have $W\le A+a$.
 
-Whenever $R$ is symmetric about the board row midpoint, so is $L$. Indeed the argument antisymmetrizing the full covering polynomial uses only $|X|\ge k$, $|R|=k$, this row symmetry, and equality of the two full label families of mean $M/2$. After centring the rows and labels, Lemma~\ref{lem:symmetric-wide-descent} gives their label progression. The occupied-row count and sum of squares in Appendix~\ref{hb:wide-frames:excluding-the-entire-progression} exclude its realization by queens.
+Whenever $R$ is symmetric about the board row midpoint, so is $L$. Indeed the argument antisymmetrizing the full covering polynomial in Appendix~\ref{hb:wide-frames:the-remaining-diagonal-labels-at-orders-12-modulo-16} uses only $|X|\ge k$, $|R|=k$, this row symmetry, and equality of the two full label families of mean $M/2$. After centring the rows and labels, Lemma~\ref{lem:wide-board-exclusion} forces every queen onto column $t$, contradicting the empty-column count.
 
 \subsubsection{When $w=2a$}\label{hb:odd-quarter-frames:when-w2a}
 
@@ -67,7 +70,7 @@ Reflect the rows if necessary so the missing endpoint is $+A$ in centred coordin
 \[
  K=(s+K_A)\setminus\{s+A\}\cup\{h\},\qquad h=A-ms.
 \]
-Thus $m\mid A$ and $A$ is even, so $A=2m$. Either $s=1$, $h=m$ or $s=3$, $h=-m$. The smallest coordinate on the right is $s-2m$ (as $m\ge21$), so $a=2m-s$. For $s=1$ the larger row centre is $2m+1$, since $z_0+z_1=M+2$. Its upper endpoint is $4m$, outside the board.
+Thus $m\mid A$ and $A$ is even, so $A=2m$. Either $s=1$, $h=m$ or $s=3$, $h=-m$. The smallest coordinate on the right is $s-2m$ (as $m\ge17$), so $a=2m-s$. For $s=1$ the larger row centre is $2m+1$, since $z_0+z_1=M+2$. Its upper endpoint is $4m$, outside the board.
 
 For $s=3$, let $P(Z)=\sum_{u\in K_A}Z^u$. Reflection of $K$ about zero gives
 \[
@@ -79,17 +82,13 @@ Grouping terms into pairs of exponent difference $3(m+1)$ gives
 \]
 where the subscript is the step. The two progressions cannot overlap since their Laurent coefficients add and $P$ has no repeated coordinate. If $3\mid m$ they do overlap. Otherwise they avoid multiples of three, as do $K$ and $h$. Since $K=-K$, each nonzero residue modulo three contains $(m+1)/2$ of its members.
 
-For each colour consider its coverage of $K\times(K\setminus\{h\})$ in the translated coordinates. Fix a nonzero row residue $y$ and either nonzero column residue. One of the two diagonal labels is zero modulo three and the other is $-y$ modulo three. When the chosen row class has $(m+1)/2$ elements the perimeter bound needs at least $m-1$ such diagonal occurrences, counting the two families separately. Here each family draws from a different residue of the common pool, so at most one pool member lies in the third residue. The other row class, with $(m-1)/2$ elements, similarly allows at most two. Hence each colour has at most three labels outside residue zero. At least $m-6$ queens per colour have both centred labels divisible by three and therefore have column coordinate divisible by three. Together they require $2m-12>\lceil4m/3\rceil+1$ such occurrences, for $m\ge21$. This exceeds the board capacity since the centre column accounts for the sole repeat. This rules out $w=2a$.
+For each colour consider its coverage of $K\times(K\setminus\{h\})$ in the translated coordinates. Fix a nonzero row residue $y$ and either nonzero column residue. One of the two diagonal labels is zero modulo three and the other is $-y$ modulo three. When the chosen row class has $(m+1)/2$ elements, the perimeter bound needs at least $m-1$ diagonal occurrences from these two residues, so at most one pool member lies in the third residue. The other row class has $(m-1)/2$ elements against $(m+1)/2$ columns; because these side lengths differ by one, Lemma~\ref{hb:binomial-duality} raises the lower bound from $m-2$ to $m-1$, again allowing at most one pool member in the remaining nonzero residue. Hence each colour has at most two labels outside residue zero. At least $m-4$ queens per colour have both centred labels divisible by three and therefore have column coordinate congruent to $t$ modulo three. Together they require $2m-8>\lceil4m/3\rceil+1$ such occurrences, for $m\ge17$. This exceeds the board capacity since the centre column accounts for the sole repeat. This rules out $w=2a$.
 
 \subsubsection{When $w<2a$}\label{hb:odd-quarter-frames:w-less-than-two-a}
 
 Put $D=A+a$ and $C=A-a$. On either row class every label matches exactly one row at radius $A$ and every label of the other colour matches exactly one row at radius $a$, by strictness of the two spans. Thus each colour's labels give a perfect matching between $R_0$ and $R_1$: the two rows of a matched pair differ by $C$ or $D$.
 
-If $W<D$, only distance $C$ occurs. The graph on the real line with edges of length $C$ is a disjoint union of paths on these finite row sets, so its perfect matching is unique. Thus the two colour matchings coincide. For a pair of centre $u$, the two rows are $u\pm C/2$ and the two labels are $u\pm D/2$, because the distances $A,a$ exchange their roles. Write $H$ for the $m$ pair centres, counted with multiplicity. Its extreme midpoint is $c$ since $R=H\pm C/2$. All $|u-c|\le(W-C)/2<D/2$. The upper-side hits of the positive labels and the lower-side hits of the negative labels each give exactly the positive interior column radii. Consequently
-\[
- \{|u-c+(D-W)/2|:u\in H\}=\{|u-c-(D-W)/2|:u\in H\}
-\]
-as multisets. As $(D-W)/2>0$, equality of their even power sums shows inductively that all odd power sums of $H-c$ vanish: the leading odd power of $v$ in $(v+e)^{2j}-(v-e)^{2j}$ is $4je\,v^{2j-1}$. Hence $H$ and $R$ are symmetric about $c$, and $c=M/2$ by the row mean. This gives the wide-frame contradiction above.
+If $W<D$, only distance $C$ occurs. The graph on the real line with edges of length $C$ is a disjoint union of paths on these finite row sets, so its perfect matching is unique. Thus the two colour matchings coincide. For a pair of centre $u$, the two rows are $u\pm C/2$ and the two labels are $u\pm D/2$, because the distances $A,a$ exchange their roles. Write $H$ for the $m$ pair centres, counted with multiplicity. Its extreme midpoint is $c$ since $R=H\pm C/2$. All $|u-c|\le(W-C)/2<D/2$. The upper-side hits of the positive labels and the lower-side hits of the negative labels each give exactly the positive interior column radii, so $\{|u-c+(D-W)/2|:u\in H\}=\{|u-c-(D-W)/2|:u\in H\}$ as multisets. By Lemma~\ref{hb:two-radius-symmetry}, $H$ and $R$ are symmetric about $c$, and $c=M/2$ by the row mean. This gives the wide-frame contradiction above.
 
 It remains that $W=D$. Translate the lower extreme row to zero. The only possible row pair at distance $D$ is then $0,D$. At radius $A$ on row zero the two possible labels are $A,-A$;
 the latter is tangent and cannot have its second boundary hit. At radius
@@ -126,7 +125,7 @@ Suppose $I$ is proper and contains a nonzero residue. Choose a nonzero $i$ with 
 \[
  J+k_{-i}+2J-2\le2k_0+2k_{2i}\le2+2J.
 \]
-Thus $J\le4$, whereas $J\ge m/|I|>m/p\ge p$. This is impossible for $p\ge5$; for $p=3$ it also fails since $m\ge21$.
+Thus $J\le4$, whereas $J\ge m/|I|>m/p\ge p$. This is impossible for $p\ge5$; for $p=3$ it also fails since $m\ge17$ gives $J>17/3>5$.
 
 Consequently $I$ is the full group. For any nonzero $j$, if $k_j+k_{-j}\ge2q+1$, the perimeter bound on columns of residue $j$ and rows of residue $i$ gives, by integrality,
 \[
@@ -136,7 +135,7 @@ for all $i$. Summation forces equality everywhere. With $u_i=k_i-q$, the recurre
 
 For $j\ne0$, restrict to columns of residue zero and rows of residue $j$. This is a full wide grid of size $(2q+2)\times2q$, covered by $2q$ labels of residue $j$ in each family. Its column set is symmetric and has extrema $\pm A$. Its rows are $T_j+\{a,A\}$ and its labels are $T_j+\{0,D\}$. Thus it has the paired form used in the case $W<D$, with row separation $C$, label separation $D$, and pair centres $T_j+D/2$. Its row span is $\operatorname{span}(T_j)+C<D$ since every member of $T$ has absolute value less than $a$. The same upper- and lower-side argument gives central symmetry of both the rows and the labels about the subframe midpoint. Translating the rows and labels to their common centre, Lemma~\ref{lem:symmetric-wide-descent} gives an arithmetic progression of $2q$ labels. The lower half of this progression is $T_j$ and the upper half is $T_j+D$, since $\operatorname{span}(T_j)<D$. Its step $d$ is divisible by $p$ and $D=qd$, so $m\mid D$. As $2m<D<4m$, this gives $D=3m$ and $d=3p$.
 
-The span of $T_j$ is now $D-3p$. As $T_j\subseteq[1-a,a-1]$, we have $D-3p\le2a-2=D-C-2$. Thus $C\le3p-2$; since $C$ is an odd positive multiple of the odd prime $p$, $C=p$. The relations $C<m$ and $m\mid C^2$ give $m=p^2$. In particular $p\ge5$ as $m\ge21$.
+The span of $T_j$ is now $D-3p$. As $T_j\subseteq[1-a,a-1]$, we have $D-3p\le2a-2=D-C-2$. Thus $C\le3p-2$; since $C$ is an odd positive multiple of the odd prime $p$, $C=p$. The relations $C<m$ and $m\mid C^2$ give $m=p^2$. In particular $p\ge5$ as $m\ge17$.
 
 We finish by comparing the residue progressions. For $j=1,\ldots,p-1$ let $h_j$ be the midpoint of the $p$-term progression $T_j$. It belongs to $T_j$, so $h_j\equiv j\pmod p$. Using $a=(3p^2-p)/2$ and the half-span $3p(p-1)/2$, the interval $[1-a,a-1]$ gives $|h_j|\le p-1$. Hence $h_j=j+p\epsilon_j$ with $\epsilon_j\in\{0,-1\}$. All labels of residue $j$ are congruent to $h_j$ modulo $3p$. The rows of this residue occupy the two distinct residues $h_j+p,h_j-p$ modulo $3p$, since $\{a,A\}\equiv\{p,-p\}\pmod{3p}$.
 

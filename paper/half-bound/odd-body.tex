@@ -9,9 +9,13 @@ agree. Finally, when $8\mid m$, reflection gives two nested square grids.
 The same diagonal labels on these squares must satisfy incompatible
 square-sum bounds. At order 2 a single queen has just one colour. At order 18 the
 small-board search reported immediately before Weakley's Conjecture~4
-gives monochromaticity~\cite{Weakley}. At the other two orders below
-the thresholds used here, $\gamma(Q_{34})=18$~\cite{Hint} (also \cite[Theorem~1.4]{Davies46}) and
-$\gamma(Q_{66})=34$~\cite{Dubiel,Davies74}, so neither admits a half-size cover.
+gives monochromaticity~\cite{Weakley}. At the sole remaining order below
+the thresholds used here, $\gamma(Q_{34})=18$~\cite{Hint} (also \cite[Theorem~1.4]{Davies46}),
+so no half-size cover exists. In particular the proof below covers
+$n=66$ ($m=16$) and, together with Weakley's profile equation~\eqref{eq:weakley}
+and upper bound~\cite[Proposition~21]{Weakley}, gives $\gamma(Q_{66})=34$ without the earlier
+order-specific SAT search. The residue step uses the fixed enumeration in
+Appendix~\ref{hb:odd-half-quarters}.
 
 \subsection{The two possible parity profiles}\label{odd:profiles}
 For this first count put $h=m/2$, so $k=4h+1$, and label each board axis from $0$ to $2k-1$. Suppose $k$ queens of both colours dominate the board. Let $C_0,C_1$ be the two parity classes of empty columns, and $R_0,R_1$ those of empty rows. Each axis has at least $k$ empty lines.
@@ -36,13 +40,7 @@ The fourth combination would have only $4h$ empty lines.
 
 \paragraph{Coordinate sums.}
 
-Suppose first that an axis has the third profile, say the column axis. The grid lemma applied to $C_H\times R_H$ and $C_H\times R_L$ shows that both queen colours have the same mean column coordinate $t$, the mean of $C_H$. The grid $C_L\times R_H$ gives the same mean for $C_L$. Since $2ht$ and $(2h+1)t$ are integer coordinate sums, $t$ is an integer.
-
-There are $k+1$ empty columns and $k-1$ occupied columns. Exactly one column $w$ contains two queens. Counting all empty column coordinates once and all queen column coordinates with multiplicity gives
-
-\[ (2k+1)t=k(2k-1)+w. \]
-
-Now $k(2k-1)\equiv1\pmod{2k+1}$, so $w\equiv-1\pmod{2k+1}$. No board column from $0$ to $2k-1$ has that residue. Transposition excludes the third profile on the row axis as well.
+Suppose first that an axis has the third profile, say the column axis. The grid lemma applied to $C_H\times R_H$ and $C_H\times R_L$ shows that both queen colours have the same mean column coordinate $t$, the mean of $C_H$. The grid $C_L\times R_H$ gives the same mean for $C_L$. There are $k+1$ empty columns and $k-1$ occupied columns, with one column repeated, contradicting Lemma~\ref{hb:single-repeat-congruence}. Transposition excludes the third profile on the row axis as well.
 
 Each axis now has exactly $k$ empty lines, so no occupied row or column repeats. Let $p$ count minority queens whose column has the parity of $C_H$ and whose row has the parity of $R_L$. Let $q$ count the other minority queens, whose column and row have the parities of $C_L$ and $R_H$. Then $p+q=2h$. The number of queens in the high column parity minus the number in the high row parity equals $p-q$, since the majority queens contribute equally to these counts. It also equals $(k-c_H)-(k-r_H)=r_H-c_H$. This difference is even and has absolute value at most one, so it is zero. Hence $p=q=h$. In particular exactly $h$ minority queens have odd column coordinates.
 
@@ -93,7 +91,7 @@ integers $d_x,d_y$ agree modulo four and differ modulo eight, so they can
 be neither equal nor negatives of one another. This contradicts
 $|d_x|=|d_y|$ and excludes $n\equiv18\pmod{32}$.
 
-It remains to take $n\equiv2\pmod{32}$ with $m\ge24$. Here $d_x,d_y$
+It remains to take $n\equiv2\pmod{32}$ with $m\ge16$. Here $d_x,d_y$
 have the same odd residue modulo four, so $d_x=d_y$ and $E_x=E_y$.
 If $h_x=h_y$, comparison of the grids with their transposes identifies
 the two empty axes in board coordinates. Both colours' difference

@@ -1,12 +1,11 @@
 \section{Centred grids and complementary matched axes}\label{hb:centred-even-square}
 
-\begin{lemma}[Reflection on a centred square] Let $g=2h\ge6$. Let $X,Y$ be sets of $g$ real coordinates and let $D,S$ be multisets of $g$ difference and $g$ sum labels that cover $X\times Y$ diagonally, with difference $y-x$. Suppose all four coordinate and label sums are zero. Then at least one of the following identities holds.
+\begin{gridlemma}[Reflection on a centred square]\label{lem:centred-square} Let $g=2h\ge6$. Let $X,Y$ be sets of $g$ real coordinates and let $D,S$ be multisets of $g$ difference and $g$ sum labels that cover $X\times Y$ diagonally, with difference $y-x$. Suppose all four coordinate and label sums are zero. Then at least one of the following identities holds.
 \[
  X=-X\quad\hbox{and}\quad D=S,\qquad
  Y=-Y\quad\hbox{and}\quad D=-S.
 \]
-
-\end{lemma}
+\end{gridlemma}
 
 This applies in particular to the two parity grids served by one colour when that colour's queen-coordinate means equal both empty-coordinate means on each axis. Translate to these means. The same label pools occur on both grids, so the conclusion holds on the same axis for both of them. On an integer board each of those two sets has a single parity. Consequently its reflection centre has an integer board coordinate.
 
@@ -21,7 +20,7 @@ At weight two the odd offset $-1$ gives $p_2(D)=p_2(S)$, since the axis means va
 \[
  p_3(X)=k(p-q),\qquad p_3(Y)=-k(p+q).
 \]
-Indeed $f_{30}(-1)/c(2)=k$ and $f_{30}(-2)/c(-2)=-k$. At weight four, the odd offsets yield $p_4(D)=p_4(S)$. Lower even label terms are invariant under exchange of the slopes, and a term of weight three cannot contribute in combination with a zero first moment. The coefficient $f_{40}(-1)$ or $f_{40}(-3)$ is nonzero by the coefficient recurrence.
+Indeed $f_{30}(-1)/c(2)=k$ and $f_{30}(-2)/c(-2)=-k$. At weight four, the odd offsets yield $p_4(D)=p_4(S)$. Lower even label terms are invariant under exchange of the slopes, and a term of weight three cannot contribute in combination with a zero first moment. At least one of $f_{40}(-1),f_{40}(-3)$ is nonzero by Lemma~\ref{hb:binomial-recurrence}(\ref{bin:sym}).
 
 At weight six use an odd offset $b$. The even label terms through degree four coincide between slopes and yield an even polynomial in the column variable. The remaining terms, multiplied by $18$, give
 \[
@@ -38,16 +37,16 @@ In detail, $18 E_6(D)-18 E_6(S)=-3(p_6(D)-p_6(S))+p^2-q^2$ after cancelling the 
 \]
 Thus $p=q$ or $p=-q$.
 
-Take $p=q$. The column reflection $(X,Y,D,S)\mapsto(-X,Y,S,D)$ agrees with the original input through degree three. At a subsequent degree $v\le g$, induction leaves only the new moments. At the available odd integers $j\in[g+1-v,g-1]$, the \HBref{hb:wide-frames}{reflection equations} are
+Take $p=q$. The column reflection $(X,Y,D,S)\mapsto(-X,Y,S,D)$ agrees with the original input through degree three. At a subsequent degree $v\le g$, induction leaves only the new moments. At the available odd integers $j\in[g+1-v,g-1]$, the reflection equations of Lemma~\ref{lem:quarter-wide} are
 \[
  {\bf1}_{v\ {\rm odd}}\,[t^{j+v}](1-t^2)^g\,p_v(X)
  =[t^j](1-t)^{g-v}(1+t)^g\,(p_v(D)-p_v(S)).
 \]
-For even $v\ge4$ the coefficients on the right cannot both vanish at $g-3,g-1$ by the three-term recurrence. For $v=5$ the \HBref{hb:odd-half-frames}{two-index determinant} at the same indices, up to sign and normalization, is
+For even $v\ge4$ the coefficients on the right cannot both vanish at $g-3,g-1$ by Lemma~\ref{hb:binomial-recurrence}(\ref{bin:sym}). For $v=5$ the two-index determinant in Lemma~\ref{lem:augmented-column-reflection} at the same indices, up to sign and normalization, is
 \[
  \frac{5h^2(2h+1)}{4(h+1)(h+2)(2h-3)(2h-1)}\ne0.
 \]
-For odd $v\ge7$ at least three consecutive odd indices are available and the two-step recurrence again gives independence. Thus all odd column moments vanish through degree $g$ and the two label multisets agree through this degree. Newton's identities give $X=-X$ and $D=S$. When $p=-q$, transpose the grid: its new labels are $-D,S$, whose cubics now agree. This gives the row conclusion. The symbolic coefficient checks (\file{code/frame/check_single_repeat_moments.py}) include the cubic ratios and the sixth-degree determinant.
+For odd $v\ge7$ the interval contains an interior odd triple in $[0,2g-v]$ and Lemma~\ref{hb:binomial-recurrence}(\ref{bin:indep}) gives linear independence. Thus all odd column moments vanish through degree $g$ and the two label multisets agree through this degree. Newton's identities give $X=-X$ and $D=S$. When $p=-q$, transpose the grid: its new labels are $-D,S$, whose cubics now agree. This gives the row conclusion. The symbolic coefficient checks (\file{code/frame/check_single_repeat_moments.py}) include the cubic ratios and the sixth-degree determinant.
 
 \end{proof}
 
@@ -57,7 +56,7 @@ Suppose $p_1(X)=p_1(D)=p_1(S)=0$, with $p_1(Y)$ arbitrary. Then
 \begin{equation}\label{eq:one-matched-cubics}
 p_3(D)^2=p_3(S)^2.
 \end{equation}
-If $p_3(D)=p_3(S)$, the grid has the column reflection $X=-X$, $D=S$. Indeed the weight-two equation gives $p_2(D)=p_2(S)$ even with this choice of $p_1(Y)$. Comparing the weight-three equations for the grid and its column reflection now gives $p_3(X)=0$. The induction in the theorem applies since the row set is fixed in every comparison.
+If $p_3(D)=p_3(S)$, the grid has the column reflection $X=-X$, $D=S$. Indeed the weight-two equation gives $p_2(D)=p_2(S)$ even with this choice of $p_1(Y)$. Comparing the weight-three equations for the grid and its column reflection now gives $p_3(X)=0$. The induction in Lemma~\ref{lem:centred-square} applies since the row set is fixed in every comparison.
 
 Here are details of an exact coefficient check for \eqref{eq:one-matched-cubics}. Order the four moments as $X,Y,D,S$ and the $w-1$ rows of the weight-$w$ system by decreasing offset $b=-1,-2,\ldots,1-w$, counting from zero. Solve the following rows for the indicated columns, leaving the other moments at that weight free.
 
@@ -82,9 +81,8 @@ Suppose now that one colour covers two parity grids. Translate to that colour's 
 
 \subsection{The colour sharing both coordinate means}\label{hb:centred-even-square:the-colour-sharing-both-coordinate-means}
 
-\begin{lemma}[The centred colour] Let $m\ge6$ be even. Suppose a bichromatic dominating set of $2m$ queens on $Q_{4m}$ has $m$ empty lines of each parity on both axes. Suppose the two empty column classes have the same mean $\alpha$, the two empty row classes have the same mean $\beta$, and one queen colour has mean coordinates $(\alpha,\beta)$. If the other colour has a different mean on both axes, the placement is impossible.
-
-\end{lemma}
+\begin{gridlemma}[The centred colour]\label{lem:centred-colour} Let $m\ge6$ be even. Suppose a bichromatic dominating set of $2m$ queens on $Q_{4m}$ has $m$ empty lines of each parity on both axes. Suppose the two empty column classes have the same mean $\alpha$, the two empty row classes have the same mean $\beta$, and one queen colour has mean coordinates $(\alpha,\beta)$. If the other colour has a different mean on both axes, the placement is impossible.
+\end{gridlemma}
 \begin{proof}
 Use $(\alpha,\beta)$ as origin. Number the column sets $X_0,X_1$ and row sets $Y_0,Y_1$ so that the centred colour covers the two matching indices. It has labels $D_0,S_0$. Write $U,V$ for the sums of queen column and row coordinates in the other colour and $D_1,S_1$ for its labels, with sums $d=V-U$, $s=V+U$. Both $U,V$ are nonzero. The \HBref{hb:even-square-variance}{even-square variance identity} gives $p_2(X_0)=p_2(Y_1)$ and $p_2(X_1)=p_2(Y_0)$. The covariance identity gives $p_2(S_0)=p_2(D_0)$ and $p_2(S_1)-p_2(D_1)=4UV$, since the grid axes are centred.
 
@@ -102,13 +100,13 @@ For the last line, use the four parity grids and the full grid in the order $X_0
 \]
 on the eight cubic moments, proving uniqueness. The symbolic checker (\file{code/frame/check_single_repeat_moments.py}) verifies both the substitution and the determinant directly over the rational function field.
 
-Both label cubics of the centred colour vanish. The reflection induction in the preceding theorem therefore applies on both axes, giving $X_i=-X_i$, $Y_i=-Y_i$ for both parities. In particular $\alpha,\beta$ are integers.
+Both label cubics of the centred colour vanish. The reflection induction in Lemma~\ref{lem:centred-square} therefore applies on both axes, giving $X_i=-X_i$, $Y_i=-Y_i$ for both parities. In particular $\alpha,\beta$ are integers.
 
 Complete the other colour's pools to $D'=D_1\cup\{-d\}$ and $S'=S_1\cup\{-s\}$, counting occurrences. Both have odd size $g=m+1$ and vanishing first and third moments by \eqref{eq:centre-cubic-moments}. They are both centrally symmetric. Indeed, on the symmetric grid $X_0\times Y_1$ compare their covering polynomial to its image under simultaneous negation of both coordinates. If a first unequal coefficient in either univariate label polynomial occurs at odd depth $r$, then $r\ge5$. The difference of the two covering polynomials vanishes on the grid. Each coefficient of total degree $N=2g-r$ at an index $j$ with $m+3-r\le j\le m-1$ must vanish by interpolation on subsets. These coefficients are proportional to
 \[
  [z^j](1-z)^{g-r}(1+z)^g\,\bigl(A+(-1)^j B\bigr),
 \]
-where $A,B$ are the first coefficient changes of the two pools. The central two coefficients of the displayed binomial product belong to the indicated interval, are equal by reciprocity since $g-r$ is even, and cannot both vanish by the three-term recurrence. Their indices have opposite parity, forcing $A=B=0$. Thus no such depth exists.
+where $A,B$ are the first coefficient changes of the two pools. The central two coefficients of the displayed binomial product belong to the indicated interval, are equal by reciprocity since $g-r$ is even, and cannot both vanish by Lemma~\ref{hb:binomial-recurrence}(\ref{bin:op}). Their indices have opposite parity, forcing $A=B=0$. Thus no such depth exists.
 
 Return to board coordinates $0,\ldots,M$, with $M=4m-1$. Every occupied row and column contains one queen. Summing the empty and occupied lines on each axis gives
 \[
@@ -157,11 +155,11 @@ axis it is the high class that gained two reflected partners. The bound
 $A<k$ just proved takes the place of that appendix's restriction on
 which class can contain a radius $k$. Its symmetric alternatives are excluded by the same boundary descent and board-energy calculation. In the signed-block alternatives $r=1$, $r=m-1$ with odd $C$, and $C=3$ in the final case require $A=k$. All its other exclusions use only the two class sizes, the single occupancy of the other axis, and the upper bound $A\le k$. This excludes the hull of size $k+2$.
 
-If the hull has size $k+1$, it contains zero, so the common label set equals $C$. Thus its labels are distinct. Write the hull as $\{0\}\cup(\pm V)$ with $V$ positive. The \HBref{hb:odd-quarter-frames}{endpoint calculation} uses only cardinalities up to its observation that the lower half has odd size. It gives $|V|=m$, $\{0,2k-1\}\cup V\cup(2k-1-V)=C$, with exactly one member of $V$ greater than the board midpoint. The one added index $j$ satisfies $j=k(2\eta-(2k-1))$, and $0<|j|<2k-1$. Reflecting the board gives $\eta=k-1$ and $j=-k$. Thus $k$ is the largest radius, and the same endpoint calculation gives $C=H\cup(k+H)$ for $0\in H=k-1-H\subseteq[0,k-1]$ with $|H|=m$. The actual empty coordinates about $\eta$ are $0,k$ and $\pm(H\setminus\{0\})$. Put $I=[0,k-1]\setminus H$. The occupied coordinates on this axis are $\pm I$, and on the other axis $I\cup(k+I)$. In the sum of the two squared label families the half-sum equals the sum of the two occupied-axis square sums. Since $I,H$ have the same size and mean $(k-1)/2$, cancellation gives
+If the hull has size $k+1$, it contains zero, so write it as $\{0\}\cup(\pm V)$ with $V>0$ of size $m$. Lemma~\ref{hb:zero-in-hull} gives $L=C=\{0,2k-1\}\cup V\cup(2k-1-V)=H\cup(u+H)$ for a unique $u\in V$ exceeding $(2k-1)/2$, with $|H|=m$ and $H=(2k-1-u)-H$. The one added index $j$ satisfies $j=k(2\eta-(2k-1))$, and $0<|j|<2k-1$. Reflecting the board gives $\eta=k-1$ and $j=-k$. Thus $k$ is the largest radius, so $u=k$ and $H=(k-1)-H\subseteq[0,k-1]$ with $0\in H$. The actual empty coordinates about $\eta$ are $0,k$ and $\pm(H\setminus\{0\})$. Put $I=[0,k-1]\setminus H$. The occupied coordinates on this axis are $\pm I$, and on the other axis $I\cup(k+I)$. In the sum of the two squared label families the half-sum equals the sum of the two occupied-axis square sums. Since $I,H$ have the same size and mean $(k-1)/2$, cancellation gives
 \[
  \sum_{j\in I}j^2=\frac13\sum_{j=0}^{k-1}j^2.
 \]
-But the left side is at least $k(k-1)^2/8$, strictly larger than the right side for $k>5$. This excludes common row reflection.
+By Cauchy--Schwarz, the left side is at least $|I|((k-1)/2)^2=k(k-1)^2/8$, strictly larger than the right side for $k>5$. This excludes common row reflection.
 
 \subsubsection{Two remaining progressions under column reflection}\label{hb:centred-even-square:two-remaining-progressions-under-column-reflection}
 
@@ -172,7 +170,7 @@ In fact the two column shapes are identical, as are $L_0,L_1$. For the induction
  \pm c_{j+w}\Delta K=2f_j\Delta L,\qquad
  c_j=[Z^j](1-Z^2)^m,\quad f_j=[Z^j](1-Z)^{m-w}(1+Z)^m.
 \]
-The signs are opposite. At odd $w$ the axis difference is already zero; at even $w$ the indicated $c_{j+w}$ is nonzero. At weights 3 and 4 the normalized coefficients $f_{m-2}$ are $h/(4h-2)$ and $h/(4h-6)$ respectively. For $w\ge5$ two consecutive even indices are available and the coefficient recurrence rules out simultaneous zeros there. The induction and Newton's identities give $K_0=K_1=K$ and $L_0=L_1=L$.
+The signs are opposite. At odd $w$ the axis difference is already zero; at even $w$ the indicated $c_{j+w}$ is nonzero. At weights 3 and 4 the normalized coefficients $f_{m-2}$ are $h/(4h-2)$ and $h/(4h-6)$ respectively. For $w\ge5$ two consecutive even indices are available in $[0,2m-w-1]$ and Lemma~\ref{hb:binomial-recurrence}(\ref{bin:sym}) rules out simultaneous zeros there. The induction and Newton's identities give $K_0=K_1=K$ and $L_0=L_1=L$.
 
 Now $s$ is odd, since $t_0+t_1=2b$; take $s>0$ by reflecting the board. In the raw row coordinates the common labels cover
 \[ K\times R_H,\qquad ((K-s)\cup(K+s))\times R_L. \]
