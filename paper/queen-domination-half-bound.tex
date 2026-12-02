@@ -77,7 +77,7 @@ monochromaticity assertion, leading Weakley to state his conjecture
 half-size covers at the first eight
 orders in Theorem~\ref{thm:classification} and identified 238 as the
 first possible addition~\cite{Weakley}. Section~\ref{sec:construction}
-gives a placement at 238. For $n\equiv2\pmod4$ above $400000$ the monochromatic exclusion relies on
+gives a placement at 238. For $n\equiv2\pmod4$ above $400\,000$ the monochromatic exclusion relies on
 Theorem~2.3 of Kong's preprint~\cite{Kong}. We enumerate the remaining profiles below that cutoff. Korsky's general
 lower bound~\cite{Korsky} implies finiteness for unrestricted covers as
 well.
@@ -277,15 +277,15 @@ of $Q_{237}$. In the other direction, adjoining row and column 238 and
 placing a queen at their common corner gives a 120-queen cover of
 $Q_{239}$. The lower bounds of Finozhenok and Weakley~\cite{FW} give
 $\gamma(Q_{237})=119$ and $\gamma(Q_{239})=120$, also as in
-Weakley's neighbor relation~\cite[Proposition~15]{Weakley}.
+Weakley's neighbour relation~\cite[Proposition~15]{Weakley}.
 
 \section{Diagonal profiles and the finite exclusion}\label{sec:weights}
 
 On an even board a monochromatic half-size cover is orthodox
 \cite[Proposition~13]{Weakley}. Conversely, an orthodox cover of this size
 has exactly one queen in each prescribed row and exactly one in each prescribed column. All queens therefore have the same colour. By Kong's
-Theorem~2.3, an orthodox cover for $n\ge400001$ has size strictly greater
-than $(\tfrac12+\tfrac1{80000})n-2$, which already exceeds $n/2$
+Theorem~2.3, an orthodox cover for $n\ge400\,001$ has size strictly greater
+than $(\tfrac12+\tfrac1{80\,000})n-2$, which already exceeds $n/2$
 \cite{Kong}. Thus a finite check suffices.
 
 Weakley's Theorem~17 gives precisely $4,12$ when $4\mid n$, and a single
@@ -327,7 +327,7 @@ For $C=k(k^2+2)/3$ the inequalities $1\le d^2\le k^2$ require
 \[
        C-k^2\ \le\ (k-1)e^2\ \le\ C-1.
 \]
-For each odd $3\le k\le200000$ we enumerate odd $e$ in this interval
+For each odd $3\le k\le200\,000$ we enumerate odd $e$ in this interval
 using integer square roots, retaining $C-(k-1)e^2$ exactly when it is an
 odd square. There are 57 triples. Table~\ref{tab:profiles} gives the
 number in each range and the outcome of the weight tests.
@@ -338,8 +338,8 @@ Board order $n$ & Profiles & Orders surviving the weight tests\\\midrule
 $6$--$99$           & 6 & $6,10,18,30,38$\\
 $100$--$999$        & 8 & $130,238$\\
 $1000$--$9999$      & 14 & none\\
-$10000$--$99999$    & 15 & none\\
-$100000$--$400000$  & 14 & none\\\bottomrule
+$10\,000$--$99\,999$    & 15 & none\\
+$100\,000$--$400\,000$  & 14 & none\\\bottomrule
 \end{tabular}
 \caption{Odd $k=n/2$ satisfying \eqref{eq:weakley}. At 870 the weight
 test uses a separate integer certificate.}\label{tab:profiles}
@@ -402,7 +402,7 @@ gives the necessary inequality
 \end{equation}
 Of the 57 profiles, 49 violate \eqref{eq:weight}. For example, at order
 726 its left side minus its right side is $-2254$. At 870 this difference
-is $58276$, and we use the following certificate.
+is $58\,276$, and we use the following certificate.
 
 \paragraph{The certificate for order 870.}
 Here $(k,e,d)=(435,251,309)$. Give each of the $435$ slots in
@@ -412,7 +412,7 @@ sum occurrence from a required occurrence of the same label. The four integer li
 We verify two properties. For each choice of a difference
 slot $t$ and a sum slot $s$ whose intersection $((s-t)/2,(s+t)/2)$ lies in
 $I_k^2$, the sum of the four incident weights is nonnegative. The sum of
-the weights of all slots is $-22547$. A placement using every slot once
+the weights of all slots is $-22\,547$. A placement using every slot once
 would make this negative total the sum of $435$ nonnegative contributions.
 This excludes the profile.
 
@@ -1469,11 +1469,11 @@ cover two of them.
 Take the board midpoint as origin. Let $a$ be the sum of the empty even
 columns less the sum of the empty odd columns, and define $b$ similarly
 for rows. An equality of parity means on either axis already leads to
-a contradiction. If exactly one of $a,b$ is zero, Section~\ref{hb:eight-balanced:equal-parity-means-on-exactly-one-axis}
+a contradiction. If exactly one of $a,b$ is zero, Appendix~\ref{hb:eight-balanced:equal-parity-means-on-exactly-one-axis}
 shows that reflection about the board midpoint would preserve a class of a single parity.
-If both vanish, Section~\ref{hb:even-square-variance:equal-parity-class-means-on-both-axes}
+If both vanish, Appendix~\ref{hb:even-square-variance:equal-parity-class-means-on-both-axes}
 shows that one queen colour shares both empty-axis means and the other differs on
-both axes. The centred-colour lemma in Section~\ref{hb:centred-even-square:the-colour-sharing-both-coordinate-means}
+both axes. The centred-colour lemma in Appendix~\ref{hb:centred-even-square:the-colour-sharing-both-coordinate-means}
 then forces a corner queen whose deletion would attain the lower bound on $Q_{4m-1}$.
 
 We can thus assume $ab\ne0$. Translate each axis to its overall empty
@@ -1490,7 +1490,7 @@ The weight-three interpolation identities on the four parity grids give
 \[
  (t^2-1)(u-v)(u+v)=0
 \]
-(Section~\ref{hb:eight-means}). Call a colour \emph{matched} if its
+(Appendix~\ref{hb:eight-means}). Call a colour \emph{matched} if its
 parameter $u$ or $v$ is $1$ or $-1$. This means that its queen-column
 mean equals the mean of an empty column parity class. In physical
 coordinates the sum of a queen colour's columns has parity $h$, while
@@ -1499,7 +1499,7 @@ even $h$.
 
 \emph{Neither colour is matched.}
 On each grid the queen means differ from the grid means on both axes.
-The variance identity of Section~\ref{hb:even-square-variance} therefore equates
+The variance identity of Appendix~\ref{hb:even-square-variance} therefore equates
 the row and column variances there. All four variances agree. By Lemma~\ref{lem:midpoint-reflection}
 the full empty means and both queen-colour means lie at the board midpoint.
 For the rest of this case restore unit board spacing and use $(n-1)/2$
@@ -1511,14 +1511,14 @@ multiset with the other's sum multiset, all symmetric under negation.
 Each slope therefore has the same symmetric multiset, with $m$ labels
 of each parity, counted with multiplicity. Since $ab\ne0$, the two opposite
 class means on each axis are nonzero. The rectangle lemma in
-Section~\ref{hb:eight-symmetric-rectangle} now gives $X=Y$.
+Appendix~\ref{hb:eight-symmetric-rectangle} now gives $X=Y$.
 On this square the difference zero is required, since otherwise the
 $2m$ targets $(x,x)$ would need $2m$ sums of one colour.
 Symmetry gives even multiplicity at zero, and the perimeter requires
 $4m-2$ distinct lines. Thus the two copies of zero are the only
 repetition in either slope. On a square formed from a single empty
 parity set there are now $m-1$ distinct even differences and $m$
-distinct odd sums. Section~\ref{hb:odd-eighth-orders:excluding-equal-spans} proves that the
+distinct odd sums. Appendix~\ref{hb:odd-eighth-orders:excluding-equal-spans} proves that the
 labels so obtained form an arithmetic progression which permits fewer
 than $2m$ occupied rows.
 
@@ -1530,7 +1530,7 @@ and both colours have the same row mean as one empty row parity.
 The two column centres average to the board midpoint, since the empty
 and occupied columns partition the board axis and have the same
 overall mean. The other empty row parity has a different mean since
-$b\ne0$. Section~\ref{hb:centred-even-square:complementary-matched-axes} excludes this arrangement.
+$b\ne0$. Appendix~\ref{hb:centred-even-square:complementary-matched-axes} excludes this arrangement.
 
 \emph{Exactly one colour is matched.}
 Here $u^2\ne v^2$, so $t=\pm1$. Reflecting the ordinate changes
@@ -1538,14 +1538,14 @@ the sign of $t$ while the parity sets retain their names. Interchanging
 the row parity names exchanges the colour parameters and changes the
 sign of $t$. Interchanging both pairs of parity names and reversing
 the sign of the common scale negates $u,v$. Hence we may take $t=u=1$.
-The reflection in Section~\ref{hb:aligned-anti-reflection} identifies the empty axes,
+The reflection in Appendix~\ref{hb:aligned-anti-reflection} identifies the empty axes,
 in translated coordinates, as $K\cup F$ and $K\cup(-F)$, with
 $K=-K$ and $F$ of nonzero mean. Completing $F$ to $F\cup(-F)$ adds
 one or two coordinates. In the first case $F$ is an arithmetic
 progression too long for the board. In the second a cubic identity
 forces the exceptional index to be the last index in the progression.
 The occupied-column count then contradicts the integrality of the
-two physical centres (Section~\ref{hb:aligned-frame}).
+two physical centres (Appendix~\ref{hb:aligned-frame}).
 \end{proof}
 
 \begin{proof}[Completion of the proofs of Theorems~\ref{thm:weakley}
@@ -3182,7 +3182,7 @@ For a second root coefficient paired with a second axis moment, let $B=(-1)^{g/2
 
 \subsection{Equal parity-class means on both axes}\label{hb:even-square-variance:equal-parity-class-means-on-both-axes}
 
-Suppose $n=8h$ in the equal-grid case of Section~\ref{hb:eight-unequal}, and the even and odd empty coordinate sets have the same mean on each axis. Use these common means as axis origins. It is impossible for both colours to have nonzero coordinate sums on both axes.
+Suppose $n=8h$ in the equal-grid case of Appendix~\ref{hb:eight-unequal}, and the even and odd empty coordinate sets have the same mean on each axis. Use these common means as axis origins. It is impossible for both colours to have nonzero coordinate sums on both axes.
 
 Indeed let $g=2h$ and write $C_0,C_1,R_0,R_1$ for the two parity classes on each axis. Both colours have $g$ queens. If both products of coordinate sums are nonzero, the lemma on the four grids $C_i\times R_j$ says that all four square sums coincide. We show that $C_0=C_1$ and $R_0=R_1$ in their respective centred axes, contradicting disjointness.
 
