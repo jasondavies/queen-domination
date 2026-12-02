@@ -217,7 +217,7 @@ Running [lean/check_q74.sh](lean/check_q74.sh) builds all 16 modules cleanly fro
 
 Author: Jason Davies.
 
-- **Half-board manuscript.** OpenAI Codex assisted with the arguments, placement searches, verification programs and manuscript preparation under the author’s direction.
+- **Half-board manuscript.** The GPT-6.2-Astra model in OpenAI Codex assisted with the arguments, placement searches, verification programs and manuscript preparation under the author’s direction.
 - **Q₃₅ paper:** AI systems produced the mathematics, code, Lean formalisation, and manuscript (Claude Opus 5.5, via Claude Code, under the author's direction). The frame/deficit case split was first proposed in an earlier uncertified attempt by Claude Fable 5.2 (Claude for web), then re-derived, proved, and reimplemented here. An independent AI referee wrote the SAT-based checks and stage-1 certificate; ChatGPT Pro performed the external code review noted above. The initial AI literature search missed *Hint and Conquer* and Neuhaus, causing an early version to present $Q_{26}$ and $Q_{28}$ as new; this was corrected.
 - **Q₄₇ and Q₅₁–Q₇₄ papers:** AI systems assisted in drafting, designing and implementing the arithmetic/moment reductions, SAT encoders, verification software, and computational audits under the author's direction (see the implementation paragraphs of [paper/q47-domination.pdf](paper/q47-domination.pdf) and [paper/q74-domination.pdf](paper/q74-domination.pdf)).
 
