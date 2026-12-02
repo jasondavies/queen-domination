@@ -1,6 +1,6 @@
 /-
-  Lemma `hb:unequal-split` of "Queen domination at the half-board bound"
-  (paper/half-bound/unequal-colours.tex):
+  Lemma `hb:unequal-split` of "Dominating n × n chessboards with n/2 queens"
+  (paper/queen-domination-half-bound.tex):
 
     On `Q_{4m}`, a half-size cover using both colours in unequal numbers has
     `m ≡ 1 (mod 4)`, colour counts `m - 1` and `m + 1`, and distinct occupied

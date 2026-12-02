@@ -5,7 +5,7 @@ import HalfBound.Moments
 /-!
 # Empty-Line Profiles and Moments for `n = 4m` (`Lemma~\ref{lem:quarter-profiles}`)
 
-Formalizes Section 7 §§1–2 (`paper/half-bound/balanced-colours.tex`, `Lemma~\ref{lem:quarter-profiles}`):
+Formalizes the balanced-colour profile lemma (`paper/queen-domination-half-bound.tex`, `Lemma~\ref{lem:quarter-profiles}`):
 for `n = 4m` with `m ≥ 3` odd and a balanced half-size cover `D : DomSet (4 * m) (2 * m)`
 (`EqualColours D`), up to interchanging axes (`transpose`) and column parities (`reflectX`):
 1. The empty row parity classes have sizes `(m, m)` and the empty column parity classes have
@@ -1345,6 +1345,7 @@ satisfying `HasQuarterProfile D'` and all conclusions of `quarter_profiles_orien
 theorem quarter_profiles {m : Nat} (hm3 : 3 ≤ m) (hm_odd : m % 2 = 1)
     (D : DomSet (4 * m) (2 * m)) (heq : EqualColours D) :
     ∃ D' : DomSet (4 * m) (2 * m),
+      (D' = D ∨ D' = reflectX D ∨ D' = transpose D ∨ D' = reflectX (transpose D)) ∧
       EqualColours D' ∧
       HasQuarterProfile D' ∧
       (D'.queens.map Prod.snd).Nodup ∧
@@ -1353,32 +1354,26 @@ theorem quarter_profiles {m : Nat} (hm3 : 3 ≤ m) (hm_odd : m % 2 = 1)
       (∃ t : Int,
         sumInt (intList (emptyColsPar D' 0)) = ((m + 1 : Nat) : Int) * t ∧
         sumU (colQ D' 0) = (m : Int) * t ∧
-        sumU (colQ D' 1) = (m : Int) * t) ∧
+        sumU (colQ D' 1) = (m : Int) * t ∧
+        (∀ j : Nat, j < 2 →
+          let Rj := intList (emptyRowsPar D' j)
+          let Sj := sumInt Rj
+          let Vj := sumV (colQ D' j)
+          ((m + 1 : Nat) : Int) * (Vj - Sj) ^ 2 + (m : Int) * sumSq Rj - Sj ^ 2 =
+            (m : Int) * sumSq ((intList (emptyColsPar D' 0)).map (fun c => c - t)))) ∧
       2 * sumV D'.queens = ((2 * m : Nat) : Int) * ((4 * m - 1 : Nat) : Int) ∧
       (let R0 := intList (emptyRowsPar D' 0)
        let R1ref := (intList (emptyRowsPar D' 1)).map (fun r => ((4 * m - 1 : Nat) : Int) - r)
        sumInt R1ref = sumInt R0 ∧ sumSq R1ref = sumSq R0) := by
-  have hpack : ∀ (E : DomSet (4 * m) (2 * m)), EqualColours E → HasQuarterProfile E →
-      ∃ D' : DomSet (4 * m) (2 * m),
-        EqualColours D' ∧ HasQuarterProfile D' ∧
-        (D'.queens.map Prod.snd).Nodup ∧
-        (D'.queens.map (fun q => (q.2 : Int) - (q.1 : Int))).Nodup ∧
-        (D'.queens.map (fun q => (q.1 : Int) + (q.2 : Int))).Nodup ∧
-        (∃ t : Int,
-          sumInt (intList (emptyColsPar D' 0)) = ((m + 1 : Nat) : Int) * t ∧
-          sumU (colQ D' 0) = (m : Int) * t ∧
-          sumU (colQ D' 1) = (m : Int) * t) ∧
-        2 * sumV D'.queens = ((2 * m : Nat) : Int) * ((4 * m - 1 : Nat) : Int) ∧
-        (let R0 := intList (emptyRowsPar D' 0)
-         let R1ref := (intList (emptyRowsPar D' 1)).map (fun r => ((4 * m - 1 : Nat) : Int) - r)
-         sumInt R1ref = sumInt R0 ∧ sumSq R1ref = sumSq R0) := by
-    intro E hE hP
-    obtain ⟨h1, h2, h3, ⟨t, ht1, ht2, ht3, _⟩, h5, h6⟩ := quarter_profiles_oriented hm3 hm_odd E hE hP
-    exact ⟨E, hE, hP, h1, h2, h3, ⟨t, ht1, ht2, ht3⟩, h5, h6⟩
   rcases orient_quarter hm3 hm_odd D heq with h | h | h | h
-  · exact hpack D heq h
-  · exact hpack (reflectX D) (reflectX_equalColours (by omega) D heq) h
-  · exact hpack (transpose D) (transpose_equalColours D heq) h
-  · exact hpack (reflectX (transpose D)) (reflectX_equalColours (by omega) _ (transpose_equalColours D heq)) h
+  · exact ⟨D, Or.inl rfl, heq, h, quarter_profiles_oriented hm3 hm_odd D heq h⟩
+  · have he := reflectX_equalColours (by omega) D heq
+    exact ⟨reflectX D, Or.inr (Or.inl rfl), he, h, quarter_profiles_oriented hm3 hm_odd _ he h⟩
+  · have he := transpose_equalColours D heq
+    exact ⟨transpose D, Or.inr (Or.inr (Or.inl rfl)), he, h,
+      quarter_profiles_oriented hm3 hm_odd _ he h⟩
+  · have he := reflectX_equalColours (by omega) _ (transpose_equalColours D heq)
+    exact ⟨reflectX (transpose D), Or.inr (Or.inr (Or.inr rfl)), he, h,
+      quarter_profiles_oriented hm3 hm_odd _ he h⟩
 
 end HalfBound.QuarterProfiles

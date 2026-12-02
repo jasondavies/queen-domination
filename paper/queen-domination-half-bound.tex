@@ -1570,8 +1570,8 @@ outside the nine orders in Theorem~\ref{thm:classification}, that theorem
 gives the matching lower bound, so $a(m+1)=(m+1)/2+1$.
 
 \paragraph{Every even order through 134.}
-For even $n\le134$ we have $a(n)=n/2$ at $2,4,6,10,12,18,30,130$
-and $a(n)=n/2+1$ at every other order. Weakley's Proposition~21
+The orders attaining $a(n)=n/2$ in this range are 2, 4, 6, 10, 12, 18, 30 and 130.
+At every other even order in this range, $a(n)=n/2+1$. Weakley's Proposition~21
 \cite{Weakley} supplies the upper bounds through 122 and at 126 and 132.
 Neuhaus gives $a(134)=68$~\cite[Appendix~C]{Neuhaus}. It remains to
 give the placements at 124 and 128. Throughout this section $(x,y)$
@@ -1870,29 +1870,37 @@ python code/frame/check_odd_eighth_frames.py
 \end{verbatim}
 
 \paragraph{Lean~4 formalization.}
-The directory \file{lean/HalfBound} contains a standalone pure Lean~4 core
-formalization (without Mathlib, \texttt{sorry}, or \texttt{native\_decide})
-verifying key components of the proof and assembling the main theorems:
-the grid bound and mean equality (Lemma~\ref{hb:grid-bound});
-all nine equality covers $n\in\{2,4,6,10,12,18,30,130,238\}$ together with
-the independent order-238 cover and its odd neighbours $Q_{237}$ and $Q_{239}$;
-the complete Section~\ref{sec:weights} finite monochromatic elimination for
-$n\le 400\,000$ (Weakley's Diophantine enumeration of the $57$ profiles, the
-$49$ piecewise-affine line-weight exclusions, the order-870 integer dual
-certificate, and order-38 independence), giving a machine-checked proof of
-Theorem~\ref{thm:mono} directly from the cited results of Weakley and Kong;
-the Section~\ref{hb:half-bound-mod16} interpolation, binomial
-duality/recurrence, square-moment, and boundary/two-radius/hull lemmas;
-the five odd-$k$ deficit exclusions and longer-span congruence of
-Section~\ref{sec:thirty};
-the unequal-colour split (Lemma~\ref{hb:unequal-split});
-the full $n\equiv 10\pmod{16}$ exclusion of Section~\ref{sec:odd-body};
-the empty-line profile and moment lemma for $n=4m$, $m$ odd
-(Lemma~\ref{lem:quarter-profiles});
-the fraction-free even-square variance identity
-(Lemma~\ref{lem:even-square-variance});
-and the case skeleton checking exhaustiveness of the case split for
-Theorems~\ref{thm:weakley} and~\ref{thm:classification}.
+The pure Lean~4 core development in \file{lean/HalfBound} uses no Mathlib,
+\texttt{sorry} or \texttt{native\_decide}. The grid bound and mean identity
+are proved for natural board coordinates. The square-moment, binomial and
+perimeter calculations use integer arithmetic, as do the boundary and
+two-radius results (with doubled centres where needed) and the fraction-free
+variance identity of Lemma~\ref{lem:even-square-variance}. For
+Lemma~\ref{hb:zero-in-hull}, Lean proves the combinatorial conclusion about
+the reflected rows and their two halves assuming integral radii and the
+occupied-row hull condition. The proof in Section~\ref{hb:boundary-toolbox}
+derives these hypotheses from the queen labels and uses the occupied row
+averages to exclude the endpoint $M\in U$.
+
+At board level, Lean proves the five odd-$k$ deficit exclusions and the
+longer-span congruence of Section~\ref{sec:thirty}, the unequal-colour
+split (Lemma~\ref{hb:unequal-split}), the bichromatic exclusion for
+$n\equiv10\pmod{16}$, and the oriented empty-line profiles and moment
+identities of Lemma~\ref{lem:quarter-profiles}.
+
+Lean checks all nine monochromatic half-size placements, the independent
+placement at order~238, and the two neighbouring covers at 237 and 239.
+For Section~\ref{sec:weights} it enumerates the 57 profiles through
+$n=400\,000$, proves the 49 line-weight exclusions, checks the order-870
+certificate and derives independence for the order-38 profile.
+
+The formal proof of Theorem~\ref{thm:mono} combines these finite results
+with the stated hypotheses from Weakley and Kong in \texttt{External}.
+For Theorems~\ref{thm:weakley} and~\ref{thm:classification}, Lean checks the
+case split using \texttt{External} and the remaining section results supplied
+as hypotheses in \texttt{Internal}. Its classification is stated as the
+existence of a cover of exactly $n/2$ queens. For positive even $n$, the
+lower bound $\gamma(Q_n)\ge n/2$ makes this equivalent to $\gamma(Q_n)=n/2$.
 From the repository root, run
 \begin{verbatim}
 bash lean/check_half_bound.sh
@@ -3619,7 +3627,7 @@ In the order $X_0,X_1,Y_0,Y_1,D_0,S_0,D_1,S_1$, the first three moment vectors n
  p_3&=(0,0,0,0,0,0,d^3,s^3).
 \end{aligned}
 \end{equation}
-For the last line, use the four parity grids and the full grid in the order $X_0Y_0,X_0Y_1,X_1Y_1,X_1Y_0,(X_0\cup X_1)(Y_0\cup Y_1)$. Each provides its two weight-three equations with the multipliers $y,x$. Substitution shows the proposed cubic vector satisfies all ten equations for arbitrary $a,b,v,w$. The zero-indexed rows $0,1,2,3,4,5,8,9$ have determinant
+For the last line, use the parity grids $X_i\times Y_j$ in the order $00$, $01$, $11$, $10$, followed by the full grid. Each provides its two weight-three equations with the multipliers $y,x$. Substitution shows the proposed cubic vector satisfies all ten equations for arbitrary $a,b,v,w$. The zero-indexed rows $0,1,2,3,4,5,8,9$ have determinant
 \[
  \frac{-4h^{10}}{729(h+1)^4(2h-1)^4(2h+1)^2(4h-1)^2},\qquad h=m/2,
 \]

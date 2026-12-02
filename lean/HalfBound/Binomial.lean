@@ -1,6 +1,6 @@
 /-
-  Section `hb:binomial-toolbox` of "Queen domination at the half-board bound"
-  (paper/half-bound/half-bound-mod16.tex):
+  Section `hb:binomial-toolbox` of "Dominating n × n chessboards with n/2 queens"
+  (paper/queen-domination-half-bound.tex):
 
     * `binomial_duality`        : Eq. `eq:binomial-duality`
     * `perimeter_tight_coeff`   : Lemma `hb:binomial-duality` (polynomial coefficient test)

@@ -1,5 +1,5 @@
 /-
-  Section `sec:construction` of "Queen domination at the half-board bound"
+  Section `sec:construction` of "Dominating n × n chessboards with n/2 queens"
   (paper/queen-domination-half-bound.tex, Appendix `app:coordinates`):
 
     * `cover238`       : a monochromatic 119-queen dominating set `D_119` on `Q_238`;

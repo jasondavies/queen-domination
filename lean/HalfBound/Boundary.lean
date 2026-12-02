@@ -1,13 +1,13 @@
 /-
   Boundary and endpoint symmetry lemmas of Section 4
-  (paper/half-bound/half-bound-mod16.tex):
+  (paper/queen-domination-half-bound.tex):
 
     * `radius_boundary`     : Lemma `hb:radius-boundary`
                               (equal spans & equal midpoint-distance multisets on
                                a `g × g` grid covered by `≤ 2g - 1` diagonals)
     * `two_radius_symmetry` : Lemma `hb:two-radius-symmetry`
                               (elementary max-magnitude peeling proof, no power sums)
-    * `zero_in_hull`        : Lemma `hb:zero-in-hull`
+    * `zero_in_hull`        : Integer combinatorial core of Lemma `hb:zero-in-hull`
                               (endpoint and half-shift structure of `R` when `0 ∈ X`)
 
   Pure Lean 4 core: no Mathlib, no `sorry`, no `native_decide`.
@@ -710,7 +710,7 @@ private theorem sumInt_perm {l₁ l₂ : List Int} (hp : l₁.Perm l₂) : sumIn
   | swap a b l => simp [sumInt]; omega
   | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
-/-- **Zero-in-hull endpoint structure** (Lemma `hb:zero-in-hull`):
+/-- **Integer combinatorial core of the zero-in-hull lemma** (Lemma `hb:zero-in-hull`):
 let `k = 2m ≥ 2` and `M = 2k - 1 = 4m - 1`. Suppose `R` is a duplicate-free subset of
 `{0, ..., M}` of size `2m`, `U` is a duplicate-free list of `m` positive integers, and `L`
 has size `2m` such that `({0} ∪ U ∪ (-U)) × R` is covered diagonally by `L` and every

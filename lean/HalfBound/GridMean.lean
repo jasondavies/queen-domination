@@ -1,6 +1,6 @@
 /-
-  The grid lemma of "Queen domination at the half-board bound"
-  (Lemma `hb:grid-bound`, paper/half-bound/half-bound-mod16.tex).
+  The grid lemma of "Dominating n × n chessboards with n/2 queens"
+  (Lemma `hb:grid-bound`, paper/queen-domination-half-bound.tex).
 
   Pure Lean 4 core: no Mathlib, no `sorry`, no `native_decide`.
 

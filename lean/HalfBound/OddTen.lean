@@ -1,6 +1,6 @@
 /-
-  Section `odd:profiles` of "Queen domination at the half-board bound"
-  (paper/half-bound/odd-body.tex):
+  Section `odd:profiles` of "Dominating n × n chessboards with n/2 queens"
+  (paper/queen-domination-half-bound.tex):
 
     For `n ≡ 10 (mod 16)` every half-size cover of `Q_n` is monochromatic.
 

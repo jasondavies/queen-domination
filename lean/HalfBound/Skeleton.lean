@@ -1,5 +1,5 @@
 /-
-  Case skeleton for "Queen domination at the half-board bound"
+  Case skeleton for "Dominating n × n chessboards with n/2 queens"
   (paper/queen-domination-half-bound.tex).
 
   Pure Lean 4 core: no Mathlib, no `sorry`, no `native_decide`, no new axioms.
@@ -131,7 +131,7 @@ structure External : Prop where
   `sec:quarters-body` and Appendix `hb:unequal-colours`:
   20, 36 [Neuhaus]; 52 [Chan]. -/
   gamma_four_small : ∀ n ∈ [20, 36, 52], NoHalfCover n
-  /-- Order 34 (`odd-body.tex`): `γ(Q_34) = 18` [Hint; Davies46, Theorem 1.4]. -/
+  /-- Order 34 (Section `sec:odd-body`): `γ(Q_34) = 18` [Hint; Davies46, Theorem 1.4]. -/
   gamma_34 : NoHalfCover 34
 
 /-! ## Results proved in the paper's own sections -/

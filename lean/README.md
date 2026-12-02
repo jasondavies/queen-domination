@@ -397,10 +397,10 @@ An optional `[[lean_lib]] name = "HalfBound"` entry is also registered in `lakef
 | `HalfBound/MonoFinite.lean` | Weakley's Diophantine enumeration up to `n ≤ 400000` (57 profiles), 49 Kong exclusions, order-870 dual, and order-38 independence (`mono_finite_elim`, Section 3) |
 | `HalfBound/Binomial.lean` | Binomial coefficient duality (`hb:binomial-duality`) and tight perimeter identities (`hb:binomial-recurrence`, Section 4) |
 | `HalfBound/Moments.lean` | Odd- and even-side square moment identities (`hb:square-moments`) and zero covariance (`rect_zero_cov`, Section 4) |
-| `HalfBound/Boundary.lean` | Radius boundary (`hb:radius-boundary`), two-radius symmetry (`hb:two-radius-symmetry`), and zero-in-hull (`hb:zero-in-hull`, Section 4) |
+| `HalfBound/Boundary.lean` | Radius boundary (`hb:radius-boundary`), two-radius symmetry (`hb:two-radius-symmetry`), and the integer combinatorial core of zero-in-hull (`hb:zero-in-hull`, Section 4) |
 | `HalfBound/Q30Deficit.lean` | The five odd-`k` deficit exclusions and `w ≡ 2 (mod 4)` longer-span congruence (Section 5.1) |
 | `HalfBound/UnequalSplit.lean` | Unequal-colour split `m ≡ 1 (mod 4)` and empty-line counts (Lemma `hb:unequal-split`, Section 7) |
 | `HalfBound/OddTen.lean` | Full exclusion of bichromatic half-size covers for `n ≡ 10 (mod 16)` (Section 6) |
 | `HalfBound/QuarterProfiles.lean` | Empty-line profiles, diagonal distinctness, common column mean, and row moments for `n = 4m`, `m` odd (Lemma `lem:quarter-profiles`, Section 7) |
 | `HalfBound/EvenSquareVariance.lean` | General fraction-free even-square variance identity (Lemma `lem:even-square-variance`, Section 8) |
-| `HalfBound/Skeleton.lean` | Case skeleton assembling Theorem 1 (`mono_classification`, with zero `Internal` assumptions), Theorem 2 (`weakley_conjecture_4`), and Theorem 3 (`classification`), plus `#print axioms` audit |
+| `HalfBound/Skeleton.lean` | Case skeleton assembling Theorem 3 (`mono_classification`, with zero `Internal` assumptions), Theorem 2 (`weakley_conjecture_4`), and Theorem 1 (`classification`), plus `#print axioms` audit |

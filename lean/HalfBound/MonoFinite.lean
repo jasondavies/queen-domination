@@ -4,7 +4,7 @@ import HalfBound.Q870Dual
 /-!
 # Finite Monochromatic Elimination (`n ≤ 400000`)
 
-Mechanizes Section 3 of the paper (`Theorem~ef{thm:mono}` finite check):
+Mechanizes Section 3 of the paper (`Theorem~\ref{thm:mono}` finite check):
 1. Exhaustive Diophantine enumeration of Weakley's equation
    `3 * (d² + (k - 1) * e²) = k * (k² + 2)` over all odd `3 ≤ k ≤ 200000` (`57` profiles).
 2. Exclusion of `49` profiles via Kong's piecewise-affine line-weight test (`HalfBound.MonoWeight`).

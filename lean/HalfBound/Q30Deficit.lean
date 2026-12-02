@@ -10,7 +10,7 @@
     * `deficit_not_1000` : `¬ (dR = 1 ∧ dC = 0)`
     * `longer_span_mod4` : if the empty column span `w = xMax - xMin` exceeds the
                            empty row span `yMax - yMin`, then `dR = dT = dS = 0`
-                           and `w % 4 = 2` (transposed version `longer_row_span_mod4`).
+                           and `w % 4 = 2`. The row-span version follows by transposition.
 
   Pure Lean 4 core: no Mathlib, no `sorry`, no `native_decide`.
 -/

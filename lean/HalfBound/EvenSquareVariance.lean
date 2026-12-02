@@ -4,7 +4,7 @@ import HalfBound.Moments
 /-!
 # Equality of Variances on Even Square Grids (`Lemma~\ref{lem:even-square-variance}`)
 
-Formalizes Section 8 (`paper/half-bound/even-square-variance.tex`, `Lemma~\ref{lem:even-square-variance}`):
+Formalizes Section 8 (`paper/queen-domination-half-bound.tex`, `Lemma~\ref{lem:even-square-variance}`):
 if `g ≥ 4` is even and a `g × g` grid `X × Y` (`X.Nodup`, `Y.Nodup`) is covered by `g` difference
 and `g` sum diagonal occurrences `D, S`, then in centred coordinates (`sumInt X = sumInt Y = 0`),
 `((sumInt S)² - (sumInt D)²) * (sumSq X - sumSq Y) = 0`,
