@@ -1,4 +1,4 @@
-# Dominating $2k\times2k$ chessboards with $k$ queens
+# Dominating even $n \times n$ chessboards with $n/2$ queens
 
 **Weakley’s Conjecture 4.** For every even $n>4$, if $n/2$ queens dominate an $n\times n$ chessboard, all the queens occupy squares of the same colour.
 

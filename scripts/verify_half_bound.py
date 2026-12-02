@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the checks for Dominating 2k × 2k chessboards with k queens.
+"""Replay the checks for Dominating even n × n chessboards with n/2 queens.
 
 The default run checks placements, enumerations, interpolation and the symbolic
 identities. Add --sat to generate and verify all 1,677 DRAT proofs. Results are
