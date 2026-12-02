@@ -1,13 +1,20 @@
 \subsection{Two nested squares at $n\equiv2\pmod{32}$}\label{hb:remaining-odd-half}
 
-In the reflected alternative use $y=2k-2-\mathrm{row}$ temporarily.
-In both alternatives the empty axes now agree. Write $X$ for their common set in the original column coordinates. The minority
-difference labels have a multiset invariant under negation. Each odd
-residue in each slope still has $h=m/2$ occurrences since the row
-reflection merely interchanges and relabels the two diagonal families.
-Write $H,L$ for the high and low empty coordinates of the common axis,
-and translate by the mean $t$ of $L$. Comparing each of the two odd
-row classes against the even column classes proves
+For a board column $c$ and row $r$, put
+\[
+ r^*=\begin{cases}
+ r & \text{if the empty axes agree},\\
+ 2k-2-r & \text{in the reflected alternative}.
+ \end{cases}
+\]
+The empty $c$ and $r^*$ coordinates form the same set $X_0$.
+The minority difference multiset is invariant under negation. Each odd
+residue modulo four in each slope still has $h=m/2$ occurrences, since
+the temporary row reflection interchanges and relabels the two diagonal families.
+Let $t$ be the mean of the low coordinates of $X_0$. Use $x=c-t$ and
+$y=r^*-t$, and write $X=X_0-t=H\cup L$, with $H,L$ the translated
+high and low classes. Comparing the two originally odd row classes
+against the originally even column classes proves
 $L=-L$, and gives one common symmetric multiset for the two minority
 diagonal families. The comparison starts with equality of the two label
 variances, then lifts through all power sums
@@ -18,13 +25,15 @@ The reflection in $t$ pairs odd raw board indices, so $t$ is integral.
 
 The common symmetric minority diagonals cover $(H\cup(-H))\times L$. The perimeter bound gives $|H\cup(-H)|\le m+2$. If the hull has size $m+2$, its grid with $L$ requires all $2m$ minority lines, so the labels are distinct within each family. The \HBref{hb:concentric-axes:the-two-possible-spacings}{spacing and interval argument} then excludes this hull. Hence $H=-H$, and its odd cardinality implies $0\in H$. Since the high board indices were even, $t$ is even. The centred low coordinates are odd. At $x=0$, the $m$ low rows force all members of $L$ into the common minority label set of size $m$. Thus each minority family uses precisely $L$, once per label.
 
-If the rows were transformed by $y=2k-2-\mathrm{row}$, the original column set has mean $k-1$ by the axis reduction. Now $X-t$ is symmetric, so $t=k-1$. Undoing the transformation leaves the physical empty rows and columns identical, both symmetric about $k-1$. The physical minority families in these centred axes are still $L$, since undoing the reflection interchanges the two symmetric label sets.
+In the reflected alternative, $X_0$ has mean $k-1$ by the axis reduction. Since $X=X_0-t$ is symmetric about zero, $t=k-1$. Undoing the transformation leaves the physical empty rows and columns identical, both symmetric about $k-1$. The physical minority families in these centred axes are still $L$, since undoing the reflection interchanges the two symmetric label sets.
 
 In the alternative in which the original rows and columns were identical, we obtain the same centre as follows. In coordinates about $t$, the physical difference multiset is symmetric. On the full symmetric empty square both zero diagonal labels are necessary, since otherwise the $k$ targets on that main diagonal would require $k$ distinct lines of one colour. Keep only the distinct sum labels paired with their negatives, including zero. The square is still covered, by central reflection and symmetry of the differences. At most $k-2$ sum labels remain, since their cardinality is odd and all $k$ physical sums total $2k(2k-1-2t)\ne0$. The perimeter requires $2k-2$ lines, so exactly $k-2$ remain and all $k$ differences are distinct. If $e=2k-1-2t$, the two dropped sum occurrences have mean $ke$ and lie in $[e-(2k-1),e+(2k-1)]$. Consequently $|e|=1$ since $e$ is odd and $k>2$. Since $t$ is even and $k$ odd, $t=k-1$.
 
 \paragraph{The two square sums.}\label{hb:remaining-odd-half:two-square-sum-identities}
 
-We can now work on the physical board with both axes $[1-k,k]$ and empty coordinate set $X=H\cup L=-X$ centred at zero. On this symmetric square retain only distinct paired labels in both families. The targets with labels $(d,s),(d,-s),(-d,s),(-d,-s)$ all occur. Both families retain zero. The sum family loses at least two occurrences since its total is $2k$, and neither family has more than $k$ occurrences. The perimeter then forces exactly $k$ distinct paired differences and $k-2$ distinct paired sums. In particular all the odd labels $L$ are retained. The two discarded sum occurrences $u,v$ total $2k$ and each is at most $2k$, so both are nonnegative and
+In both cases we now use the physical column and row, measured from $k-1$,
+for every coordinate and diagonal label. The board axes are $[1-k,k]$,
+and both empty coordinate sets are $X=H\cup L=-X$. On this symmetric square retain only distinct paired labels in both families. The targets with labels $(d,s),(d,-s),(-d,s),(-d,-s)$ all occur. Both families retain zero. The sum family loses at least two occurrences since its total is $2k$, and neither family has more than $k$ occurrences. The perimeter then forces exactly $k$ distinct paired differences and $k-2$ distinct paired sums. In particular all the odd labels $L$ are retained. The two discarded sum occurrences $u,v$ total $2k$ and each is at most $2k$, so both are nonnegative and
 \[U=u^2+v^2\le4k^2.\]
 
 Write $H_2,L_2$ for the square sums of the corresponding coordinate sets. Write $P,Q$ for the square sums of the retained \emph{even} sums and the even differences, respectively. On the full square there are $k-2,k$ retained labels. On $H\times H$ there are $m-1,m+1$ even labels. All these label sets sum to zero. Apply the \HBref{hb:shifted-axes}{saturated square identity} to the two squares, reflecting one axis to place the smaller label family in the difference role. It gives

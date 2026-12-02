@@ -29,7 +29,21 @@ The expansion uses a complete homogeneous symmetric polynomial on each axis and 
 
 \subsection{Equal variances and the board midpoint}\label{hb:eight-means:equal-variances-and-the-board-midpoint}
 
-\begin{lemma}[The board midpoint] Suppose $ab\ne0$ and the four parity sets of empty coordinates have equal variances. Assume either $|a|=|b|$ or no colour has the same coordinate sum as an empty parity set on either axis. Then the mean of every colour's column coordinates, every colour's row coordinates, all empty columns, and all empty rows is the board midpoint.
+\begin{lemma}[Board midpoint and reflection]\label{lem:midpoint-reflection}
+Suppose a bichromatic half-size cover of $Q_{4m}$ has $m$ empty lines of
+each parity on each axis, with $m$ even. Write $X_i,Y_i$ for the empty
+columns and rows of board parity $i$, and $D_i,S_i$ for the difference
+and sum multisets of queen colour $i$. Suppose the four empty parity
+classes have equal variances and the differences $a,b$ of their sums
+on the respective axes are both nonzero. Assume either $|a|=|b|$ or
+no colour has the same coordinate sum as an empty parity class on either axis.
+
+On each axis the full empty set and each queen colour have mean
+$(4m-1)/2$. Taking this midpoint as origin on both axes gives
+\[
+ X_0=-X_1,\qquad Y_0=-Y_1,\qquad D_0=S_1,\qquad S_0=D_1.
+\]
+Each of the four diagonal multisets is invariant under negation.
 \end{lemma}
 
 

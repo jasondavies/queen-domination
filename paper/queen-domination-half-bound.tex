@@ -15,6 +15,7 @@
 \newcommand{\file}[1]{\nolinkurl{#1}}
 \setlength{\emergencystretch}{1em}
 \newtheorem{gridlemma}{Lemma}[section]
+\newtheorem{gridprop}[gridlemma]{Proposition}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\HBref}[2]{\hyperref[#1]{#2 (p.~\pageref*{#1})}}
 \setcounter{tocdepth}{1}
@@ -31,7 +32,6 @@
 \date{2 December 2026}
 \begin{document}
 \maketitle
-
 \begin{abstract}
 We determine which even square chessboards can be dominated by half as many
 queens as there are rows. The board orders are precisely
@@ -302,7 +302,11 @@ with the one additional occurrence $a_r\in\{k-d,k+d\}$ congruent to
 $r\bmod4$. Indeed the coordinates are odd, so $t$ and $s$ have opposite
 even residues modulo four. Thus pairing a difference in $T_r$ with a sum
 requires that sum to come from the same group. An additional occurrence
-may duplicate a required sum.
+may duplicate a required sum. Since $|T_r|=r/2$ and the two groups
+account for all $k$ queens, each difference occurs once. A profile
+therefore prescribes the two coordinate lists $I_k$, the differences
+and the sums. A placement must match these four lists occurrence by
+occurrence so that $t=y-x$ and $s=y+x$ at every queen.
 
 \paragraph{Enumerating the profiles.}
 For $C=k(k^2+2)/3$ the inequalities $1\le d^2\le k^2$ require
@@ -328,6 +332,12 @@ test uses a separate integer certificate.}\label{tab:profiles}
 \end{table}
 
 \paragraph{A line-weight test.}
+Give each prescribed line occurrence a weight. The profile fixes their
+total, while a lower bound on the four weights at each queen gives a
+minimum total for any placement. A profile with too little weight is
+therefore impossible. We bound the two queens supplying the additional
+sum occurrences separately.
+
 Use the row function $F$ and the two diagonal functions $P_S,P_L$ of
 Kong \cite[Lemma~5.1 and Appendix~A]{Kong}, in units where the required
 weight is $10^6$. Their knot ordinates are integers in these units.
@@ -535,6 +545,14 @@ Suppose there is a nonorthodox half-size cover. Call a row or column
 \emph{empty} if it contains no queen. Every intersection of an empty row
 and an empty column requires diagonal coverage by a queen of its own colour.
 Write $t=y-x$ and $s=y+x$ for the two diagonal labels at $(x,y)$.
+
+First we use the spacing alternative and a residue count to force two
+reflected runs of empty lines on each distinguished axis. We then enumerate
+the diagonal covers of their grid. Compatibility with the complementary
+empty lines and the parity counts leave a single progression of minority
+labels. That progression restricts the remaining empty rows and columns
+to a finite list of frames. First moments and sums of squares exclude
+every frame on the list.
 
 \subsubsection{The residue grids and the spacing of the empty lines}
 
@@ -800,7 +818,9 @@ The small-board enumeration reported in \cite[discussion preceding
 Conjecture~4]{Weakley} gives monochromaticity at 6. Section~\ref{sec:thirty}
 does so at 30, and Neuhaus gives it at 238. Since Weakley's Proposition~19
 permits independent monochromatic half-size covers only at 2 and 10,
-each of these three orders requires an attacking pair. At every other order in this progression, $i(Q_n)\ge\gamma(Q_n)>n/2$. The numerical values in the corollary were obtained in
+every half-size cover at these three orders contains an attacking pair,
+so $i(Q_n)>n/2$ at each of them. At every other order in this progression,
+$i(Q_n)\ge\gamma(Q_n)>n/2$. The numerical values in the corollary were obtained in
 Sections~\ref{sec:construction} and~\ref{sec:gaps}.
 \end{proof}
 
@@ -886,8 +906,10 @@ python -m pip install -r requirements-half-bound.txt
 python scripts/verify_half_bound.py
 \end{verbatim}
 The default run checks the repository placements, arithmetic, finite
-enumerations and symbolic identities. To regenerate and verify all
-$1\,677$ SAT refutations as well, run
+enumerations and symbolic identities. The SAT replay verifies 527
+refutations for the two order-30 claims and $1\,150$ supplementary
+cross-checks at orders 88, 104 and 120. To regenerate and verify all
+$1\,677$ refutations, run
 \begin{verbatim}
 sh scripts/get_tools.sh
 python scripts/verify_half_bound.py --sat

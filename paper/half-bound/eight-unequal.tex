@@ -4,13 +4,45 @@ We prove Lemma~\ref{lem:even-quarter-profile}. For even $m$, a bichromatic half-
 
 \subsection{A rectangle with two more columns than rows}\label{hb:eight-unequal:a-rectangle-with-two-more-columns-than-rows}
 
-Let $m\ge3$ be an integer and put $g=2m$. Let $X=-X,R$ be real
-coordinate sets of sizes $g+2,g$, and let $L$ be a set of $g$ real labels
-serving as both difference and sum labels on $X\times R$. Write $A>a$
-for the two largest positive elements of $X$. Translate the rows and
-labels together so that $\min R=0$, and write $W=\max R$.
-Lemma~\ref{lem:wide-frame-span} gives $W\le A+a$ and, if $W<A+a$,
-central symmetry of the rows and labels about $W/2$. We describe $W=A+a$.
+\begin{gridprop}[Signed blocks in a wide rectangle]\label{prop:signed-blocks}
+Let $q\ge3$ be an integer. Let $X=-X$ and $R$ be real coordinate sets
+of sizes $2q+2$ and $2q$, and let $L$ be a set of $2q$ real labels.
+Suppose every $(x,y)\in X\times R$ has $y-x\in L$ or $y+x\in L$.
+Write $A>a$ for the largest two positive elements of $X$. Translate
+$R,L$ together so that $\min R=0$ and put $W=\max R$.
+Then $W\le A+a$. If $W<A+a$, both $R$ and $L$ are symmetric about $W/2$.
+
+If $W=A+a$, put $c=(A-a)/2$ and $d=(A+a)/2$. For some integer
+$1\le r\le q$ and some set $T$ of $q-r$ real numbers with distinct
+nonzero absolute values less than $a$, we have
+\begin{equation}\label{eq:hb:eight-unequal:1}
+\begin{aligned}
+ X&=\{\pm(d+c-2ic):0\le i\le r\}\cup(\pm T),\\
+ R-d&=\{\pm(d-2ic):0\le i<r\}\cup(T\pm c),\\
+ L-d&=\{\pm(2i+1)c:0\le i<r\}\cup(T\pm d).
+\end{aligned}
+\end{equation}
+All entries are distinct within each set. Here $T\pm c$ denotes the
+union of $T+c$ and $T-c$, and likewise for $T\pm d$.
+Let $u=q^{-1}\sum_{t\in T}t$, the common mean of $R-d$ and $L-d$.
+If $u=0$ then $T$ is empty. If $u\ne0$, at least one of the following equalities holds.
+\begin{equation}\label{eq:hb:eight-unequal:2}
+r=1,\qquad r=q-1,\qquad d=2qc,\qquad d=(r+1)c,\qquad d=(q+r-1)c.
+\end{equation}
+In three of these cases the mean also satisfies
+\begin{equation}\label{eq:hb:eight-unequal:3}
+\begin{array}{c|c}
+ r=1 & (qu)^2=(q-1)^2c^2\\
+ r=q-1 &(qu)^2=(2qc-c-d)^2\\
+ d=(q+r-1)c &(qu)^2=(q-r)^2c^2 .
+\end{array}
+\end{equation}
+\end{gridprop}
+
+\begin{proof}
+Write $m=q$ and $g=2m$ for the coefficient calculation.
+Lemma~\ref{lem:wide-frame-span} gives the span bound and the symmetry
+when $W<A+a$. It remains to classify $W=A+a$.
 
 Write $C=A-a$, $D=A+a$. The vertical span is smaller than $2A$, so the two extreme columns use every diagonal exactly once. The $4g$ boundary targets use every diagonal twice. In particular each diagonal also hits an open horizontal side. The extreme columns place every label in $[-A,a]\cup[A,D+A]$. The corner labels $a,A$ are forced because the alternative diagonals are tangent. For each interior column radius $p<a$, the bottom side needs one of $p,-p$, and the top needs one of $D+p,D-p$. All these hits are distinct. Thus there are two signed choices $U,V$ of the same $m-1$ inner radii, with
 \[
@@ -25,32 +57,14 @@ For $b\in U\setminus V$, its negative is in $V\setminus U$. On row $A+b$ at radi
 \]
 for some $1\le r\le m$, including the empty set when $r=1$.
 
-Put $c=C/2$, $d=D/2$ and $T=U\cap V$. Then $|T|=m-r$. With rows and labels centred at the frame midpoint $d$, the three sets have the following form. All the indicated occurrences are distinct within each set.
-\begin{equation}\label{eq:hb:eight-unequal:1}
-\begin{aligned}
- X&=\{\pm(d+c-2ic):0\le i\le r\}\cup(\pm T),\\
- R-d&=\{\pm(d-2ic):0\le i<r\}\cup(T\pm c),\\
- L-d&=\{\pm(2i+1)c:0\le i<r\}\cup(T\pm d).
-\end{aligned}
-\end{equation}
-In particular $\lvert t\rvert<a$ for $t\in T$, and all these absolute values are nonzero and distinct.
+Take $T=U\cap V$. Its size is $m-r$, and its elements are common
+signed choices of distinct inner radii. Substituting $U\setminus V$
+and its negative $V\setminus U$ into the formulas for $X,R,L$ gives
+\eqref{eq:hb:eight-unequal:1}. Summing the rows and labels there shows
+that both have mean $u$ relative to $d$.
 
-\subsection{Interpolation identities for the common signs}\label{hb:eight-unequal:interpolation-identities-for-the-common-signs}
-
-Let $u=\sum T/m$, the mean of both rows and labels in \eqref{eq:hb:eight-unequal:1} relative to $d$. If $u=0$, then $T$ is empty. Otherwise at least one of the following five equalities holds.
-\begin{equation}\label{eq:hb:eight-unequal:2}
-r=1,\qquad r=m-1,\qquad d=2mc,\qquad d=(r+1)c,\qquad d=(m+r-1)c.
-\end{equation}
-Three of them have the following additional consequences.
-\begin{equation}\label{eq:hb:eight-unequal:3}
-\begin{array}{c|c}
- r=1 & (mu)^2=(m-1)^2c^2\\
- r=m-1 &(mu)^2=(2mc-c-d)^2\\
- d=(m+r-1)c &(mu)^2=(m-r)^2c^2 .
-\end{array}
-\end{equation}
-
-Here are the coefficient calculation and its symbolic verification. For a set $B$ of size $s$ let $H_i(B)=[w^i]\prod_{b\in B}(1-wb)^{-1}$ and $E_i(B)=[w^i]\prod_{b\in B}(1-wb)$. Set $Y=R-d-u$, $K=L-d-u$, so all three inputs $X,Y,K$ have mean zero. Define
+\paragraph{Interpolation identities for the common signs.}
+For a set $B$ of size $s$ let $H_i(B)=[w^i]\prod_{b\in B}(1-wb)^{-1}$ and $E_i(B)=[w^i]\prod_{b\in B}(1-wb)$. Set $Y=R-d-u$, $K=L-d-u$, so all three inputs $X,Y,K$ have mean zero. Define
 \[
  f_{ij}(b)=\frac{[t^{2m+b}](1-t)^{2m-i}(1+t)^{2m-j}}{(-1)^m\binom{2m}{m}}.
 \]
@@ -89,11 +103,13 @@ The factor $cr-d$ cannot vanish: if $d=cr$ then the last signed column coordinat
 \]
 Since $J_4=0$, this proves \eqref{eq:hb:eight-unequal:2}. Substituting the three specializations in $Q/(m-2)$ gives \eqref{eq:hb:eight-unequal:3}. The symbolic checker (\file{code/frame/check_wide_block_moments.py}) expands the common coefficient formula for all four weights using exact rational functions.
 
+\end{proof}
+
 \subsection{Applying the identities on the board}\label{hb:eight-unequal:applying-the-identities-on-the-board}
 
 At $m=2$ the established domination number of $Q_8$ is five. Assume $m\ge4$. If a parity class of empty columns has size at least $m+2$, the \HBref{hb:wide-frames}{parity-grid and reflection reductions} give exactly $m+2$ columns in that class, $m$ empty rows of each parity, and $m$ queens of each colour. The high column class already has its full reflection about its integer centre. After adjoining reflected empty columns of the other parity, the complete grid has sizes $2m+2,2m$, with common sum and difference labels. Its centre in original board coordinates is $2m-1$ or $2m$. Indeed the sums of the at most two adjoined or excess column coordinates give $2m(2t-(4m-1))$ for column centre $t$, as in the \HBref{hb:odd-quarter-frames}{column-sum calculation}. Reflecting the board permits $t=2m-1$. Thus $A\le2m$, and if $A=2m$ then $A$ lies in the low column class: its reflected column $-2m$ is off-board. There are $m-1$ distinct positive inner radii below $a$, giving $a\ge m$.
 
-The full empty rows have mean $(4m-1)/2$, by the grid mean identity and single occupancy of every occupied row. If $W<D$ the full rows and labels are centrally symmetric by Lemma~\ref{lem:wide-frame-span}. The same holds for $T=\varnothing$ in \eqref{eq:hb:eight-unequal:1}. In both cases Lemma~\ref{lem:symmetric-wide-descent} makes the positive centred labels consecutive odd multiples of the corner label. The occupied-row range and the sum-of-squares calculation in Appendix~\ref{hb:wide-frames:excluding-the-entire-progression} then force every queen onto the centre column. We may therefore use \eqref{eq:hb:eight-unequal:2} and \eqref{eq:hb:eight-unequal:3} with $u\ne0$. The board row mean gives
+The full empty rows have mean $(4m-1)/2$, by the grid mean identity and single occupancy of every occupied row. If $W<D$ the full rows and labels are centrally symmetric by Lemma~\ref{lem:wide-frame-span}. The same holds for $T=\varnothing$ in \eqref{eq:hb:eight-unequal:1}. In both cases Lemma~\ref{lem:symmetric-wide-descent} makes the positive centred labels consecutive odd multiples of the corner label. The occupied-row range and the sum-of-squares calculation in Appendix~\ref{hb:wide-frames:excluding-the-entire-progression} then force every queen onto the centre column. We may therefore apply Proposition~\ref{prop:signed-blocks} with $q=m$ and $u\ne0$ throughout the board calculation below. The board row mean gives
 \begin{equation}\label{eq:hb:eight-unequal:4}
 2u=4m-1-2y_0-D,
 \end{equation}

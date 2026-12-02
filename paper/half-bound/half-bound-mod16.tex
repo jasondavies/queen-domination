@@ -76,8 +76,16 @@ $\sum_{j\ge1}p_jt^j/j$ and its negative.
 
 For diagonal lists $D,S$ of sizes $d_0,s_0$, form
 $P=\prod_{d\in D}(y-x-d)\prod_{s\in S}(y+x-s)$. Write
-$e=d_0+s_0-|C|-|R|+2$. For $0\le a\le w-e$ apply the two functionals to
-$x^a y^{w-e-a}P$. The identity at weight $w$ is
+$e=d_0+s_0-|C|-|R|+2$. Give $p_j$ weight $j$, adding weights in a
+product. For example,
+\[
+ H_2=(p_1^2+p_2)/2,\qquad E_2=(p_1^2-p_2)/2.
+\]
+The degree $d_0+s_0$ of $P$ exceeds the first total degree
+$|C|+|R|-2$ seen by $L_CL_R$ by $e$. A monomial multiplier of degree
+$w-e$ brings this excess to $w$. Each degree spent on a diagonal label
+or left over on a coordinate axis contributes one unit of weight.
+Thus for $0\le a\le w-e$, applying $L_CL_R$ to $x^a y^{w-e-a}P$ gives
 \begin{equation}\label{hb:moment-equation}
  \sum_{i+j+d+s=w} H_i(C)H_j(R)E_d(D)E_s(S)
  [z^{|C|-1-a+i}](1-z)^{d_0-d}(1+z)^{s_0-s}=0 .

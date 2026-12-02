@@ -67,7 +67,27 @@ Use~\eqref{hb:moment-equation} at weights $2,3,4$, with
 $T=m/2$ and $g$ diagonal occurrences of each slope on a given grid.
 We divide each row by $(-1)^{\lfloor g/2\rfloor}\binom g{\lfloor g/2\rfloor}$. Factoring $(1-z^2)^{g-d-s}$ from the coefficient polynomial expresses the remaining binomial ratios as rational functions of $T$.
 
-Use the two cross grids, the high majority grid, the full empty grid, and the low majority grid, in that order. There are eight new moments at each weight, one for each empty coordinate set and each minority or majority diagonal family. Their coefficients are independent of all lower moments. In the lower moments substitute $d_y^2=d_x^2-h_x^2+h_y^2$ from the preceding section. Elimination at weights two, three and four uses minor determinants
+At weight $w$ the new unknowns, in the order used for elimination, are
+\[
+ \bigl(p_w(C_H),p_w(R_H),p_w(C_L),p_w(R_L),
+       p_w(D_{\rm min}),p_w(S_{\rm min}),p_w(D_{\rm maj}),p_w(S_{\rm maj})\bigr).
+\]
+Each grid below gives one equation for each monomial multiplier in
+\eqref{hb:moment-equation}. On the full grid the coordinate sets and
+the diagonal multisets are the respective unions, so their power sums
+are sums of the corresponding entries in this vector.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Grid & Columns $\times$ rows & Occurrences per slope\\\midrule
+$C_H\times R_L$ & $(m+1)\times m$ & $m$ (minority)\\
+$C_L\times R_H$ & $m\times(m+1)$ & $m$ (minority)\\
+$C_H\times R_H$ & $(m+1)\times(m+1)$ & $m+1$ (majority)\\
+Full empty grid & $(2m+1)\times(2m+1)$ & $2m+1$ (both colours)\\
+$C_L\times R_L$ & $m\times m$ & $m+1$ (majority)\\\bottomrule
+\end{tabular}
+\end{center}
+We eliminate the new moments to obtain restrictions on the lower ones.
+The coefficients of the eight unknowns are independent of all lower moments. In the lower moments substitute $d_y^2=d_x^2-h_x^2+h_y^2$ from the preceding section. Elimination at weights two, three and four uses minor determinants
 \[
 \begin{gathered}
  \frac{T^2}{16(T+1)(2T-1)},\quad
@@ -80,7 +100,10 @@ All are nonzero for $T\ge2$. At weight four the $x^2$ equation on $C_H\times R_H
 -\frac{4(T+1)}{(2T+1)^2}B(h_x^2-d_x^2),\qquad
 \frac{4T(T+1)}{(2T+1)^2}B a_xa_y.
 \]
-This gives the two identities. The symbolic checker (\file{code/frame/check_odd_half_moments.py}) constructs the displayed system, checks the determinants, and verifies both right sides without specializing $T$.
+These are the two restrictions on $B$ above. We will also use the
+weight-four equation from $y^2P$ on the full grid. Denote its residual
+after elimination by $\mathcal E_4$ (remainder index 5 in the checker).
+The symbolic checker (\file{code/frame/check_odd_half_moments.py}) constructs the displayed system, checks the determinants, and verifies both right sides without specializing $T$.
 
 \subsection{The shared mean and the edge of the board}\label{hb:odd-half-frames:the-shared-mean-and-the-edge-of-the-board}
 
@@ -184,7 +207,7 @@ V={}&(192w^2-256)T^3+(240w^2-304)T^2+(54w^2-118)T+15w^2-15,\\
 \Delta={}&-15552\,T w^2(2T-1)^4 V .
 \end{aligned}
 \]
-The reduced right side from the $y^2$ equation on the full empty grid at weight four is exactly
+With these substitutions the full-grid residual $\mathcal E_4$ is
 \[
 \frac{T(4T+1)}{18(2T-1)^4(2T+1)(4T-1)}
 \frac{(2Af+B)^2-\Delta}{4A}.
