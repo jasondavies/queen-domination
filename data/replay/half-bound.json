@@ -1,0 +1,425 @@
+{
+  "revision": "8490e61ef5accb13de881e5c2e8fb59782a40fff",
+  "working_tree_dirty": false,
+  "started_utc": "2026-12-02T20:11:59.322092+00:00",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
+    "packages": {
+      "sympy": "1.14.0",
+      "python-sat": "1.9.dev24"
+    },
+    "cxx": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "cadical": "3.1.0",
+    "drat_trim_source_pin": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "solver_binary_sha256": {
+      "cadical": "9f2938a9da82eb9ce21edeb5c578ec3fed5a8cf5d26a2ec2cb2fca00ffb2f56d",
+      "drat-trim": "bb37b55681acf15ca85057dbbb84224abe1230b453288ff83780de9055f6948d"
+    }
+  },
+  "checks": {
+    "q238_witness": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_q238_witness.py",
+          "--neighbors"
+        ]
+      ],
+      "output": "Q238: 119 queens cover all 56644 squares.\nAll queens have even square colour. The sole attacking pair is ((153, 203), (181, 175)).\nQ238: 120 queens cover all 56644 squares.\nAll 120 queens have even square colour and are pairwise nonattacking.\nQ237: 119 queens cover all 56169 squares.\nQ239: 120 queens cover all 57121 squares.\n",
+      "status": "passed"
+    },
+    "even_sequence_witnesses": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_even_sequence_witnesses.py"
+        ]
+      ],
+      "output": "Q124: 63 queens cover all 15376 squares.\nQ128: 65 queens cover all 16384 squares.\nQ240: 121 queens cover all 57600 squares.\n",
+      "status": "passed"
+    },
+    "sequence_neuhaus": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_even_sequence_witnesses.py",
+          "--neuhaus-dir",
+          "<neuhaus-dir>"
+        ]
+      ],
+      "output": "Q124: 63 queens cover all 15376 squares.\nQ128: 65 queens cover all 16384 squares.\nQ240: 121 queens cover all 57600 squares.\nQ140: 71 queens cover all 19600 squares.\nQ140: all four line families have 71 distinct labels.\nQ144: 73 queens cover all 20736 squares.\nQ144: all four line families have 73 distinct labels.\nQ146: 74 queens cover all 21316 squares.\nQ146: all four line families have 74 distinct labels.\nQ160: 81 queens cover all 25600 squares.\nQ160: all four line families have 81 distinct labels.\nQ162: 82 queens cover all 26244 squares.\nQ162: all four line families have 82 distinct labels.\nQ176: 89 queens cover all 30976 squares.\nQ176: all four line families have 89 distinct labels.\nQ178: 90 queens cover all 31684 squares.\nQ178: all four line families have 90 distinct labels.\n",
+      "status": "passed"
+    },
+    "sequence_kong": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_even_sequence_witnesses.py",
+          "--kong-json",
+          "<kong-json>"
+        ]
+      ],
+      "output": "Q124: 63 queens cover all 15376 squares.\nQ128: 65 queens cover all 16384 squares.\nQ240: 121 queens cover all 57600 squares.\nQ220: 111 queens cover all 48400 squares.\nQ220: all four line families have 111 distinct labels.\nQ222: 112 queens cover all 49284 squares.\nQ222: all four line families have 112 distinct labels.\n",
+      "status": "passed"
+    },
+    "even_monochromatic_orders": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_even_monochromatic_orders.py"
+        ]
+      ],
+      "output": "Q238: 119 queens cover all 56644 squares.\n57 arithmetic profiles. Line-weight survivors: 6 10 18 30 38 130 238\nComplete even monochromatic half-size list: 2 4 6 10 12 18 30 130 238.\n",
+      "measurements": {
+        "profiles": 57,
+        "weight_survivors": [
+          6,
+          10,
+          18,
+          30,
+          38,
+          130,
+          238
+        ]
+      },
+      "status": "passed"
+    },
+    "neuhaus_mod6_gaps": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_neuhaus_mod6_gaps.py"
+        ]
+      ],
+      "output": "Q78: required >= 34, available <= 33\nQ86: required >= 38, available <= 36\nQ94: required >= 42, available <= 39\n",
+      "measurements": [
+        {
+          "order": 78,
+          "required": 34,
+          "available": 33
+        },
+        {
+          "order": 86,
+          "required": 38,
+          "available": 36
+        },
+        {
+          "order": 94,
+          "required": 42,
+          "available": 39
+        }
+      ],
+      "status": "passed"
+    },
+    "compact_minority": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_compact_minority.py"
+        ]
+      ],
+      "output": "n=78 profiles=48 central=20 incidence_exclusions=1\nn=86 profiles=53 central=22 incidence_exclusions=1\nn=94 profiles=58 central=24 incidence_exclusions=1\n",
+      "measurements": [
+        {
+          "order": 78,
+          "profiles": 48,
+          "central": 20,
+          "incidence_exclusions": 1
+        },
+        {
+          "order": 86,
+          "profiles": 53,
+          "central": 22,
+          "incidence_exclusions": 1
+        },
+        {
+          "order": 94,
+          "profiles": 58,
+          "central": 24,
+          "incidence_exclusions": 1
+        }
+      ],
+      "status": "passed"
+    },
+    "compact_even_frames": {
+      "commands": [
+        [
+          "c++",
+          "-std=c++20",
+          "-O3",
+          "code/frame/check_compact_even_frames.cpp",
+          "-o",
+          "<tmp>/qframe"
+        ],
+        [
+          "<tmp>/qframe"
+        ]
+      ],
+      "output": "n=78 frames=48520 leaves=19892 compatible=0\nn=86 frames=69839 leaves=25974 compatible=0\nn=94 frames=97512 leaves=33184 compatible=0\n",
+      "measurements": [
+        {
+          "order": 78,
+          "frames": 48520,
+          "leaves": 19892,
+          "moment_compatible": 0
+        },
+        {
+          "order": 86,
+          "frames": 69839,
+          "leaves": 25974,
+          "moment_compatible": 0
+        },
+        {
+          "order": 94,
+          "frames": 97512,
+          "leaves": 33184,
+          "moment_compatible": 0
+        }
+      ],
+      "status": "passed"
+    },
+    "even_frame_interpolation": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_even_frame_interpolation.py",
+          "30"
+        ]
+      ],
+      "output": "Divided differences verified; 72 transformed archived placements verified.\nQ30: 1240 coefficient exclusions and 464 additional span exclusions out of 2070 canonical roots.\n",
+      "measurements": {
+        "placements": 72,
+        "coefficient_exclusions": 1240,
+        "span_exclusions": 464,
+        "roots": 2070
+      },
+      "status": "passed"
+    },
+    "odd_half_moments": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_odd_half_moments.py"
+        ]
+      ],
+      "output": "Fourth moments and shared-mean reflection verified over Q(T), T=m/2 >= 2.\nFifth moments and the negative discriminant verified for T >= 4, |w| >= 3.\n",
+      "status": "passed"
+    },
+    "odd_half_quarters": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_odd_half_quarters.py"
+        ]
+      ],
+      "output": "l even: [(0, 0, -1, 2), (0, 0, 1, 0), (1, 1, -1, 2), (1, 1, 1, 0)]\nl odd: [(0, 1, 0, 1), (0, 1, 2, -1), (1, 0, 0, 1), (1, 0, 2, -1)]\n",
+      "status": "passed"
+    },
+    "odd_half_symmetry": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_odd_half_symmetry.py"
+        ]
+      ],
+      "output": "Cubic and quartic coefficient ratios, both square sums, and both margins verified.\n",
+      "status": "passed"
+    },
+    "wide_block_moments": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_wide_block_moments.py"
+        ]
+      ],
+      "output": "Wide-block interpolation factors and all three specializations verified.\n",
+      "status": "passed"
+    },
+    "single_repeat_moments": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_single_repeat_moments.py"
+        ]
+      ],
+      "output": "Single-repeat, centred-square and shared-mean identities verified.\n",
+      "status": "passed"
+    },
+    "eight_balanced_residues": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_eight_balanced_residues.py"
+        ]
+      ],
+      "output": "Exact even-square coefficient ranks checked through side 32\nMixed-grid polynomial division coefficients checked through h = 35\nOdd-square cubic and quartic coefficients and reflection ranks checked through h = 35\nh = 0 mod 2: 73 labelled signatures; 5 unsigned shapes\nh = 1 mod 2: 24 labelled signatures; 2 unsigned shapes\n",
+      "status": "passed"
+    },
+    "eight_grid_means": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_eight_grid_means.py"
+        ]
+      ],
+      "output": "Four-grid cubic and quartic mean obstructions verified over Q(m/2).\n",
+      "status": "passed"
+    },
+    "eight_grid_reflection": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_eight_grid_reflection.py"
+        ]
+      ],
+      "output": "Both cubic systems and both odd reflection minors verified.\n",
+      "status": "passed"
+    },
+    "eight_symmetric_rectangle": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_eight_symmetric_rectangle.py"
+        ]
+      ],
+      "output": "Symmetric rectangle energy, two fifth-order identities and all modular certificates verified.\n",
+      "status": "passed"
+    },
+    "even_square_one_repeat": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_even_square_one_repeat.py"
+        ]
+      ],
+      "output": "Degree-six boundary case checked with ordinary binomial coefficients.\nCubic, six pivots and sixth-weight square verified over Q(q).\n",
+      "status": "passed"
+    },
+    "aligned_anti_reflection": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_aligned_anti_reflection.py"
+        ]
+      ],
+      "output": "Aligned cubic identities and fifth-weight reflection minor verified over Q(h).\n",
+      "status": "passed"
+    },
+    "aligned_frame_hole": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_aligned_frame_hole.py"
+        ]
+      ],
+      "output": "Both signs of the exceptional-coordinate cubic verified over Q(h,A,j).\n",
+      "status": "passed"
+    },
+    "radius_residues": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_odd_eighth_frames.py",
+          "--residues-only"
+        ]
+      ],
+      "output": "Residue obstruction verified for every odd h.\n",
+      "status": "passed"
+    },
+    "q30_bichromatic": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_q30_independent.py",
+          "--bichromatic",
+          "--workers",
+          "4"
+        ]
+      ],
+      "output": "366 frames DRAT verified, 60509371 proof bytes.\nSHA-256 of concatenated binary CNF digests: fd5bac46922cec09ae2990c5723ce579c11074ed0bd1e34c39975d85c45abd2e\n",
+      "measurements": {
+        "verified_formulas": 366,
+        "aggregate_cnf_sha256": "fd5bac46922cec09ae2990c5723ce579c11074ed0bd1e34c39975d85c45abd2e",
+        "proof_bytes": 60509371
+      },
+      "status": "passed"
+    },
+    "q30_independent": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_q30_independent.py",
+          "--workers",
+          "4"
+        ]
+      ],
+      "output": "161 frames DRAT verified, 38577417 proof bytes.\nSHA-256 of concatenated binary CNF digests: 75d6ab9f2ed8e79701263e3cdc624d3a39ebcf88fdabcea61912c3d244169f26\n",
+      "measurements": {
+        "verified_formulas": 161,
+        "aggregate_cnf_sha256": "75d6ab9f2ed8e79701263e3cdc624d3a39ebcf88fdabcea61912c3d244169f26",
+        "proof_bytes": 38577417
+      },
+      "status": "passed"
+    },
+    "radius_88": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_odd_eighth_frames.py",
+          "--orders",
+          "88",
+          "--workers",
+          "4"
+        ]
+      ],
+      "output": "Residue obstruction verified for every odd h.\nQ88: 276 proofs DRAT verified; aggregate CNF SHA-256 ffa43cfe157711c7a297ee0516c730bd35ef05f58193ac2981fb63fd3a4b217d; 5490747 proof bytes.\n",
+      "measurements": {
+        "verified_formulas": 276,
+        "aggregate_cnf_sha256": "ffa43cfe157711c7a297ee0516c730bd35ef05f58193ac2981fb63fd3a4b217d",
+        "proof_bytes": 5490747
+      },
+      "status": "passed"
+    },
+    "radius_104": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_odd_eighth_frames.py",
+          "--orders",
+          "104",
+          "--workers",
+          "4"
+        ]
+      ],
+      "output": "Residue obstruction verified for every odd h.\nQ104: 378 proofs DRAT verified; aggregate CNF SHA-256 eb6631cb50215ad1c9819356cd5185518a42819296d0c523fa5ff1b62901c0ee; 11508828 proof bytes.\n",
+      "measurements": {
+        "verified_formulas": 378,
+        "aggregate_cnf_sha256": "eb6631cb50215ad1c9819356cd5185518a42819296d0c523fa5ff1b62901c0ee",
+        "proof_bytes": 11508828
+      },
+      "status": "passed"
+    },
+    "radius_120": {
+      "commands": [
+        [
+          "python",
+          "code/frame/check_odd_eighth_frames.py",
+          "--orders",
+          "120",
+          "--workers",
+          "4"
+        ]
+      ],
+      "output": "Residue obstruction verified for every odd h.\nQ120: 496 proofs DRAT verified; aggregate CNF SHA-256 62f82940ef2032720477f644b615c686347451f499920851eb19ed0f52699a25; 21664145 proof bytes.\n",
+      "measurements": {
+        "verified_formulas": 496,
+        "aggregate_cnf_sha256": "62f82940ef2032720477f644b615c686347451f499920851eb19ed0f52699a25",
+        "proof_bytes": 21664145
+      },
+      "status": "passed"
+    }
+  },
+  "status": "passed",
+  "verified_drat_formulas": 1677
+}
