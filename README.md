@@ -8,6 +8,8 @@ Computer-assisted, DRAT-certified proofs determining the domination and independ
 
 Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions including $\gamma(Q_{71}) = 36$ ([dissertation](https://kups.ub.uni-koeln.de/2916/)), E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), and S. Dubiel's $Q_{66}$, $Q_{68}$, $Q_{70}$ and $Q_{72}$ ([Zenodo](https://doi.org/10.5281/zenodo.24689170), [2](https://doi.org/10.5281/zenodo.24707692), [3](https://doi.org/10.5281/zenodo.24707719), [4](https://doi.org/10.5281/zenodo.24715301)), this determines $\gamma(Q_n)$ for every **$n \le 74$**.
 
+**Half-size covers on even boards.** A monochromatic dominating set of $n/2$ queens exists exactly for $n\in\{2,4,6,10,12,18,30,130,238\}$. With both colours allowed and $n\equiv6\pmod8$, equality holds exactly at $6,30,238$. The constructions on $Q_{238}$ give $\gamma=119$ and $i=120$. [Paper](paper/monochromatic-half-bound.pdf) · [LaTeX](paper/monochromatic-half-bound.tex) · [Proof notes](paper/even-half-size.md)
+
 ![Independent dominating sets for Q67 (35 queens) and Q74 (38 queens)](paper/q67_q74_witnesses.svg)
 
 ## Summary of certified results
