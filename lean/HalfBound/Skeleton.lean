@@ -103,9 +103,9 @@ structure External : Prop where
   /-- Weakley 2022, Proposition 13: a monochromatic half-size cover on an even
   board is orthodox (Section `sec:weights`). -/
   weakley_p13 : ∀ n, n % 2 = 0 → ∀ D : HalfCover n, Monochromatic D → Orthodox D
-  /-- Weakley 2022, Theorem 17: for `4 ∣ n` an orthodox half-size cover
+  /-- Weakley 2022, Theorem 17: for positive `n` with `4 ∣ n` an orthodox half-size cover
   occurs only at `n = 4, 12` (Section `sec:weights`). -/
-  weakley_t17 : ∀ n, n % 4 = 0 → ∀ D : HalfCover n, Orthodox D → n = 4 ∨ n = 12
+  weakley_t17 : ∀ n, 0 < n → n % 4 = 0 → ∀ D : HalfCover n, Orthodox D → n = 4 ∨ n = 12
   /-- Weakley 2022, Theorem 18: for `n ≡ 2 (mod 4)`, `n ≥ 6`, an orthodox
   half-size cover yields shifted coordinates `Q` realizing Weakley's profile
   `WeakleyProfile (n / 2) e d Q`, with `IndependentI Q → Independent D`
@@ -113,9 +113,9 @@ structure External : Prop where
   weakley_t18 : ∀ n, n % 4 = 2 → 6 ≤ n → ∀ D : HalfCover n, Orthodox D →
     ∃ e d Q, MonoWeight.WeakleyProfile (n / 2) e d Q ∧
       (MonoFinite.IndependentI Q → Independent D)
-  /-- Weakley 2022, Proposition 19: `Q_38` has no independent half-size cover
+  /-- Weakley 2022, Proposition 19: `Q_38` has no independent monochromatic half-size cover
   (Section `sec:weights`). -/
-  weakley_p19 : ∀ D : HalfCover 38, ¬ Independent D
+  weakley_p19 : ∀ D : HalfCover 38, Monochromatic D → ¬ Independent D
   /-- Kong, arXiv:2609.01513v2, Theorem 2.3: for `n ≥ 400001` an orthodox
   cover has more than `n/2` queens (Section `sec:weights`).  Needed only for
   `n ≡ 2 (mod 4)`. -/
@@ -281,7 +281,7 @@ theorem mono_classification (E : External) :
   · rintro ⟨D, hmono⟩
     have hO := E.weakley_p13 n hev D hmono
     by_cases h4' : n % 4 = 0
-    · rcases E.weakley_t17 n h4' D hO with rfl | rfl <;> simp [eqOrders]
+    · rcases E.weakley_t17 n hpos h4' D hO with rfl | rfl <;> simp [eqOrders]
     by_cases h2 : n = 2
     · subst h2; simp [eqOrders]
     by_cases hk : n ≤ 400000
@@ -289,7 +289,7 @@ theorem mono_classification (E : External) :
       rcases MonoFinite.mono_finite_elim n e d (by omega) (by omega) hk Q hP with hmem | ⟨rfl, hIQ⟩
       · simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
         rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [eqOrders]
-      · exact (E.weakley_p19 D (hInd hIQ)).elim
+      · exact (E.weakley_p19 D hmono (hInd hIQ)).elim
     · exact (E.kong_thm_2_3 n (by omega) (by omega) D hO).elim
   · intro hmem
     simp only [eqOrders, List.mem_cons, List.not_mem_nil, or_false] at hmem
