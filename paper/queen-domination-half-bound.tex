@@ -1869,6 +1869,35 @@ With PySAT and the two solvers installed, run
 python code/frame/check_odd_eighth_frames.py
 \end{verbatim}
 
+\paragraph{Lean~4 formalization.}
+The directory \file{lean/HalfBound} contains a standalone pure Lean~4 core
+formalization (without Mathlib, \texttt{sorry}, or \texttt{native\_decide})
+verifying key components of the proof and assembling the main theorems:
+the grid bound and mean equality (Lemma~\ref{hb:grid-bound});
+all nine equality covers $n\in\{2,4,6,10,12,18,30,130,238\}$ together with
+the independent order-238 cover and its odd neighbours $Q_{237}$ and $Q_{239}$;
+the complete Section~\ref{sec:weights} finite monochromatic elimination for
+$n\le 400\,000$ (Weakley's Diophantine enumeration of the $57$ profiles, the
+$49$ piecewise-affine line-weight exclusions, the order-870 integer dual
+certificate, and order-38 independence), giving a machine-checked proof of
+Theorem~\ref{thm:mono} directly from the cited results of Weakley and Kong;
+the Section~\ref{hb:half-bound-mod16} interpolation, binomial
+duality/recurrence, square-moment, and boundary/two-radius/hull lemmas;
+the five odd-$k$ deficit exclusions and longer-span congruence of
+Section~\ref{sec:thirty};
+the unequal-colour split (Lemma~\ref{hb:unequal-split});
+the full $n\equiv 10\pmod{16}$ exclusion of Section~\ref{sec:odd-body};
+the empty-line profile and moment lemma for $n=4m$, $m$ odd
+(Lemma~\ref{lem:quarter-profiles});
+the fraction-free even-square variance identity
+(Lemma~\ref{lem:even-square-variance});
+and the case skeleton checking exhaustiveness of the case split for
+Theorems~\ref{thm:weakley} and~\ref{thm:classification}.
+From the repository root, run
+\begin{verbatim}
+bash lean/check_half_bound.sh
+\end{verbatim}
+
 \section{General reflection and boundary-descent lemmas}\label{hb:general-lemmas}
 
 This appendix collects the reflection and boundary-descent results used

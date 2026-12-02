@@ -373,3 +373,34 @@ themselves need < 1 GB per piece).  Per file:
 
 The single-computation alternative for n = 35 (`decide +kernel` on the whole list) was stopped at 65 GB
 of memory; see "The case lists inside Lean".  Axiom report: `Axioms.lean`, about 7 s.
+
+---
+
+# Half-board bound (`lean/HalfBound/`)
+
+`lean/HalfBound/` is a **pure Lean 4 core** formalization (no Mathlib, no `sorry`, no `native_decide`, no new axioms) of core theorems and computational certificates from `../paper/queen-domination-half-bound.tex`.  It builds directly against `QueenDom/BoardCore.lean` and `QueenDom/GridNullstellensatz.lean` without needing the Mathlib cache:
+
+```bash
+bash lean/check_half_bound.sh
+```
+
+An optional `[[lean_lib]] name = "HalfBound"` entry is also registered in `lakefile.toml` (outside `defaultTargets`, so `lake build` and `check_q74.sh` are unaffected).
+
+| file | content |
+|------|---------|
+| `HalfBound/GridMean.lean` | Product-interpolation grid bound and mean equality (Lemma `hb:grid-bound`) |
+| `HalfBound/Board.lean` | Board/colour/empty-line definitions, transposition, single-repeat congruence (`hb:single-repeat-congruence`) |
+| `HalfBound/SmallCovers.lean` | Explicit monochromatic half-size covers for `n ∈ {6, 10, 12, 18, 30, 130}` |
+| `HalfBound/Cover238.lean` | Monochromatic & independent covers of `Q_238`, plus `Q_237` and `Q_239` (Section 2) |
+| `HalfBound/MonoWeight.lean` | Kong's continuous piecewise-affine line-weight exclusion test on `WeakleyProfile` (Section 3) |
+| `HalfBound/Q870Dual.lean` | Exact integer dual-weight exclusion of the order-870 profile `(435, 251, 309)` (Section 3) |
+| `HalfBound/MonoFinite.lean` | Weakley's Diophantine enumeration up to `n ≤ 400000` (57 profiles), 49 Kong exclusions, order-870 dual, and order-38 independence (`mono_finite_elim`, Section 3) |
+| `HalfBound/Binomial.lean` | Binomial coefficient duality (`hb:binomial-duality`) and tight perimeter identities (`hb:binomial-recurrence`, Section 4) |
+| `HalfBound/Moments.lean` | Odd- and even-side square moment identities (`hb:square-moments`) and zero covariance (`rect_zero_cov`, Section 4) |
+| `HalfBound/Boundary.lean` | Radius boundary (`hb:radius-boundary`), two-radius symmetry (`hb:two-radius-symmetry`), and zero-in-hull (`hb:zero-in-hull`, Section 4) |
+| `HalfBound/Q30Deficit.lean` | The five odd-`k` deficit exclusions and `w ≡ 2 (mod 4)` longer-span congruence (Section 5.1) |
+| `HalfBound/UnequalSplit.lean` | Unequal-colour split `m ≡ 1 (mod 4)` and empty-line counts (Lemma `hb:unequal-split`, Section 7) |
+| `HalfBound/OddTen.lean` | Full exclusion of bichromatic half-size covers for `n ≡ 10 (mod 16)` (Section 6) |
+| `HalfBound/QuarterProfiles.lean` | Empty-line profiles, diagonal distinctness, common column mean, and row moments for `n = 4m`, `m` odd (Lemma `lem:quarter-profiles`, Section 7) |
+| `HalfBound/EvenSquareVariance.lean` | General fraction-free even-square variance identity (Lemma `lem:even-square-variance`, Section 8) |
+| `HalfBound/Skeleton.lean` | Case skeleton assembling Theorem 1 (`mono_classification`, with zero `Internal` assumptions), Theorem 2 (`weakley_conjecture_4`), and Theorem 3 (`classification`), plus `#print axioms` audit |

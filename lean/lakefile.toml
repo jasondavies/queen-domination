@@ -15,3 +15,6 @@ name = "QueenDom"
 
 [[lean_lib]]
 name = "Axioms"
+
+[[lean_lib]]
+name = "HalfBound"
