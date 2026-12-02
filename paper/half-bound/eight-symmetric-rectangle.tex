@@ -1,0 +1,120 @@
+\section{Symmetric empty axes at the board midpoint}\label{hb:eight-symmetric-rectangle}
+
+\begin{lemma}[Coincidence of the two empty axes] Let $n=8h$, $h\ge3$. Use the board midpoint as origin on both axes. Suppose a half-size bichromatic cover has symmetric empty coordinate sets $X=-X$, $Y=-Y$ of size $4h$ and identical symmetric multisets $L=-L$ of all difference and sum occurrences. Suppose each parity occurs $2h$ times on each empty axis and in each diagonal family. If the four empty parity classes have equal variances and all four of their means are nonzero, then $X=Y$.
+\end{lemma}
+
+\subsection{The remaining endpoint configuration}\label{hb:eight-symmetric-rectangle:the-remaining-endpoint-configuration}
+
+Write $A=\max X$, $B=\max Y$ and transpose if necessary so $A\ge B$.
+First suppose $A=B$. If $0\in L$, symmetry and the even cardinality
+of $L$ give at least two zero occurrences. The perimeter of the
+$4h\times4h$ empty grid needs at least $8h-2$ distinct lines, so each
+slope has precisely one repeated zero and every distinct diagonal hits
+two boundary targets. If $0\notin L$, the four tangent diagonals at
+the corners must all occur. Their four single hits exhaust the incidence
+slack, and every other diagonal hits twice. In both cases a line covering
+a target of an open horizontal side also meets an open vertical side
+at the same absolute coordinate, and conversely. Thus symmetry of each
+axis gives $X=Y$.
+
+Consider $A>B$. Put $\delta=A-B$, $M=A+B$; these are integers of opposite parity. All occurrences must hit the two extreme columns exactly once, so $L=\pm P$ for $2h$ distinct positive labels, $h$ of each parity. The corner requires exactly one of $\delta,M$.
+
+If $M\in P$, delete the two extreme columns. The two lines of label $\pm M$ in each slope hit only the deleted corners. The remaining symmetric rectangle has dimensions $4h$ by $4h-2$, with $4h-2$ common symmetric labels. Write $a$ for the smaller axis's extreme radius. Necessarily $a<B$, since for $a\ge B$ its two extreme columns have $8h$ targets and the $8h-4$ remaining lines can have at most two double hits. Boundary saturation now forces the positive remaining labels to be precisely the odd multiples of $B-a$ through $(4h-3)(B-a)$, by the symmetric-rectangle descent. Both $B,a$ are half-integers, so these $2h-1$ labels have a single parity, whereas after removing $M$ at least $h-1$ labels of each parity remain. \HBref{hb:wide-frames}{Symmetric-rectangle descent}
+
+Hence $\delta\in P$ and $M\notin P$. The extreme-column targets give
+$Y=\{\pm(p-A):p\in P\}$ with all projected absolute values distinct,
+and $\delta\le p<M$ for each $p$. In particular no two members of $P$
+sum to $2A$. Every nonextreme empty column must belong to
+$\{\pm(p-B):p\in P\}$ by coverage at row $B$. Only one pair of labels
+can collide in this projection, since a collision loses two signs and
+there are $4h-2$ nonextreme columns.
+
+If there is a collision, its labels $e,o$ satisfy $e+o=2B$ and have
+opposite parities. Every projected coordinate is then an actual
+nonextreme empty column, in particular $\delta-B$. At the cell
+$(\delta-B,p-A)$ the absolute difference and sum are $|p-2\delta|$
+and $|p-2B|$ in some order. For $p$ outside the colliding pair the
+second is unavailable. If $p\ge2B$ it is less than $\delta$, and
+otherwise membership would cause another collision. Every $p>\delta$
+outside the pair consequently has $p\ge3\delta$ and $p-2\delta\in P$.
+Choose $e$ in the collision pair of parity opposite to $\delta$.
+All $h$ members of that parity descend to $e$ in steps $2\delta$.
+Since $h\ge2$, the member $e+2\delta$ and the other colliding label
+$o$ sum to $2A$, which contradicts distinct row projections.
+
+Without a collision, if $\delta-B\in X$, the same descent applies to
+every $p>\delta$. It makes $P$ a progression of odd multiples of
+$\delta$, contrary to the two equally numerous parities. Thus the
+nonextreme columns use all projected pairs except $\pm(\delta-B)$.
+
+Put $Q=(P\setminus\{\delta\})\cup\{M\}$. Then
+\[
+ X=\{\pm(q-B):q\in Q\},\qquad Y=\{\pm(q-A):q\in Q\}.
+\]
+The parity group $Q_+$ of $M$ has $h+1$ entries; the other group $Q_-$ has $h-1$. Write $d=M/2$, $c=\delta/2$. The two group means are $d+z,d-z$ for some $z$ with $2z\in\mathbb Z$. Indeed choose the parity class on each axis taking positive signs for $Q_+$ and negative signs for $Q_-$. Within-group variances are identical on both axes. Equality of the two union variances gives $(u+v-2A)^2=(u+v-2B)^2$ for group means $u,v$, so $u+v=M$. Their reduced denominators divide $h+1,h-1$, respectively, and are equal since $u+v$ is integral. For even $h$ these two bounds are coprime. For odd $h$ each bound can first be halved, since summing an even number of integers of like parity gives an even numerator. The resulting bounds are consecutive. Thus $u,v$ are integers.
+
+\subsection{Local and full grid moments}\label{hb:eight-symmetric-rectangle:local-and-full-grid-moments}
+
+For $q\in Q$ put $r=q-d$ and give it sign $\epsilon=1$ on $Q_+$, $-1$ on $Q_-$. The two selected axis classes and their label pools are
+\[
+\begin{aligned}
+ X_0&=\{\epsilon(r+c)\},&Y_0&=\{\epsilon(r-c)\},\\
+ D_0&=\{\pm(r+d):q\in Q_-\}\cup\{\pm2c\},&
+ S_0&=\{\pm(r+d):q\in Q_+\setminus\{M\}\}.
+\end{aligned}
+\]
+Indeed a cell using the same $q$ on both axes has difference of parity $\delta$ and sum of parity $M$. Since each axis class has a single board parity, this determines its pools everywhere. The full grid has axes $\pm X_0$, $\pm Y_0$ and both its label pools are $D_0\cup S_0$.
+
+Write $U_j=\sum r^j$, $V_j=\sum\epsilon r^j$. We have $U_0=2h$, $V_0=2$, $U_1=2z$, $V_1=2hz$. The selected axis sums are $2hz+2c,2hz-2c$, so $hz\ne\pm c$ by hypothesis. Apply the \HBref{hb:centred-even-square}{square-grid interpolation equations} to the local grid of side $2h$ and the full grid of side $4h$. At weight $w$ use offsets $1-w,\ldots,-1$ in this order, first on the local grid, then on the full grid. The exact checker (\file{code/frame/check_eight_symmetric_rectangle.py}) uses the binomial theorem on the displayed sets to generate all power sums. At weight two eliminate $V_2$; at weight three eliminate $V_3,U_2$; at weight four eliminate $V_4,U_4,U_3$; at weight five eliminate $V_5$. In each step use the first equation with a nonzero linear coefficient. The only geometric factors in the pivots are $c,d$, both positive.
+
+Two of the three unused weight-five equations, after cancelling their leading power of $z$ in the normalization $c=1$, give
+\begin{equation}\label{eq:sym-rect-quadratic}
+(3h-2)(d^2-4c^2)+2dz=h(6h-1)(2h+1)z^2.
+\end{equation}
+The two numerator polynomials have the same leading coefficient. Their difference factors with geometric factors $d/c$ and $(hz/c)^2-1$, both nonzero, giving \eqref{eq:sym-rect-quadratic}. If $z=0$, \eqref{eq:sym-rect-quadratic} gives $d=2c$ and hence $A=3B$. This violates $B\ge2h-1/2$ and $A\le4h-1/2$. Assume $z\ne0$.
+
+There is a second constraint from the board itself. Each occupied row and column contains precisely one queen. Summing $(y-x)^2+(y+x)^2=2(x^2+y^2)$ over those queens gives
+\[
+ 3U_2+4dz+(2h-4)d^2+(4h+4)c^2=\frac{8h((8h)^2-1)}{12}.
+\]
+Here the sum of squares over the two empty axes is $4U_2+8hc^2$; the square sum over one full label family is $2U_2+8dz+(4h-8)d^2+8c^2$. Substitute the value of $U_2$ found at weight three to obtain
+\begin{equation}\label{eq:sym-rect-energy}
+Fc^2+Gd^2+Hz^2-Idz=128h^4-2h^2,
+\end{equation}
+where
+\[
+\begin{aligned}
+ F&=12h^2+48h-36, &G&=12h^2-12h+12,\\
+ H&=48h^4-24h^3+24h^2-12h, &I&=24h^3-12h^2+12.
+\end{aligned}
+\]
+Completing the square in $d$ bounds $z^2$ strictly below $25/4$. Indeed $25(4HG-I^2)-16G(128h^4-2h^2)$ has strictly positive coefficients in $h-3$. Consequently $|z|$ is one of $1/2,1,3/2,2$.
+
+\subsection{Four modular obstructions}\label{hb:eight-symmetric-rectangle:four-modular-obstructions}
+
+Use units of $z$, writing $v=d/z$, $w=c/z$. Equation \eqref{eq:sym-rect-quadratic} determines
+\[ w^2=\frac{(3h-2)v^2+2v-h(6h-1)(2h+1)}{4(3h-2)}. \]
+Reduce the third unused weight-five equation by this identity. After removal of nonzero factors depending only on $h$, it is $(v-2h-1)C(h,v)=0$ for a cubic $C$ in $v$. The factor $v=2h+1$ would give $w^2=0$, impossible. One integer normalization of the cubic is
+\[
+ C(h,v)=c_3v^3+c_2v^2-hc_1v-h^2(2h-1)^2(2h+1)c_0,
+\]
+where
+\begin{align*}
+c_3={}&(h^2-1)(3h-2)(3h+1)^2,\\
+c_2={}&h^4(216h^4-252h^3-654h^2+265h+623)
+                -150h^3-90h^2+20h-2,\\
+c_1={}&h^4(1008h^4-768h^3-500h^2+2536h-1296)\\
+      &\mathrel{}-177h^3+261h^2-37h+5,\\
+c_0={}&288h^5-96h^4-172h^3+138h^2-17h+3.
+\end{align*}
+
+Substituting the same $w^2$ in \eqref{eq:sym-rect-energy} gives the quadratic numerator $E$ of $z^2(Fw^2+Gv^2+H-Iv)-(128h^4-2h^2)$. A common root of $C,E$ forces their resultant in $v$ to vanish. For each allowed magnitude, the resultant is a nonzero rational constant times $h^3(3h-2)^2$ times a primitive integer polynomial $P_z(h)$ of degree 24. In each case the indicated prime has the property that $P_z(h)$ is nonzero at every residue, contradicting integral $h$.
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}\toprule
+Magnitude of $z$ & $1/2$ & $1$ & $3/2$ & $2$ \\\midrule
+Prime & 11 & 17 & 17 & 23 \\
+\bottomrule\end{tabular}
+\end{center}
+
+The program \file{code/frame/check_eight_symmetric_rectangle.py} constructs the four resultants over the rationals and checks every residue in the indicated finite fields.

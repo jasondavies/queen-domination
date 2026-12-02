@@ -1,0 +1,112 @@
+\section{Interpolation on empty rows and columns}\label{hb:half-bound-mod16}
+
+Let $C$ and $R$ denote the indices of the columns and rows containing no queen.
+At every square outside $C\times R$ the row or column already dominates the square.
+For $(x,y)\in C\times R$, domination is exactly the alternative
+$y-x\in D$ or $y+x\in S$, where $D,S$ are the occupied difference and sum labels.
+We count labels with multiplicity unless we specify a set of distinct labels.
+Within a single cell of the checkerboard parity partition, only queens of the
+colour of that cell can contribute either diagonal label.
+
+The perimeter of a $c$-by-$r$ Cartesian grid, $c,r\ge2$, has $2c+2r-4$
+targets, and a diagonal contains at most two of them. Hence diagonal
+coverage requires at least $c+r-2$ distinct lines. The same bound holds
+when one side contains a single coordinate, since each line meets it at
+most once. A more precise version for a nearly saturated square will
+also be useful.
+
+\begin{lemma}\label{hb:radius-boundary}
+Let $g\ge2$. If $g$ column coordinates and $g$ row coordinates form a grid
+covered by at most $2g-1$ diagonals, the axes have the same span. Their
+multisets of distances from the respective midpoints of the spans agree.
+\end{lemma}
+\begin{proof}
+If one span were larger, the two extreme lines on that axis would require
+$2g$ separate diagonal labels. Let the common half-span be $A$. For
+$0\le r<A$, let $a_r,b_r$ count the interior columns and rows at distance $r$
+from their respective midpoints. The horizontal sides have $2a_r$ targets
+of this radius and the vertical sides have $2b_r$. A line through an open
+side either reaches another open side at this same radius or has only one
+boundary target. Hence these targets require at least $2\max(a_r,b_r)$ lines.
+The corners require at least two further lines. Both sums
+$\sum a_r,\sum b_r$ equal $g-2$, so any mismatch forces at least
+$2+2(g-1)=2g$ lines.
+\end{proof}
+
+\subsection{Diagonal coverage on a Cartesian grid}\label{hb:half-bound-mod16:diagonal-coverage-on-a-cartesian-grid}
+
+\begin{lemma}[Grid bound and equality]\label{hb:grid-bound}
+Let $C,R$ be nonempty finite sets of real coordinates. Suppose each point of $C\times R$ shares a diagonal with one of $g$ points $(u_s,v_s)$. Put $a=\lceil |C|/2\rceil$ and $b=\lceil |R|/2\rceil$. Then
+
+\[a+b\le g+1.\]
+
+If equality holds and $|C|=2a$, the mean of $C$ equals the mean of the $g$ coordinates $u_s$, counted with multiplicity. The transposed statement holds for $R$.
+
+\end{lemma}
+\begin{proof} The polynomial
+
+\[P(x,y)=\prod_{s=1}^g\big((y-v_s)^2-(x-u_s)^2\big)\]
+
+vanishes on the grid. For a finite set $Z$ let $L_Z$ take the coefficient of degree $|Z|-1$ in the interpolation polynomial on $Z$. On the monomials of degree below $|Z|-1$ it gives zero, and on those of degrees $|Z|-1$ and $|Z|$ it gives $1$ and $\sum_{z\in Z}z$, respectively. The last identity follows by reducing $t^{|Z|}$ modulo $\prod_{z\in Z}(t-z)$.
+
+If $g\le a+b-2$, choose $i+j=g$ with $0\le i<a$ and $0\le j<b$. Take subsets of $C,R$ of sizes $2i+1,2j+1$. Applying their interpolation functionals successively to $P$ gives zero. Since $P$ has degree $2g$, the result is also the coefficient of $x^{2i}y^{2j}$ in $(y^2-x^2)^g$, namely $(-1)^i\binom gi\ne0$. This proves the bound.
+
+Now let $g=a+b-1$ and $|C|=2a$. Restrict $R$ to any $2b-1$ elements. Write $U=\sum_su_s$ and $V=\sum_sv_s$. The terms of degrees $2g$ and $2g-1$ in $P$ are $(y^2-x^2)^g$ and $2(xU-yV)(y^2-x^2)^{g-1}$. The two interpolation functionals annihilate all terms with $x$-degree below $2a-1$ or $y$-degree below $2b-2$. Only $x^{2a}y^{2b-2}$ and $x^{2a-1}y^{2b-2}$ contribute, giving
+
+\[\binom ga\sum_{x\in C}x=2\binom{g-1}{a-1}U.\]
+
+Dividing gives $\sum_{x\in C}x/(2a)=U/g$, as claimed.
+\end{proof}
+
+\subsection{Power sums on a grid}\label{hb:grid-moments}
+
+For a finite set $Z$ with $b$ coordinates, write $L_Z$ for the coefficient
+of degree $b-1$ in the remainder modulo $\prod_{z\in Z}(T-z)$.
+If $P$ vanishes on $C\times R$, then $L_CL_R(P)=0$. For sets or multisets
+put $p_j(Z)=\sum_{z\in Z}z^j$ and define
+\[
+ H_i(Z)=[t^i]\prod_{z\in Z}(1-zt)^{-1},\qquad
+ E_i(Z)=[t^i]\prod_{z\in Z}(1-zt).
+\]
+Division by the monic polynomial gives $L_Z(T^{b-1+i})=H_i(Z)$ for
+$i\ge0$. Set $H_i(Z)=0$ for $i<0$. These formulas also apply to a multiset
+when the appropriate univariate polynomial vanishes with the prescribed
+multiplicities. The logarithms of the two series are respectively
+$\sum_{j\ge1}p_jt^j/j$ and its negative.
+
+For diagonal lists $D,S$ of sizes $d_0,s_0$, form
+$P=\prod_{d\in D}(y-x-d)\prod_{s\in S}(y+x-s)$. Write
+$e=d_0+s_0-|C|-|R|+2$. For $0\le a\le w-e$ apply the two functionals to
+$x^a y^{w-e-a}P$. The identity at weight $w$ is
+\begin{equation}\label{hb:moment-equation}
+ \sum_{i+j+d+s=w} H_i(C)H_j(R)E_d(D)E_s(S)
+ [z^{|C|-1-a+i}](1-z)^{d_0-d}(1+z)^{s_0-s}=0 .
+\end{equation}
+Terms with $d>d_0$ or $s>s_0$ are omitted. To compare two such identities,
+suppose all power sums below degree $w$ match. The only differences that
+can contribute in~\eqref{hb:moment-equation} are the single moments
+$p_w$ of the four lists. Their coefficients in $H_w,E_w$ are respectively
+$1/w,-1/w$. This gives the linear comparisons used below for reflections
+and transpositions of grids.
+
+\subsection{Unequal colour counts when four divides the board order}\label{hb:half-bound-mod16:unequal-colour-counts-when-four-divides-the-board-order}
+
+\begin{lemma}\label{hb:unequal-split} Suppose a board of order $n=4m$ admits a half-size cover using both colours in unequal numbers. Then $m\equiv1\pmod4$, the colour counts are $m-1$ and $m+1$, and the queens occupy distinct rows and distinct columns.
+
+\end{lemma}
+\begin{proof}
+Partition the empty columns and rows into parity classes $C_0,C_1$ and
+$R_0,R_1$. Choose the names so the minority covers the two grids with
+different subscripts. Put $c_i=|C_i|$, $r_i=|R_i|$ and set
+$a_i=\lceil c_i/2\rceil$, $b_i=\lceil r_i/2\rceil$. If one column parity has no empty column, all $2m$ queens occupy that parity and all $2m$ columns of the opposite parity are empty. Both row parities must have an empty row, since the queens use both colours. Covering the $2m$ empty-column targets in one empty row of each parity takes at least $m$ queens of each colour, contrary to the unequal counts. Thus all four sets are nonempty by transposition.
+
+Write $d\le m-1$ for the minority size. Summing the bounds on its two grids gives
+
+\[2m\le a_0+a_1+b_0+b_1\le 2(d+1)\le 2m.\]
+
+Both axes have at least $2m$ empty lines. Since $a_0+a_1=b_0+b_1=m$, each axis has exactly $2m$ empty lines and all $c_i,r_i$ are even. Thus each occupied line holds one queen. Equality also gives $d=m-1$ and $a_0+b_1=a_1+b_0=m$, hence $a_i=b_i$ and $c_i=r_i$.
+
+The two cross parity classes contain equal numbers of minority queens, since the numbers of queens in the index-0 column and row parities agree and the majority contributes equally to both. Thus $m$ is odd and each cross class has $(m-1)/2$ queens. The majority grid bounds $2a_i\le m+2$, together with $a_0+a_1=m$, give $\{c_0,c_1\}=\{m-1,m+1\}$. Apply the grid lemma to the minority grid with $m-1$ empty columns. The sum of the minority column coordinates equals the sum of these $m-1$ empty coordinates, which is even. Exactly $(m-1)/2$ minority queens have odd column coordinate. Therefore $m\equiv1\pmod4$, as required.
+
+
+\end{proof}

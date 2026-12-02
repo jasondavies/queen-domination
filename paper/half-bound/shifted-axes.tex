@@ -1,0 +1,27 @@
+\subsection{Square sums with two excess labels}\label{hb:shifted-axes}
+
+\begin{lemma} Let $g\ge5$ be odd, and let $X$ be a set of $g$ real coordinates summing to zero. Suppose that $D,S$ are sets of $g-2,g$ real labels respectively, each summing to zero, and that every $(x,y)\in X\times X$ satisfies $y-x\in D$ or $y+x\in S$. Write $A_2=\sum_{a\in A}a^2$. Then
+\begin{equation}\label{eq:odd-one-square}
+ S_2=\frac{4}{g+1}X_2+\frac{g}{g-2}D_2.
+\end{equation}
+
+\end{lemma}
+\begin{proof} Let $L$ take the coefficient of degree $g-1$ in the remainder modulo $\prod_{x\in X}(T-x)$. Its values on degrees $g-1,g,g+1$ are $1,0,X_2/2$, since $\sum X=0$. Form the polynomial
+\[P(x,y)=\prod_{d\in D}(y-x-d)\prod_{s\in S}(y+x-s).\]
+The value of $L_xL_y(x^2P)$ is zero by coverage and interpolation. Each root polynomial has second coefficient zero and third coefficient equal to minus half the square sum of its roots. Put $j=g-3$ and
+\[
+ c_i=[z^i](1-z)^{g-2}(1+z)^g,\quad f_j=[z^j](1-z)^{g-4}(1+z)^g,\quad b_j=[z^j](1-z^2)^{g-2}.
+\]
+Multiplying the interpolation identity by two gives
+\[
+ (c_j+c_{j+2})X_2-f_jD_2-b_jS_2=0.
+\]
+Indeed the highest homogeneous part of $x^2P$ can contribute only at bidegrees $(g-1,g+1)$ and $(g+1,g-1)$, since $L(T^g)=0$. Its part two degrees lower contributes only at $(g-1,g-1)$.
+
+Write $g=2m+1$, so $b_j=(-1)^{m-1}\binom{2m-1}{m-1}\ne0$. Expanding $(1-z^2)^{2m-1}(1+z)^2$ gives $c_{j+2}=0$ and $c_j/b_j=2/(m+1)$. Expanding $(1-z^2)^{2m-3}(1+z)^4$ gives
+\[
+\frac{f_j}{b_j}=
+\frac{\binom{2m-3}{m-1}-6\binom{2m-3}{m-2}+\binom{2m-3}{m-3}}{\binom{2m-1}{m-1}}
+=-\frac{2m+1}{2m-1},
+\]
+where binomial coefficients with negative lower index are zero. Substitution proves \eqref{eq:odd-one-square}. \end{proof}

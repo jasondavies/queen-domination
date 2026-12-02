@@ -1,0 +1,94 @@
+\section{Boards of order divisible by eight}
+\label{sec:all-eight}\label{hb:weakley-conjecture-4}
+
+\begin{theorem}\label{thm:all-eight}
+If $8\mid n$, then $\gamma(Q_n)\ge n/2+1$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:mono} excludes a monochromatic half-size cover.
+The values at $n=8,16$ are $5,9$, respectively
+\cite[Proposition~21]{Weakley}. Write $n=4m=8h$, with $h\ge3$,
+and suppose that $2m$ queens of both colours dominate.
+By Section~\ref{hb:eight-unequal} each parity occurs on exactly $m$
+empty lines of each axis, and every occupied line contains one queen.
+Each colour has $m$ queens. In fact each of the four coordinate
+parity classes contains $h$ queens, by the totals for columns, rows
+and colours. The four grids formed by empty columns and empty rows
+are therefore $m\times m$. The diagonal labels of each colour
+cover two of them.
+
+Take the board midpoint as origin. Let $a$ be the sum of the empty even
+columns less the sum of the empty odd columns, and define $b$ similarly
+for rows. An equality of parity means on either axis already leads to
+a contradiction. If exactly one of $a,b$ is zero, reflection about the
+board midpoint would preserve a class of a single parity. If both
+vanish, one colour must share both empty-axis means. The other colour forces
+a corner queen whose deletion would attain the lower bound on
+$Q_{4m-1}$. The reflection and corner arguments are in
+Sections~\ref{hb:eight-balanced:equal-parity-means-on-exactly-one-axis} and~\ref{hb:centred-even-square:the-colour-sharing-both-coordinate-means}.
+
+We can thus assume $ab\ne0$. Translate each axis to its overall empty
+mean and scale both by $2/a$. The empty column sets now have sums
+$1,-1$ and the empty row sets have sums $t,-t$, where $t=b/a$.
+The mixed moment identity gives the two queen colours' column and row
+sums in the form
+\[
+ (u,-tu),\qquad (v,tv).
+\]
+The four cubic grid identities give
+\[
+ (t^2-1)(u-v)(u+v)=0
+\]
+(Section~\ref{hb:eight-means}). Call a colour \emph{matched} if its
+parameter $u$ or $v$ is $1$ or $-1$. This means that its queen-column
+mean equals the mean of an empty column parity class. In physical
+coordinates the sum of a queen colour's columns has parity $h$, while
+each empty parity set has even sum. A matched colour therefore requires
+even $h$.
+
+\emph{Neither colour is matched.}
+On each grid the queen means differ from the grid means on both axes.
+The variance identity of Section~\ref{hb:even-square-variance} therefore equates
+the row and column variances there. All four variances agree. The
+reflection argument of Section~\ref{hb:eight-means:a-half-turn-and-the-two-corner-labels} then places the
+full empty means and the two queen-colour means at the board midpoint.
+About this midpoint the two full empty axes $X,Y$ are symmetric, and
+the entire difference and sum multisets coincide and are symmetric.
+The individual parity means on both axes are nonzero, since $ab\ne0$.
+The rectangle theorem in Section~\ref{hb:eight-symmetric-rectangle} gives $X=Y$.
+On this square the difference zero is required, since otherwise the
+$2m$ targets $(x,x)$ would need $2m$ sums of one colour.
+Symmetry gives even multiplicity at zero, and the perimeter requires
+$4m-2$ distinct lines. Thus the two copies of zero are the only
+repetition in either slope. On a square formed from a single empty
+parity set there are now $m-1$ distinct even differences and $m$
+distinct odd sums. Section~\ref{hb:odd-eighth-orders:excluding-equal-spans} proves that the
+labels so obtained form an arithmetic progression which permits fewer
+than $2m$ occupied rows.
+
+\emph{Both colours are matched.}
+Transposition sends $(t,u,v)$ to $(1/t,-u,v)$ after renormalizing
+the column parity sums. We can arrange $v=-u=\pm1$. The colours'
+column means now agree with the respective empty column parity means,
+and both colours have the same row mean as one empty row parity.
+The two column centres average to the board midpoint, since the empty
+and occupied columns partition the board axis and have the same
+overall mean. The other empty row parity has a different mean since
+$b\ne0$. Section~\ref{hb:centred-even-square:complementary-matched-axes} excludes this arrangement.
+
+\emph{Exactly one colour is matched.}
+Here $u^2\ne v^2$, so $t=\pm1$. Reflecting the ordinate changes
+the sign of $t$ while the parity sets retain their names. Interchanging
+the row parity names exchanges the colour parameters and changes the
+sign of $t$. Interchanging both pairs of parity names and reversing
+the sign of the common scale negates $u,v$. Hence we may take $t=u=1$.
+The reflection in Section~\ref{hb:aligned-anti-reflection} identifies the empty axes,
+in translated coordinates, as $K\cup F$ and $K\cup(-F)$, with
+$K=-K$ and $F$ of nonzero mean. Completing $F$ to $F\cup(-F)$ adds
+one or two coordinates. In the first case $F$ is an arithmetic
+progression too long for the board. In the second a cubic identity
+forces the omitted interior coordinate to be the last in its progression.
+The occupied-column count then contradicts the integrality of the
+two physical centres (Section~\ref{hb:aligned-frame}).
+\end{proof}

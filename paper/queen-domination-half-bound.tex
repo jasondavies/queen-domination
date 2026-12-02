@@ -1,0 +1,1014 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,hmargin=1.02in,vmargin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\usepackage{fancyhdr}
+\hypersetup{pdftitle={Queen domination at the half-board bound},pdfauthor={Jason Davies}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HBref}[2]{\hyperref[#1]{#2 (p.~\pageref*{#1})}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\raggedbottom
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Queen domination at the half-board bound}
+\fancyhead[R]{\small J. Davies}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\title{Queen domination at the half-board bound}
+\author{Jason Davies}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine which even square chessboards can be dominated by half as many
+queens as there are rows. The board orders are precisely
+$2,4,6,10,12,18,30,130,238$. We prove Weakley's conjecture that, for
+even $n>4$, every dominating set of $n/2$ queens on the $n\times n$
+board occupies a single square colour. The proof uses interpolation on the
+empty rows and columns to constrain the two diagonal families of a
+hypothetical bichromatic placement. For monochromatic placements, a
+finite analysis of Weakley's diagonal profiles completes the classification.
+We exhibit a dominating set of 119 queens on the board of order 238
+and an independent dominating set of 120 queens on the same board.
+\end{abstract}
+
+\section{Introduction}\label{sec:overview}
+Which even chessboards can be dominated by $n/2$ queens?
+Write $Q_n$ for the graph whose vertices are the squares of an $n\times n$
+board, with an edge between squares sharing a row, column or diagonal.
+Its domination number $\gamma(Q_n)$ is the least number of queens that
+cover the board, counting each queen's own square.
+For even $n$ the lower bound is $\gamma(Q_n)\ge n/2$~\cite{FW,Weakley}.
+We call a dominating set attaining this bound a \emph{half-size cover}.
+
+\begin{theorem}[Equality orders]\label{thm:classification}
+For positive even $n$,
+\[
+ \gamma(Q_n)=n/2 \quad\Longleftrightarrow\quad
+ n\in\{2,4,6,10,12,18,30,130,238\}.
+\]
+\end{theorem}
+
+\begin{theorem}[Weakley's Conjecture 4]\label{thm:weakley}
+For every even $n>4$, all the queens in any half-size cover of $Q_n$
+occupy squares of the same checkerboard colour.
+\end{theorem}
+
+The order-four exception is necessary. In board coordinates starting at
+zero, queens at $(1,1)$ and $(2,1)$ dominate $Q_4$ and have opposite
+colours. For $4<n\le24$, exhaustive searches had already verified the
+monochromaticity assertion, leading Weakley to state his conjecture
+\cite[discussion before Conjecture~4]{Weakley}. He gave monochromatic
+half-size covers at the first eight
+orders in Theorem~\ref{thm:classification} and identified 238 as the
+first possible addition~\cite{Weakley}. Section~\ref{sec:construction}
+gives a placement at 238. An asymptotic bound of Kong~\cite{Kong} makes
+the search for further monochromatic examples finite. Korsky's general
+lower bound~\cite{Korsky} implies finiteness for unrestricted covers as
+well.
+
+\paragraph{Two parts of the proof.}
+Call a cover \emph{monochromatic} if $x+y$ has the same parity for all
+its queens $(x,y)$, and \emph{bichromatic} otherwise. We first determine
+the orders of monochromatic half-size covers. We then exclude a
+bichromatic half-size cover for every even $n>4$. This proves
+Theorem~\ref{thm:weakley}. The first part then gives
+Theorem~\ref{thm:classification}, with orders two and four checked
+directly. The two parts use different information about the board.
+In the monochromatic case each queen has a prescribed row and column
+parity, and Weakley's profile equations control its diagonal labels.
+In the bichromatic case take the Cartesian product of the empty columns
+and empty rows. Each cell of that product must be covered by a
+diagonal of its own colour. Interpolation and counts of cells on the
+perimeter restrict which diagonal labels can do this.
+
+\begin{theorem}[Monochromatic equality orders]\label{thm:mono}
+A positive even board admits a monochromatic half-size cover exactly at
+the nine orders in Theorem~\ref{thm:classification}.
+\end{theorem}
+
+\paragraph{Numerical consequences.}
+Write $i(Q_n)$ for the minimum size of a dominating set of pairwise
+nonattacking queens. Weakley classified independent monochromatic
+half-size covers and gave independent upper bounds through order
+120~\cite[Propositions~19 and~21]{Weakley}. Consequently for even
+$n\le120$ the ordinary domination number is $n/2+1$ outside the list
+of Theorem~\ref{thm:classification}, and the independent domination
+number is $n/2+1$ except at $2,10$, where it is $n/2$. At order four one uses $i(Q_4)=3$. For instance, $\gamma(Q_{80})=i(Q_{80})=41$.
+Weakley's ordinary upper bounds at $122,126,132$ likewise give the
+respective values $62,64,67$.
+
+\begin{corollary}\label{cor:finite}
+The ordinary domination numbers at orders $237,238,239$ are $119,119,120$,
+respectively, and $i(Q_{238})=120$. At $78,86,94$ the ordinary and
+independent domination numbers coincide and are $40,44,48$, respectively.
+\end{corollary}
+
+\paragraph{Reading the proof.}
+The two placements at order 238 are given in Section~\ref{sec:construction}. Section~\ref{sec:weights} excludes
+the remaining monochromatic profiles. For Theorem~\ref{thm:weakley} the
+following cases exhaust the even orders. We write $k=n/2$ for the size of the proposed cover. Each congruence
+case introduces the parameters required for its own proof.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Board order & Main argument \\\midrule
+$n\equiv6\pmod8$ & Neuhaus's theorem and finite frames (\S\ref{sec:six}) \\
+$n\equiv2\pmod8$ & Parity means and reflected axes (\S\ref{sec:odd-body}) \\
+$n\equiv4\pmod8$ & Equal colour counts and diagonal spacing (\S\ref{sec:quarters-body}) \\
+$8\mid n$ & Equal parity grids and their reflections (\S\ref{sec:all-eight}) \\\bottomrule
+\end{tabular}
+\end{center}
+The appendices contain the coordinate certificates, replay information
+and the interpolation and frame calculations used in these proofs.
+
+\clearpage
+\pdfbookmark[1]{Contents}{contents}
+\tableofcontents
+\clearpage
+
+\section{Two placements on the board of order 238}\label{sec:construction}
+
+Use coordinates $(x,y)\in\{0,\ldots,237\}^2$, with the column first.
+Let $D_{119}$ and $D_{120}$ be the placements in
+Appendix~\ref{app:coordinates}. Each contains exactly one queen on every
+odd row and every odd column, given by a permutation of the odd
+coordinates. The second placement also contains the corner $(0,0)$.
+Thus both placements are monochromatic. The diagonal labels verify domination for both placements and
+independence for the second.
+
+Write $t=y-x$ and $s=x+y-236$, and let $[a,b]_4$ denote
+$\{a,a+4,\ldots,b\}$. The four columns below give the progressions in
+the difference and sum diagonal multisets, separated by residue modulo
+four. The additional occurrences listed after the table complete the
+multisets.
+\[
+\begin{array}{c|cccc}
+ & t\equiv0 & t\equiv2 & s\equiv0 & s\equiv2 \\ \hline
+ D_{119} & [-48,48]_4 & [-186,186]_4 & [-184,184]_4 & [-46,46]_4 \\
+ D_{120} & [-48,48]_4 & [-182,182]_4 & [-180,184]_4 & [-46,50]_4
+\end{array}
+\]
+For $D_{119}$ the two additional sum labels are $118$ and $120$, so the
+sum label $120$ occurs twice. For $D_{120}$ the additional difference
+labels are $-200,76,124$ and the additional sum labels are $-236,-182,186$.
+These entries can be obtained by subtracting the column from the row
+and adding the two coordinates minus $236$ in each entry of the
+appendix. The corner of $D_{120}$ supplies $t=0$ and $s=-236$.
+
+It suffices to check the even-even squares on empty rows and columns.
+At such a square $t\equiv s\pmod4$.
+For $D_{119}$ these squares satisfy $|t|+|s|\le236$, since this sum
+equals $2\max\{|x-118|,|y-118|\}$. An unoccupied difference label
+divisible by four has absolute value at least $52$. Its square
+therefore has $|s|\le184$, within the prescribed sum progression.
+An unoccupied difference label congruent to two has absolute value at
+least $190$, which gives $|s|\le46$ in the other sum progression.
+
+For $D_{120}$ the corner leaves only $x,y\in\{2,4,\ldots,236\}$ to
+check. Now $|t|+|s-2|\le234$. If $t\equiv0\pmod4$ is unoccupied then
+$|t|\ge52$, so $s\in[-180,184]_4$. If $t\equiv2\pmod4$ is unoccupied
+then $|t|\ge186$, so $s\in[-46,50]_4$. This proves domination for both
+placements. All four line families of $D_{120}$ have 120 distinct labels,
+proving independence. The only attacking pair in $D_{119}$ is
+$(153,203),(181,175)$, on the line $s=120$.
+
+\begin{figure}[htbp]\centering
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{}}
+\begin{tikzpicture}[x=0.023cm,y=0.023cm]
+ \draw[black!45,line width=0.3pt] (-0.5,-0.5) rectangle (237.5,237.5);
+ \draw[black!60,line width=0.5pt] (153,203) -- (181,175);
+ \foreach \x/\y in {1/75,3/165,5/179,7/173,9/51,11/193,13/159,15/81,17/87,19/49,21/31,23/117,
+25/107,27/73,29/127,31/209,33/55,35/221,37/19,39/157,41/151,43/69,45/47,49/171,
+51/13,53/191,57/227,63/197,65/7,67/53,69/195,71/37,73/11,75/233,77/219,79/1,
+81/231,83/33,85/125,87/135,89/35,91/115,93/97,95/123,97/105,99/143,101/133,103/91,
+105/141,109/89,111/25,113/215,115/99,117/207,119/29,121/137,123/21,125/211,127/147,131/95,
+133/145,135/103,137/93,139/131,141/113,143/139,145/121,147/201,149/101,151/111,153/203,155/5,
+157/235,159/17,161/3,163/225,165/199,167/41,169/183,171/229,173/39,179/9,183/45,185/223,
+187/65,191/189,193/167,195/85,197/79,199/217,201/15,203/181,205/27,207/109,209/163,211/129,
+213/119,215/205,217/187,219/149,221/155,223/77,225/43,227/185,229/63,231/57,233/71,235/161} \fill[black!78] (\x,\y) circle[radius=0.82pt];
+ \foreach \x/\y in {47/153,55/169,59/213,61/67,107/237,129/23,175/61,177/177,181/175,189/59,237/83} \draw[draw=black,fill=white,line width=0.52pt] (\x,\y) circle[radius=1.52pt];
+\end{tikzpicture} &
+\begin{tikzpicture}[x=0.023cm,y=0.023cm]
+ \draw[black!45,line width=0.3pt] (-0.5,-0.5) rectangle (237.5,237.5);
+ \foreach \x/\y in {1/151,3/57,5/163,9/187,11/165,13/95,15/77,17/191,19/121,21/203,23/113,25/29,
+27/105,29/71,31/97,33/23,35/201,37/67,39/41,41/79,43/189,47/65,49/27,51/17,
+53/175,55/61,59/13,61/3,63/193,65/227,67/237,69/55,71/205,73/199,75/185,77/7,
+79/217,83/123,85/179,87/229,89/195,91/5,93/129,95/103,97/145,99/111,101/219,103/147,
+105/85,107/139,109/223,111/83,113/89,115/213,117/101,121/137,123/25,125/149,127/155,129/15,
+131/99,133/153,135/91,137/19,139/127,141/93,143/135,145/109,147/233,149/43,151/9,153/59,
+155/115,159/21,161/231,163/53,165/39,167/33,169/183,171/1,173/11,175/45,177/235,179/225,
+183/177,185/63,187/221,189/211,191/173,195/49,197/159,199/197,201/171,203/37,205/215,207/141,
+209/167,211/133,213/209,215/125,217/35,219/117,221/47,223/161,225/143,227/73,229/51,233/75,
+235/181,237/87} \fill[black!78] (\x,\y) circle[radius=0.82pt];
+ \foreach \x/\y in {0/0,7/81,45/169,57/107,81/157,119/69,157/131,181/207,193/119,231/31} \draw[draw=black,fill=white,line width=0.52pt] (\x,\y) circle[radius=1.52pt];
+\end{tikzpicture} \\
+\small $D_{119}$ & \small $D_{120}$ (independent)
+\end{tabular}
+\caption{The two covers of $Q_{238}$. Filled dots occur in half-turn pairs.
+Open circles mark the remaining queens, including the corner in $D_{120}$.
+The segment in $D_{119}$ joins its only attacking pair.}\label{fig:placements}
+\end{figure}
+
+\paragraph{Finding the permutations.}
+In coordinates $(X,Y)=(x-118,y-118)$, Weakley's parameters for
+$D_{119}$ are $(k,e,d)=(119,69,1)$~\cite[Theorem~18]{Weakley}. The
+prescribed differences and sums specify an exact-cover problem. A queen
+uses one column, one row, one difference label and one sum occurrence.
+As illustrated in Figure~\ref{fig:placements}, we searched for eleven individual queens with the remaining 108 queens
+in half-turn pairs $(X,Y),(-X,-Y)$. Similarly, the odd-coordinate
+permutation of $D_{120}$ consists of nine individual queens and 55
+pairs about $(119,119)$ in board coordinates. In each search a candidate
+pair consumes the line occurrences of both its members.
+
+To constrain the last matching, one may shift the coordinate origin to
+$(h,g)$. A queen with coordinates $(X,Y)$ then contributes
+\[
+ |X-h|+|Y-g|
+   =\max\bigl\{|(Y-X)-(g-h)|,\, |(Y+X)-(g+h)|\bigr\}.
+\]
+The sum on the left is fixed by the remaining row and column labels.
+For diagonal magnitudes $a,b$ on the right and a threshold $m$, the
+quantity $m+(a-m)_++(b-m)_+-\max(a,b)$ is nonnegative, where
+$(u)_+=\max(u,0)$. Choosing a threshold for each compatible pair of
+residue classes fixes the sum of these nonnegative quantities from the
+four line multisets. We imposed these sums as integer constraints in the
+matching search. The two permutations in the appendix suffice to
+verify the resulting bounds.
+
+\paragraph{Domination numbers.}
+The lower bound $\gamma(Q_{238})\ge119$ gives equality for $D_{119}$.
+Neuhaus proved that a half-size dominating set is orthodox when
+$n\equiv6\pmod8$ and $n\ge96$~\cite[Satz~4.25]{Neuhaus}. At size
+$n/2$ on an even board, orthodoxy puts every queen at the intersection
+of the prescribed row and column parities, making the set
+monochromatic. Weakley's classification of independent monochromatic
+half-size covers allows only $n=2,10$~\cite[Proposition~19]{Weakley}.
+Consequently $i(Q_{238})\ge120$, and $D_{120}$ attains the bound.
+
+Row and column zero of $D_{119}$ are empty. Deleting them and
+subtracting one from each surviving coordinate gives a 119-queen cover
+of $Q_{237}$. In the other direction, adjoining row and column 238 and
+placing a queen at their common corner gives a 120-queen cover of
+$Q_{239}$. The lower bounds of Finozhenok and Weakley~\cite{FW} give
+$\gamma(Q_{237})=119$ and $\gamma(Q_{239})=120$, also as in
+Weakley's neighbor relation~\cite[Proposition~15]{Weakley}.
+
+\section{Diagonal profiles and the finite exclusion}\label{sec:weights}
+
+Call a dominating set \emph{orthodox} if it occupies all rows of one parity
+and all columns of one parity, with the two parities chosen independently.
+On an even board a monochromatic half-size cover is orthodox
+\cite[Proposition~13]{Weakley}. Conversely, an orthodox cover of this size
+uses every queen to occupy the prescribed rows once each and the prescribed
+columns once each. All queens therefore have the same colour. By Kong's
+Theorem~2.3, an orthodox cover for $n\ge400001$ has size strictly greater
+than $(\tfrac12+\tfrac1{80000})n-2$, which already exceeds $n/2$
+\cite{Kong}. Thus a finite check suffices.
+
+Weakley's Theorem~17 gives precisely $4,12$ when $4\mid n$, and a single
+queen covers $Q_2$. Write $n=2k$ with $k\ge3$ odd. In Weakley's standard
+orientation, the two occupied coordinate multisets are copies of
+\[
+ I_k=\{2-k,4-k,\ldots,k\}.
+\]
+Every member occurs exactly once in each. By his Theorem~18 there are odd
+integers $1\le d,e\le k$ satisfying
+\begin{equation}\label{eq:weakley}
+        d^2+(k-1)e^2=\frac{k(k^2+2)}3 .
+\end{equation}
+Let $r$ range over $k-e,k+e$. In the group indexed by $r$, every
+difference $t=y-x$ in $T_r$ and every sum $s=x+y$ in $S_r$ below must occur.
+\[
+ T_r=\{2-r,6-r,\ldots,r-2\},\qquad
+ S_r=\{4-r,8-r,\ldots,r-4\}.
+\]
+A progression with lower endpoint greater than its upper endpoint is empty.
+Each $T_r$ is complete. The sum multiset in the group is $S_r$ together
+with the one additional occurrence $a_r\in\{k-d,k+d\}$ congruent to
+$r\bmod4$. Indeed the coordinates are odd, so $t$ and $s$ have opposite
+even residues modulo four. Thus pairing a difference in $T_r$ with a sum
+requires that sum to come from the same group. An additional occurrence
+may duplicate a required sum.
+
+\paragraph{Enumerating the profiles.}
+For $C=k(k^2+2)/3$ the inequalities $1\le d^2\le k^2$ require
+\[
+       C-k^2\ \le\ (k-1)e^2\ \le\ C-1.
+\]
+For each odd $3\le k\le200000$ we enumerate odd $e$ in this interval
+using integer square roots, retaining $C-(k-1)e^2$ exactly when it is an
+odd square. There are 57 triples. Table~\ref{tab:profiles} gives the
+number in each range and the outcome of the weight tests.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}rrl@{}}\toprule
+Board order $n$ & Profiles & Orders surviving the weight tests\\\midrule
+$6$--$99$           & 6 & $6,10,18,30,38$\\
+$100$--$999$        & 8 & $130,238$\\
+$1000$--$9999$      & 14 & none\\
+$10000$--$99999$    & 15 & none\\
+$100000$--$400000$  & 14 & none\\\bottomrule
+\end{tabular}
+\caption{Odd $k=n/2$ satisfying \eqref{eq:weakley}. At 870 the weight
+test uses a separate integer certificate.}\label{tab:profiles}
+\end{table}
+
+\paragraph{A line-weight test.}
+Use the row function $F$ and the two diagonal functions $P_S,P_L$ of
+Kong \cite[Lemma~5.1 and Appendix~A]{Kong}, in units where the required
+weight is $10^6$. Their knot ordinates are integers in these units.
+In order of increasing $r$, write $P_r=P_S,P_L$, with
+respective domain endpoints $b_r=0.424,1.578$. The pointwise inequality
+used here is
+\begin{equation}\label{eq:pointwise}
+ F(u)+F(v)+P_r(u-v)+P_r(u+v)\ge10^6
+ \quad(0\le v\le u\le1,\ u+v\le b_r).
+\end{equation}
+For completeness, the checker verifies it directly from the published knot
+tables. The lines on which $u,v,u-v,u+v$ attain a knot subdivide the
+domain into polygons, and include all domain edges. On each polygon the
+left side is affine. Intersecting the knot lines and evaluating at the
+resulting vertices uses rational arithmetic throughout.
+
+Choose the shift $c=0$, except that $c=1$ at $n=726$. Choose the least
+positive integer $H$ for which $|x-c|\le H$ for $x\in I_k$ and
+$|t|,|s-2c|\le H b_r$ for $t\in T_r,s\in S_r$, with each bound imposed
+on its own family. The integer weights are
+\[
+ R(x)=\left\lceil F(|x-c|/H)\right\rceil,\quad
+ D_r(t)=\left\lceil P_r(|t|/H)\right\rceil,\quad
+ U_r(s)=\left\lceil P_r(|s-2c|/H)\right\rceil .
+\]
+Designate one queen per group as supplying its additional sum occurrence.
+Every other queen supplies a required sum. At such a queen, let $u,v$ be
+$|x-c|/H,|y-c|/H$ in decreasing order. The two magnitudes
+$|t|/H,|s-2c|/H$ are $u-v,u+v$ in some order. Consequently its two
+orthogonal and two diagonal weights sum to at least $10^6$ by
+\eqref{eq:pointwise}, also after rounding upwards.
+
+Give the additional sum occurrence weight zero. Its queen still costs
+at least
+\[
+ E_r=\min_{\substack{t\in T_r\\
+            x=(a_r-t)/2\,\in I_k\\ y=(a_r+t)/2\,\in I_k}}
+             \bigl(R(x)+R(y)+D_r(t)\bigr).
+\]
+If the minimum is over the empty set, the profile is impossible. Two
+queens on the same sum line can be assigned separately to its ordinary
+and additional occurrences. Counting all slots with multiplicity therefore
+gives the necessary inequality
+\begin{equation}\label{eq:weight}
+ 2\sum_{x\in I_k}R(x)
+ +\sum_r\left(\sum_{t\in T_r}D_r(t)+\sum_{s\in S_r}U_r(s)\right)
+ \ \ge\ (k-2)10^6+\sum_r E_r .
+\end{equation}
+Of the 57 profiles, 49 violate \eqref{eq:weight}. For example, at order
+726 its left side minus its right side is $-2254$. At 870 this difference
+is $58276$, and we use the following certificate.
+
+\paragraph{The certificate for order 870.}
+Here $(k,e,d)=(435,251,309)$. Give each of the $435$ required slots in
+each of the four families an integer weight, distinguishing an additional
+sum occurrence from a required occurrence of the same label. The four integer lists are given in
+\file{data/frame/q870_monochromatic_line_weights.txt} of \cite{software}.
+We verify two properties. For each choice of a difference
+slot $t$ and a sum slot $s$ whose intersection $((s-t)/2,(s+t)/2)$ lies in
+$I_k^2$, the sum of the four incident weights is nonnegative. The sum of
+the weights of all slots is $-22547$. A placement using every slot once
+would make this negative total the sum of $435$ nonnegative contributions.
+This excludes the profile.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mono}]
+The seven orders surviving both weight tests appear in
+Table~\ref{tab:profiles}. At 38 the only profile is $(19,11,11)$.
+When $d=e$ the additional sums lie at the first missing absolute indices,
+so they are distinct from the required sums. Rows, columns and differences
+are already distinct. Weakley's Proposition~19 permits an independent
+monochromatic half-size cover only at $n=2,10$, and thus excludes 38
+\cite[discussion following Proposition~19]{Weakley}. Weakley gives covers
+at $2,4,6,10,12,18,30,130$ \cite[Proposition~21]{Weakley}. The placement in
+Section~\ref{sec:construction} supplies the remaining order 238.
+\end{proof}
+
+
+\input{half-bound/half-bound-mod16}
+\section{Orders congruent to six modulo eight}\label{sec:six}
+
+\begin{proposition}\label{thm:six}
+For $n\equiv6\pmod8$, a half-size cover exists precisely at $6,30,238$.
+Every such cover is monochromatic and contains an attacking pair.
+\end{proposition}
+At $n\ge96$, Neuhaus's orthodoxy theorem supplies the structural part of
+the proposition~\cite[Satz~4.25]{Neuhaus}. We give an independently
+replayable proof at order 30 and treat the three orders immediately below
+his cutoff before collecting the small cases.
+
+\subsection{Half-size covers at order 30}\label{sec:thirty}
+
+Every dominating set of $15$ queens on $Q_{30}$ is monochromatic, and
+$i(Q_{30})=16$. Neuhaus reported a CPLEX computation showing that every
+such set is orthodox \cite[pp.~61--62]{Neuhaus}, hence monochromatic.
+We give independently checkable certificates for monochromaticity and the
+independent lower bound by exhaustive frame enumeration and SAT refutation.
+The matching independent upper bound is given in \cite[Proposition~21]{Weakley}.
+
+On $\{0,\ldots,2k-1\}^2$, let $X,Y$ be the sets of empty columns and
+rows of a dominating $k$-set, and let $T,S$ be the sets of occupied diagonal
+labels $y-x,x+y$, respectively. The deficit tuple
+$(d_R,d_C,d_T,d_S)$ records $k$ minus the number of occupied lines in each
+family. Thus $|X|=k+d_C$ and $|Y|=k+d_R$. The frame is the rectangle
+bounded by the extreme indices of $X$ and $Y$. Its spans are the differences
+of its extreme coordinates.
+
+\paragraph{Deficit exclusions.}
+Howe et al.~\cite{Howe} use interpolation on the full board for an even-$k$
+coordinate identity. Here we interpolate on the empty rows and columns.
+The polynomial
+\[
+ P(x,y)=\prod_{t\in T}(y-x-t)\prod_{s\in S}(y+x-s)
+\]
+vanishes on $X\times Y$, since each of these squares needs a diagonal
+attack. The grid functional of Section~\ref{hb:half-bound-mod16} gives $L_XL_Y(P)=0$.
+
+Suppose $k$ is odd and the total deficit is two. Then
+$\deg P=|X|+|Y|-2$, so the coefficient of $x^{|X|-1}y^{|Y|-1}$ in
+the top homogeneous part must vanish. For $(0,2,0,0)$ and its transpose
+the top part is $(y^2-x^2)^k$. For $(0,0,1,1)$ it is $(y^2-x^2)^{k-1}$.
+In all three cases both exponents are even and the corresponding binomial
+coefficient is nonzero, excluding the tuple.
+
+Now suppose $(d_R,d_C,d_T,d_S)=(0,1,0,0)$. Let $A$ and $B$ be the sums
+of the queen column and row coordinates, respectively. Put $M=y^2-x^2$.
+The top two homogeneous terms of $P$ are $M^k$ and
+$(2Ax-2By)M^{k-1}$, because all diagonal labels within either family are
+distinct. Write $j=(k+1)/2$. Here $(|X|-1,|Y|-1)=(k,k-1)$, so
+$L_XL_Y(P)=0$ gives
+\[
+ (-1)^j\binom{k}{j}\sum_{x\in X}x
+   +2A(-1)^{j-1}\binom{k-1}{j-1}=0 .
+\]
+Hence $\sum_{x\in X}x=(k+1)A/k$. If $u$ is the repeated column,
+this same sum is $k(2k-1)-A+u$. It follows that
+$u\equiv-1\pmod{2k+1}$, impossible for $0\le u\le2k-1$.
+Transposition also excludes $(1,0,0,0)$.
+
+\paragraph{The longer span.}
+Suppose the column span $w=b-a$ exceeds the row span. Each diagonal meets
+at most one target on the two extreme columns $a,b$. The $2(k+d_R)$
+targets require distinct diagonals, and at most $2k-d_T-d_S$ are
+available. Equality follows, with $d_R=d_T=d_S=0$, and each target
+receives exactly one diagonal. Let $j$ be the number
+of difference diagonals reaching column $a$. The counts of difference and
+sum diagonals at $a$ are $j,k-j$, and those at $b$ are $k-j,j$.
+Summing their labels at the targets yields
+\[
+ 2B=2\sum_{y\in Y}y+w(2j-k),\qquad
+ w(2j-k)=4B-2k(2k-1).
+\]
+For odd $k$ this forces $w\equiv2\pmod4$. Transposing covers the case
+of a longer row span.
+
+\paragraph{Certificate replay.}
+We set $k=15$. The even-board census of \cite{Davies74} enumerates the
+four frame margins and four deficits, applies the perimeter, side and
+corner-capacity bounds, and keeps one representative under the dihedral
+symmetries. The routine \file{canonical_surviving_even} in
+\file{code/frame/even_census.py} returns $2070$ tuples. Applying the five
+odd-$k$ deficit exclusions and the span congruence leaves $366$.
+For each tuple we use the even-board domination encoder
+of \cite{Davies74}. Its variable $q_{xy}$ asserts that a queen occupies
+$(x,y)$. We append, for $p=0,1$, the clause
+\[
+ \bigvee_{x+y\equiv p\ (\mathrm{mod}\ 2)} q_{xy}.
+\]
+Both colours must then occur. Board symmetries preserve this pair of
+clauses. CaDiCaL refuted all $366$ formulas, and \file{drat-trim}
+verified every proof.
+
+For the independent check, all four deficits must be zero, since every
+queen occupies a different line in each family. There are $625$ such
+canonical tuples, of which $161$ satisfy the span restriction. The encoder
+without the two colour clauses yields $161$ verified refutations.
+Thus $i(Q_{30})>15$, using
+the classical lower bound $\gamma(Q_{30})\ge15$. The replay script
+\file{code/frame/check_q30_independent.py} regenerates and verifies the
+independent check by default and the two-colour check with
+\file{--bichromatic}.
+
+Replay environments and formula digests are given in Appendix~\ref{app:verification}.
+
+\subsection{The orders 78, 86 and 94}\label{sec:gaps}
+
+We prove that none of these three orders admits a nonorthodox dominating
+set of size $n/2$. Weakley excludes monochromatic half-size covers at all
+three orders, and an orthodox half-size cover on an even board is necessarily
+monochromatic, since its queens occupy just the prescribed rows and columns.
+The independent upper bounds in \cite[Proposition~21]{Weakley} therefore give
+\[
+  \gamma(Q_{78})=i(Q_{78})=40,\qquad
+  \gamma(Q_{86})=i(Q_{86})=44,\qquad
+  \gamma(Q_{94})=i(Q_{94})=48 .
+\]
+
+Put $n=4z-2$ and $m=z-1$, so $z\in\{20,22,24\}$ and $m+z=n/2$.
+Suppose there is a nonorthodox half-size cover. Call a row or column
+\emph{empty} if it contains no queen. Every intersection of an empty row
+and an empty column requires diagonal coverage by a queen of its own colour.
+Write $t=y-x$ and $s=y+x$ for the two diagonal labels at $(x,y)$.
+
+\subsubsection{The residue grids and the spacing of the empty lines}
+
+Proposition~4.19 of \cite{Neuhaus}
+supplies a choice of row and column parities for which the corresponding
+empty columns and empty rows each number $z$. Their extreme lines bound a
+square with lossless diagonal coverage. Each minority queen covers four
+distinct boundary targets, and each boundary target is covered once.
+In integer coordinates centred on this square, write $C,R$ for the two
+sets of indices. They have the same parity and form the distinguished
+grid $C\times R$. Its targets have the colour
+of the $m$ minority queens. The other $z$ queens have the opposite colour.
+Write $C',R'$ for the empty columns and rows of the complementary parities.
+Each axis has at least $n/2$ empty lines in total, hence
+$|C'|,|R'|\ge m$.
+
+\begin{lemma}[Spacing alternative]\label{lem:spacing}
+Let $n\in\{78,86,94\}$ and suppose a nonorthodox half-size cover has
+distinguished grid $C\times R$ as above. At least one of the following holds.
+\begin{enumerate}
+\item\label{spacing:runs} For some integer $a\ge1$,
+  $C=R=H_a:=\{\pm(a+2j):0\le j<z/2\}$.
+\item\label{spacing:six} The minority queens occupy at least $m-2$ distinct
+  labels divisible by six in each diagonal family. On each axis the
+  distinguished indices avoid multiples of three, with exactly $z/2$ in
+  each of the two remaining residue classes of their parity modulo six.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The distinguished square has lossless coverage and $m=z-1$ is odd.
+Neuhaus's Lemma~4.13 gives $C=R=-C$ with $0\notin C$.
+His Lemmas~4.14, 4.15 and~4.17 apply for $n\ge74$. They give either
+two reflected runs of length $z/2$ at spacing two or six, or alternating
+gaps $2,4$ or $4,2$ \cite[pp.~85--86]{Neuhaus}.
+Spacing two gives $H_a$. In the other three configurations
+the two main diagonals have label zero, and the opening of the proof of
+Lemma~4.18 gives the $m-2$ multiples of six in each family.
+The interlaced spacing-six runs have distinct residues modulo six.
+For alternating gaps each successive pair of gaps sums to six, so the
+two residues again occur $z/2$ times each. In either case reflection
+interchanges the residues, so neither is a multiple of three
+\cite[proof of Lemma~4.18, p.~86]{Neuhaus}.
+\end{proof}
+
+Neuhaus excludes the modulo-six configurations for $n\ge96$ in
+Lemma~4.18. For the three orders here we exclude
+case~\ref{spacing:six} of Lemma~\ref{lem:spacing} by the following finite count.
+
+At least $m-4$ minority queens have both diagonal labels divisible by six.
+For each family at most two queens can lie outside the $m-2$ specified
+labels. For a queen counted in both families, both coordinates are divisible
+by three. Every column whose index is divisible by three must be occupied.
+Otherwise it belongs to $C'$ and its intersections with $R'$ must receive
+minority diagonal coverage. In this column the two families of labels
+divisible by six meet a single row residue modulo six, since $x\equiv-x
+\pmod 6$. This accounts for at most $\lceil n/6\rceil$ of these targets.
+The other minority diagonals account for at most four more. The values of
+$m-\lceil n/6\rceil$ are $6,6,7$, respectively, a contradiction. The
+same argument applies to rows.
+
+Let $D_i,S_i$ be the numbers of occupied majority difference and sum
+labels of residue $i\in\{1,3,5\}$ modulo six. A queen can contribute
+two labels to $D_3+S_3$ only when both its coordinates are divisible by
+three. The board has at most $\lceil n/3\rceil$ columns divisible by
+three, and the number of queen occurrences beyond the first in occupied
+columns is at most two by \cite[Proposition~4.1]{Neuhaus}. At least $m-4$
+of the queens in these columns belong to the minority. Consequently
+\begin{equation}\label{gap:cap}
+  D_3+S_3\le z+\lceil n/3\rceil+2-(m-4)=\lceil n/3\rceil+7 .
+\end{equation}
+
+Translate both axes by three if necessary to make the distinguished
+columns even. This preserves both diagonal residues modulo six.
+There are $c=z/2$ distinguished columns in each of residues $2,4$.
+Write $r_1,r_5$ for the numbers of empty odd rows of the indicated
+residues. Then $r_1+r_5\ge m$ and $r_1,r_5\le\lceil n/6\rceil$.
+The four target grids have the following available majority diagonal counts.
+\[
+\begin{array}{cc|cc|cc}
+x\bmod6 & y\bmod6 & \text{columns} & \text{rows}
+   & \text{differences} & \text{sums}\\ \hline
+2&1&c&r_1&D_5&S_3\\
+2&5&c&r_5&D_3&S_1\\
+4&1&c&r_1&D_3&S_5\\
+4&5&c&r_5&D_1&S_3
+\end{array}
+\]
+
+For a grid with $c$ columns and $r$ rows, each at least two, a cover by
+$d$ difference and $s$ sum labels requires $d+s\ge c+r-2$. Its rectangle
+has $2c+2r-4$ boundary targets, at most two on each diagonal.
+When $d+s=c+r-2$ there is the further necessary condition
+\begin{equation}\label{gap:coefficient}
+  [u^{c-1}](1-u)^d(1+u)^s=0 .
+\end{equation}
+Indeed the product of the diagonal factors vanishes on the grid.
+Reduce this polynomial modulo the monic polynomials with roots the column
+indices and the row indices, respectively, in their own variables.
+The remainder vanishes identically by univariate interpolation in each
+variable. Reduction preserves the coefficient of $x^{c-1}y^{r-1}$ since
+its degree equals the total degree of the original polynomial and each
+replacement of a power lowers total degree. The top homogeneous part is
+$(y-x)^d(y+x)^s$, giving \eqref{gap:coefficient}.
+
+For each allowable $r_1,r_5$, enumerate all nonnegative triples
+$(D_1,D_3,D_5)$ and $(S_1,S_3,S_5)$ of sum $z$ each. These sums suffice
+because unused capacity can be filled with additional labels of residue
+one or five without changing $D_3+S_3$ or losing coverage.
+Retain a pair of triples exactly when each of the four grid counts passes
+the perimeter and coefficient tests. The code
+\file{code/frame/check_neuhaus_mod6_gaps.py} obtains
+\[
+\begin{array}{c|rrr}
+n&78&86&94\\ \hline
+\text{minimum retained }D_3+S_3&34&38&42\\
+\text{upper bound in \eqref{gap:cap}}&33&36&39
+\end{array}
+\]
+The lower bound exceeds the upper bound at each order, forcing
+case~\ref{spacing:runs} of Lemma~\ref{lem:spacing}.
+
+\subsubsection{The minority diagonal labels}
+
+Return to coordinates centred on the distinguished square, so that
+$C=R=H_a$ as in Lemma~\ref{lem:spacing}.
+Put $h=a+z-2$. Both $-h$ and $h$ belong to each board axis, so
+$2h\le n-1$ and every board coordinate has absolute value at most $n-1-h$.
+
+For any target grid form a bipartite graph whose two vertex classes are
+the difference and sum labels. Each target $(x,y)$ gives an edge
+$(y-x,y+x)$. Occupied labels must meet every edge. We enumerate required
+label sets by choosing a difference label $t$ on an uncovered edge.
+One branch requires $t$. The other requires every sum label adjacent to
+$t$. Discard a branch as soon as the required labels in either family
+outnumber the available queens. Stop at a leaf when every edge is met.
+Any actual cover contains the required labels along some path to a leaf,
+by following the branch that requires $t$ exactly when the cover occupies
+$t$. This assertion allows both repeated labels and labels in addition to
+those required at the leaf.
+
+Apply this recursion to $H_a\times H_a$ with budget $m$ in each family.
+Over all admissible $a$ the resulting leaf counts are $48,53,58$ for
+$n=78,86,94$, respectively. At every leaf the two required label sets
+are identical and invariant under negation. Call this set $L$. It has
+$m$ elements, so each minority queen occupies one of these labels in
+each family and every label occurs exactly once in that family.
+
+The complementary grid $C'\times R'$ also requires minority coverage.
+Each of $C',R'$ has at least $z/2$ distinct absolute values, since it
+contains at least $z-1$ signed indices and $z$ is even. A column radius
+$u$ and row radius $v$ can occur together only if $|u-v|\in L$ or
+$u+v\in L$, by the sign symmetry and the equality of the two label sets.
+For each noncentral candidate $L$, the checker chooses $z/2$ distinct
+column radii of parity opposite to $a$ from $[0,n-1-h]$. After each
+choice it intersects the sets of possible row radii for the chosen
+columns. A branch with fewer than $z/2$ row radii cannot extend.
+Here the central candidate is
+\[
+ L_0=\{2-z,4-z,\ldots,z-2\}.
+\]
+At each order there is one central leaf per $a$. Only one other leaf
+passes the radius test. It has $a=1$ and all its labels are divisible by
+four. These assertions are checked in
+\file{code/frame/check_compact_minority.py}.
+
+At that exceptional leaf every minority queen has both coordinates even,
+since $2x=s-t$ and $2y=s+t$. Each majority queen has one even
+coordinate. Thus there are $2m+z$ even coordinate occurrences. On each
+axis exactly $z$ of the $2z-1$ odd lines are empty, so at least $z-1$
+queen coordinates are odd and at most $z$ are even. The two axes allow
+at most $2z$ even occurrences, whereas $2m+z=3z-2>2z$.
+This leaves $L=L_0$.
+
+\subsubsection{The complementary empty lines and diagonal moments}
+
+Every $x\in C'$ and $y\in R'$ now satisfies
+$\bigl||x|-|y|\bigr|\le z-2$. On each axis the complementary radii
+have the same parity and there are at least $z/2$ of them, so their span
+is at least $z-2$. Write $u_-,u_+$ and $v_-,v_+$ for the column and row
+radius endpoints. Adding $u_+-v_-\le z-2$ and $v_+-u_-\le z-2$
+shows that both spans are exactly $z-2$, and equality in each inequality
+gives $u_-=v_-$. Thus $C'$ and $R'$ are both contained in $H_b$ for the
+same $b\ge0$ opposite in parity to $a$. If $b>0$, $H_b$ has $z$ positions,
+so at most one position per axis is omitted. The surviving signed span is
+at least $2(b+z-2)-2$ and at most $n-1$. If $b=0$, $H_b$ has just $z-1$
+positions and all must be present on both axes.
+
+Enumerate $a,b$ within these bounds, including every allowed choice
+of no omission or one omission from each complementary set.
+Transposing the board exchanges the two omissions, so it suffices to
+enumerate unordered pairs, with a common sentinel denoting no omission.
+For each resulting frame, use the same vertex-cover recursion on
+\[
+   (H_a\times R')\cup(C'\times H_a)
+\]
+with budget $z$ per family. These are precisely the targets requiring
+majority diagonal coverage. Let $T,S$ be the required label sets at a
+leaf.
+
+The frame specifies the complete empty set $E$ separately on each axis.
+The possible board intervals $[j,j+n-1]$ on that axis have
+$\max E-n+1\le j\le\min E$. For each interval its complement of $E$
+contains either $n/2$ or $n/2-1$ occupied lines. In the first case each
+occurs once among the queen coordinates. In the second case enumerate
+every occupied line as the repeated line. Combine the two axes
+independently. This includes every possible pair of coordinate
+multisets, even when the same queen supplies repeats on both axes.
+
+For each such pair let $X_1,Y_1$ be the sums of the column and row
+coordinates and $X_2,Y_2$ their sums of squares. With diagonal occurrences
+counted with multiplicity over all queens,
+\begin{equation}\label{gap:moments}
+  \sum t=Y_1-X_1,\qquad \sum s=Y_1+X_1,\qquad
+  \sum t^2+\sum s^2=2(X_2+Y_2).
+\end{equation}
+Subtract one copy of $L_0$ in each minority family and one copy of every
+label in $T,S$ in the respective majority families. The residual counts
+are $z-|T|$ and $z-|S|$. The remaining labels are odd, may repeat and
+have absolute value at most $2(n-1-h)$. If more than two occurrences
+remain, the verifier tries each odd label in this range for one
+occurrence and subtracts its contributions. A single occurrence in a
+family is determined by its residual sum. For two remaining occurrences
+in the same family, with residual sum $p$ and square sum $q$, their
+squared difference is $2q-p^2$. An integer square root therefore gives
+both labels up to exchange, and the verifier checks their parity and
+range. This tests every possible completion of \eqref{gap:moments}.
+
+The integer enumeration in \file{code/frame/check_compact_even_frames.cpp}
+gives the following counts. A leaf is counted for its own frame and
+branch, before testing board intervals and moments.
+\[
+\begin{array}{r|rrr}
+ n & \text{frames up to transposition} & \text{majority leaves}
+     & \text{leaves admitting the moments}\\ \hline
+ 78 & 48{,}520 & 19{,}892 &0\\
+ 86 & 69{,}839 & 25{,}974 &0\\
+ 94 & 97{,}512 & 33{,}184 &0
+\end{array}
+\]
+Every hypothetical nonorthodox cover would reach a leaf admitting the
+moments. The last column completes the exclusion at all three orders.
+
+\subsection{Completion of the progression}\label{sec:completion}
+\begin{proof}[Proof of Proposition~\ref{thm:six} and Corollary~\ref{cor:finite}]
+Let $n\equiv6\pmod8$. For $n\ge96$, Satz~4.25 of Neuhaus
+\cite{Neuhaus} forces a half-size cover to be orthodox. At equality it is
+therefore monochromatic, and Theorem~\ref{thm:mono} leaves only $n=238$.
+For $n<96$ the three largest orders are excluded in Section~\ref{sec:gaps}.
+For clarity, the established values in the remaining range are
+\[
+\begin{array}{c|rrrrrrrrr}
+ n &6&14&22&30&38&46&54&62&70\\ \hline
+ \gamma(Q_n)&3&8&12&15&20&24&28&32&36 .
+\end{array}
+\]
+The placement at 30 was already recorded in \cite{OW,Neuhaus}. Weakley gives
+explicit coordinates and the small values in \cite[Proposition~21]{Weakley}. For 38 see the computation of Neuhaus \cite{Neuhaus} and the checked refutations of \cite{Hint}. For 46
+see \cite{Davies46}, for 54 and 62 see \cite{Chan}, and for 70 see
+\cite{Dubiel,Davies74}. This proves the asserted equivalence.
+
+It remains to characterize the covers at the three equality orders.
+The small-board enumeration reported in \cite[discussion preceding
+Conjecture~4]{Weakley} gives monochromaticity at 6. Section~\ref{sec:thirty}
+does so at 30, and Neuhaus gives it at 238. Since Weakley's Proposition~19
+permits independent monochromatic half-size covers only at 2 and 10,
+each of these three orders requires an attacking pair. The independent bound
+in Proposition~\ref{thm:six} follows also at the other orders from
+$i(Q_n)\ge\gamma(Q_n)$. The numerical values in the corollary were obtained in
+Sections~\ref{sec:construction} and~\ref{sec:gaps}.
+\end{proof}
+
+
+\input{half-bound/odd-body}
+\input{half-bound/quarters-body}
+\input{half-bound/multiples-of-eight}
+
+\begin{proof}[Completion of the proofs of Theorems~\ref{thm:weakley}
+and~\ref{thm:classification}]
+The four cases in the introduction exhaust the even orders. Each excludes a
+bichromatic half-size cover for $n>4$, proving Theorem~\ref{thm:weakley}.
+Theorem~\ref{thm:mono} gives the equality orders for these boards.
+A single queen dominates $Q_2$ and two suffice on $Q_4$.
+\end{proof}
+
+\paragraph{Acknowledgment.} OpenAI Codex assisted with the arguments, the
+search for placements, the verification programs and the preparation of
+the manuscript.
+
+\appendix
+\section{Coordinate certificates for both placements}\label{app:coordinates}
+
+Number the columns and rows from $0$ to $237$. In each table, the
+entry $r_i$ specifies the queen $(2i+1,r_i)$, for $0\le i<119$.
+Each line gives the initial index followed by 17 consecutive row
+coordinates. Each row-coordinate sequence is a permutation of
+$1,3,\ldots,237$.
+
+\noindent\begin{minipage}{\linewidth}\textbf{The 119-queen placement $D_{119}$.}
+\begin{center}
+\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}r|*{17}{r}@{}}
+$i$ & \multicolumn{17}{c}{$r_i,\ldots,r_{i+16}$} \\ \hline
+0 & 75 & 165 & 179 & 173 & 51 & 193 & 159 & 81 & 87 & 49 & 31 & 117 & 107 & 73 & 127 & 209 & 55 \\
+17 & 221 & 19 & 157 & 151 & 69 & 47 & 153 & 171 & 13 & 191 & 169 & 227 & 213 & 67 & 197 & 7 & 53 \\
+34 & 195 & 37 & 11 & 233 & 219 & 1 & 231 & 33 & 125 & 135 & 35 & 115 & 97 & 123 & 105 & 143 & 133 \\
+51 & 91 & 141 & 237 & 89 & 25 & 215 & 99 & 207 & 29 & 137 & 21 & 211 & 147 & 23 & 95 & 145 & 103 \\
+68 & 93 & 131 & 113 & 139 & 121 & 201 & 101 & 111 & 203 & 5 & 235 & 17 & 3 & 225 & 199 & 41 & 183 \\
+85 & 229 & 39 & 61 & 177 & 9 & 175 & 45 & 223 & 65 & 59 & 189 & 167 & 85 & 79 & 217 & 15 & 181 \\
+102 & 27 & 109 & 163 & 129 & 119 & 205 & 187 & 149 & 155 & 77 & 43 & 185 & 63 & 57 & 71 & 161 & 83 \\
+\end{tabular}
+\end{center}
+
+\end{minipage}\par\medskip
+\noindent\begin{minipage}{\linewidth}\textbf{The independent 120-queen placement $D_{120}$.}
+Add the corner queen $(0,0)$ to the 119 queens in this table.
+\begin{center}
+\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}r|*{17}{r}@{}}
+$i$ & \multicolumn{17}{c}{$r_i,\ldots,r_{i+16}$} \\ \hline
+0 & 151 & 57 & 163 & 81 & 187 & 165 & 95 & 77 & 191 & 121 & 203 & 113 & 29 & 105 & 71 & 97 & 23 \\
+17 & 201 & 67 & 41 & 79 & 189 & 169 & 65 & 27 & 17 & 175 & 61 & 107 & 13 & 3 & 193 & 227 & 237 \\
+34 & 55 & 205 & 199 & 185 & 7 & 217 & 157 & 123 & 179 & 229 & 195 & 5 & 129 & 103 & 145 & 111 & 219 \\
+51 & 147 & 85 & 139 & 223 & 83 & 89 & 213 & 101 & 69 & 137 & 25 & 149 & 155 & 15 & 99 & 153 & 91 \\
+68 & 19 & 127 & 93 & 135 & 109 & 233 & 43 & 9 & 59 & 115 & 131 & 21 & 231 & 53 & 39 & 33 & 183 \\
+85 & 1 & 11 & 45 & 235 & 225 & 207 & 177 & 63 & 221 & 211 & 173 & 119 & 49 & 159 & 197 & 171 & 37 \\
+102 & 215 & 141 & 167 & 133 & 209 & 125 & 35 & 117 & 47 & 161 & 143 & 73 & 51 & 31 & 75 & 181 & 87 \\
+\end{tabular}
+\end{center}
+
+\end{minipage}\par
+
+\section{Computational checks and certificate replay}\label{app:verification}
+\subsection{Placements, profiles and the finite cases}
+The repository revision cited in \cite{software} contains the two placements
+and the order-870 line weights in \file{data/frame}, and the verification
+programs in \file{code/frame}. Run the following commands from the root of
+that checkout. The first four
+Python checks use only the standard library, with assertions enabled.
+The fifth check uses a C++20 compiler with 128-bit integer support.
+{\small
+\begin{verbatim}
+python3 code/frame/check_q238_witness.py --neighbors
+python3 code/frame/check_even_monochromatic_orders.py
+python3 code/frame/check_neuhaus_mod6_gaps.py
+python3 code/frame/check_compact_minority.py
+c++ -std=c++20 -O3 code/frame/check_compact_even_frames.cpp -o /tmp/qframe
+/tmp/qframe
+\end{verbatim}
+}
+For the order-30 proofs, install the PySAT version pinned in
+\file{requirements.txt} and build the repository's CaDiCaL and DRAT-trim
+binaries with \file{scripts/get_tools.sh}. The proof checker verifies the
+refutation of each freshly generated formula \cite{DRAT}.
+{\small
+\begin{verbatim}
+python code/frame/check_q30_independent.py --bichromatic
+python code/frame/check_q30_independent.py
+\end{verbatim}
+}
+The script \file{code/frame/construct_q238.py}, with its default options
+or with \file{--independent}, can also construct placements using PySAT.
+For the upper bounds the only inputs needed are the two permutations in
+Appendix~\ref{app:coordinates}.
+
+\paragraph{Order 30.} We replayed both checks with four workers, PySAT 1.9.dev24 and
+CaDiCaL 3.1.0. The bichromatic proofs totalled $60\,509\,371$ bytes on
+macOS 27.2.1 (arm64, CPython 3.12.13, Apple Clang 21.0.0) and
+$60\,525\,866$ bytes on Ubuntu 24.04.5 (x86-64, CPython 3.12.3,
+GCC 13.3.0). The independent proofs totalled $38\,577\,417$ bytes on
+both. The script hashes each DIMACS formula with SHA-256, then hashes
+the concatenated 32-byte digests in census order. Both replays gave
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Bichromatic & \texttt{fd5bac46922cec09ae2990c5723ce579c11074ed0bd1e34c39975d85c45abd2e}\\
+Independent & \texttt{75d6ab9f2ed8e79701263e3cdc624d3a39ebcf88fdabcea61912c3d244169f26}
+\end{tabular}
+\end{center}
+
+
+\subsection{Symbolic identities in the all-order argument}
+The scripts below verify the coefficient identities by exact arithmetic.
+Run them from the repository root with Python and SymPy (version 1.14.0
+was used for the symbolic calculations). These scripts accompany the
+LaTeX sources of this paper. The scripts
+for residue counts which use only the standard library run with the same
+commands. In particular the determinant and polynomial factorizations
+in the final aligned frame can be checked with the last two commands.
+\begin{small}
+\begin{verbatim}
+python3 code/frame/check_odd_half_moments.py
+python3 code/frame/check_odd_half_quarters.py
+python3 code/frame/check_odd_half_symmetry.py
+python3 code/frame/check_wide_block_moments.py
+python3 code/frame/check_single_repeat_moments.py
+python3 code/frame/check_eight_balanced_residues.py
+python3 code/frame/check_eight_grid_means.py
+python3 code/frame/check_eight_grid_reflection.py
+python3 code/frame/check_eight_symmetric_rectangle.py
+python3 code/frame/check_even_square_one_repeat.py
+python3 code/frame/check_aligned_anti_reflection.py
+python3 code/frame/check_aligned_frame_hole.py
+\end{verbatim}
+\end{small}
+
+\paragraph{Finite cross-checks.}
+The radius model in the accompanying proof notes for $n=8h$ with $h$
+odd gives a separate check at orders $88,104,120$. The reduction uses
+uniform counts of empty rows and columns modulo four, then represents
+the symmetric empty axes by paired radii. For each choice of the two
+spans, a Boolean variable selects each eligible radius index. The formula
+enforces the residue counts, distinct projections, diagonal coverage of
+each pair of empty coordinates, and the sum-of-squares identity for the
+board. The $276$, $378$ and $496$ resulting formulas, respectively, are
+unsatisfiable and all $1\,150$ DRAT proofs verify. These checks are
+additional to the all-order argument in Section~\ref{sec:all-eight}.
+The radius derivation is in \file{paper/bichromatic-odd-eighth-orders.md}.
+With PySAT and the two solvers installed, run
+\begin{verbatim}
+python code/frame/check_odd_eighth_frames.py
+\end{verbatim}
+
+\input{half-bound/odd-appendices}
+\input{half-bound/quarters-appendices}
+\input{half-bound/eight-appendices}
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{Chan}
+E.~Chan, \emph{Color-split frame reductions for queen domination on even
+boards of sizes 50 through 64}, Hexagon preprint (2026).
+\href{https://hexagonmath.org/2611.01169v1}{2611.01169v1}.
+\bibitem{Davies46}
+J.~Davies, \emph{$\gamma(Q_{35})=19$ and certified queen domination
+numbers up to $n=46$}, Hexagon preprint (2026).
+\href{https://hexagonmath.org/2611.00830v1}{2611.00830v1}.
+\bibitem{Davies74}
+J.~Davies, \emph{Certified queen domination numbers up to $n=74$},
+Hexagon preprint (2026).
+\href{https://hexagonmath.org/2612.00146v2}{2612.00146v2}.
+\bibitem{software}
+J.~Davies, \emph{Queen domination}, software and computational certificates.
+\href{https://github.com/jasondavies/queen-domination/tree/ad8abdff144119ae3b91393df19d51ca3860fbed}{Repository revision \texttt{ad8abdff1441}}.
+\bibitem{Dubiel}
+S.~Dubiel, Reproducibility artifacts for queen domination at order 70, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24707719}{doi:10.5281/zenodo.24707719}.
+\bibitem{FW}
+D.~Finozhenok and W.~D.~Weakley, An improved lower bound for domination
+numbers of the queen's graph, \emph{Australas. J. Combin.} \textbf{37}
+(2007), 295--300.
+\href{https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p295.pdf}{Journal PDF}.
+\bibitem{Hint}
+\emph{Hint and Conquer: New Queen Domination Numbers by SAT Solving},
+preprint (2026).
+\href{https://github.com/TahaRostami/Gamma/blob/hint-and-conquer/doc.pdf}{Manuscript}.
+\bibitem{Howe}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer, \emph{The domination
+number of the $48\times48$ queen's graph}, Hexagon preprint (2026).
+\href{https://hexagonmath.org/2611.00974v1}{2611.00974v1}.
+\bibitem{Kong}
+Y.~Kong, \emph{Orthodox queen domination: finite constructions and an
+asymptotic density gap}, preprint (2026).
+\href{https://arxiv.org/abs/2609.01513v2}{arXiv:2609.01513v2}.
+\bibitem{Korsky}
+S.~Korsky, \emph{A $(1/2+c)n$ lower bound for queen domination},
+Hexagon preprint (2026).
+\href{https://hexagonmath.org/2612.00069v1}{2612.00069v1}.
+\bibitem{Neuhaus}
+S.~Neuhaus, \emph{Eigenschaften kleinster dominierender Mengen und
+Dominanzzahlen von Damengraphen}, doctoral thesis, Universit\"at zu
+K\"oln (2009). \url{https://kups.ub.uni-koeln.de/2916/}.
+\bibitem{OW}
+P.~R.~J.~\"Osterg{\aa}rd and W.~D.~Weakley, Values of domination numbers
+of the queen's graph, \emph{Electron. J. Combin.} \textbf{8} (2001), R29.
+\href{https://doi.org/10.37236/1573}{doi:10.37236/1573}.
+\bibitem{Weakley}
+W.~D.~Weakley, Queen domination of even square boards,
+\emph{Electron. J. Combin.} \textbf{29}(2) (2022), Paper P2.50.
+\href{https://doi.org/10.37236/10617}{doi:10.37236/10617}.
+\bibitem{DRAT}
+N.~Wetzler, M.~J.~H.~Heule and W.~A.~Hunt, Jr., DRAT-trim: efficient
+checking and trimming using expressive clausal proofs, in \emph{Theory
+and Applications of Satisfiability Testing---SAT 2014}, LNCS 8561,
+Springer (2014), 422--429.
+\href{https://doi.org/10.1007/978-3-319-09284-3_31}{doi:10.1007/978-3-319-09284-3\_31}.
+\end{thebibliography}
+\end{document}
