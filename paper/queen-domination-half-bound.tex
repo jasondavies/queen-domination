@@ -41,8 +41,8 @@ board occupies a single square colour. The proof uses interpolation on the
 empty rows and columns to constrain the two diagonal families of a
 hypothetical bichromatic placement. For monochromatic placements, a
 finite analysis of Weakley's diagonal profiles completes the classification.
-We exhibit a dominating set of 119 queens on the board of order 238
-and an independent dominating set of 120 queens on the same board.
+On the board of order 238 we give a dominating set of size 119 and an independent dominating set of size 120.
+We obtain the domination number at every even order through 134.
 \end{abstract}
 
 \section{Introduction}\label{sec:overview}
@@ -101,15 +101,15 @@ the nine orders in Theorem~\ref{thm:classification}.
 \end{theorem}
 
 \paragraph{Numerical consequences.}
-Write $i(Q_n)$ for the minimum size of a dominating set of pairwise
-nonattacking queens. Weakley classified independent monochromatic
-half-size covers and gave independent upper bounds through order
-120~\cite[Propositions~19 and~21]{Weakley}. Consequently for even
-$n\le120$ the ordinary domination number is $n/2+1$ outside the list
-of Theorem~\ref{thm:classification}, and the independent domination
-number is $n/2+1$ except at $2,10$, where it is $n/2$. At order four one uses $i(Q_4)=3$. For instance, $\gamma(Q_{80})=i(Q_{80})=41$.
-Weakley's ordinary upper bounds at $122,126,132$ likewise give the
-respective values $62,64,67$.
+At every even order through 134 outside the list in Theorem~\ref{thm:classification},
+we obtain $\gamma(Q_n)=n/2+1$. In particular, placements of 63 and 65 queens
+attain the bound at orders 124 and 128. Section~\ref{sec:sequence} gives the
+constructions and determines 23 of the 33 even terms from 134 through 198.
+Write $i(Q_n)$ for the minimum size of a dominating set of pairwise nonattacking queens.
+By Theorem~\ref{thm:weakley} and Weakley's classification of independent
+monochromatic covers, $i(Q_n)=n/2$ at exactly two even orders, 2 and 10
+(at order four, $i(Q_4)=3$). His upper bounds give $i(Q_n)=n/2+1$ at
+every other even order through 120~\cite[Propositions~19 and~21]{Weakley}.
 
 \begin{corollary}\label{cor:finite}
 The ordinary domination numbers at orders $237,238,239$ are $119,119,120$,
@@ -812,12 +812,14 @@ Theorem~\ref{thm:mono} gives the equality orders for these boards.
 A single queen dominates $Q_2$ and two suffice on $Q_4$.
 \end{proof}
 
+\input{half-bound/sequence-consequences}
+
 \paragraph{Acknowledgment.} OpenAI Codex assisted with the arguments, the
 search for placements, the verification programs and the preparation of
 the manuscript.
 
 \appendix
-\section{Coordinate certificates for both placements}\label{app:coordinates}
+\section{Coordinate certificates for the two placements at order 238}\label{app:coordinates}
 
 Number the columns and rows from $0$ to $237$. In each table, the
 entry $r_i$ specifies the queen $(2i+1,r_i)$, for $0\le i<119$.
@@ -861,10 +863,9 @@ $i$ & \multicolumn{17}{c}{$r_i,\ldots,r_{i+16}$} \\ \hline
 
 \section{Computational checks and certificate replay}\label{app:verification}
 \subsection{Placements, profiles and the finite cases}
-The repository revision cited in \cite{software} contains the two placements
-and the order-870 line weights in \file{data/frame}, and the verification
-programs in \file{code/frame}. Run the following commands from the root of
-that checkout. The first four
+The coordinate files for orders 124, 128 and 238 and the order-870 line
+weights are in \file{data/frame} of the repository~\cite{software}.
+Run the following commands from the repository root. The first four
 Python checks use only the standard library, with assertions enabled.
 The fifth check uses a C++20 compiler with 128-bit integer support.
 {\small
@@ -889,8 +890,21 @@ python code/frame/check_q30_independent.py
 }
 The script \file{code/frame/construct_q238.py}, with its default options
 or with \file{--independent}, can also construct placements using PySAT.
-For the upper bounds the only inputs needed are the two permutations in
+For the upper bounds at order 238 the only inputs needed are the two permutations in
 Appendix~\ref{app:coordinates}.
+
+\paragraph{Sequence witnesses.}
+From the checkout accompanying this paper, run
+\begin{verbatim}
+python3 code/frame/check_even_sequence_witnesses.py
+\end{verbatim}
+This checks the placements at orders 124, 128 and 240.
+To replay the nine independent constructions in
+Table~\ref{tab:sequence-independent}, supply
+\file{--neuhaus-dir} with the
+\href{https://github.com/stefanneuhaus/queens-domination-solutions/tree/d0773ff20979af17d78cc2180bf219f96196f278/phd_thesis_appendix}{directory of Neuhaus's coordinate files}
+and \file{--kong-json} with
+\href{https://github.com/YixiangKong/q221-queen-domination/blob/db39360417574c8ff1b3dc39952a7740a35b408f/data/q221_111_queens.json}{Kong's 111-queen coordinate file}.
 
 \paragraph{Order 30.} We replayed both checks with four workers, PySAT 1.9.dev24 and
 CaDiCaL 3.1.0. The bichromatic proofs totalled $60\,509\,371$ bytes on
@@ -967,10 +981,10 @@ Hexagon preprint (2026).
 \href{https://hexagonmath.org/2612.00146v2}{2612.00146v2}.
 \bibitem{software}
 J.~Davies, \emph{Queen domination}, software and computational certificates.
-\href{https://github.com/jasondavies/queen-domination/tree/ad8abdff144119ae3b91393df19d51ca3860fbed}{Repository revision \texttt{ad8abdff1441}}.
+\href{https://github.com/jasondavies/queen-domination/tree/53b65d3217ed4cc158acd8d90949aeddfd8db219}{Certificate revision \texttt{53b65d3217ed}}.
 \bibitem{Dubiel}
-S.~Dubiel, Reproducibility artifacts for queen domination at order 70, Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.24707719}{doi:10.5281/zenodo.24707719}.
+S.~Dubiel, Reproducibility artifacts for queen domination at order 70,
+\href{https://doi.org/10.5281/zenodo.24707719}{Zenodo record 24707719} (2026).
 \bibitem{FW}
 D.~Finozhenok and W.~D.~Weakley, An improved lower bound for domination
 numbers of the queen's graph, \emph{Australas. J. Combin.} \textbf{37}

@@ -1,20 +1,32 @@
-# Queen domination numbers up to n = 74
+# Queen domination on square boards
 
-Computer-assisted, DRAT-certified proofs determining the domination and independent domination numbers of the queen's graph $Q_n$, which together with prior and concurrent work settle $\gamma(Q_n)$ for every board through **$n = 74$** (leaving **$n = 75$** as the smallest open board):
+The domination number $\gamma(Q_n)$ is the fewest queens that cover an $n\times n$ board. The independent domination number $i(Q_n)$ additionally requires the queens to be pairwise nonattacking. Together with earlier work, the results here determine $\gamma(Q_n)$ for every order through **74** and every even order through **134**. [OEIS A075458](https://oeis.org/A075458)
+
+## Queen domination at the half-board bound
+
+The manuscript proves Weakley's Conjecture 4. For every even $n>4$, any dominating set of $n/2$ queens lies on a single square colour. Among all positive even orders, the half-board bound is attained exactly at
+
+$$n\in\{2,4,6,10,12,18,30,130,238\}.$$
+
+Together with the odd-board theorem of Finozhenok and Weakley, this makes 238 the largest board of either parity that can be dominated with at most half its order in queens. [Paper](paper/queen-domination-half-bound.pdf) · [LaTeX](paper/queen-domination-half-bound.tex) · [Proof notes](paper/weakley-conjecture-4.md)
+
+- **Even orders through 134.** Outside the displayed list, $\gamma(Q_n)=n/2+1$ throughout this range. Placements adapted from Neuhaus and from Östergård and Weakley give $\gamma(Q_{124})=63$ and $\gamma(Q_{128})=65$. For even $n\le120$, $i(Q_n)=n/2+1$ except at 2 and 10, where $i(Q_n)=n/2$. [124-board coordinates](data/frame/q124_63.json) · [128-board coordinates](data/frame/q128_65.json)
+- **Orders 134 to 198.** The paper gives $\gamma(Q_n)=n/2+1$ at $134,138,\ldots,198$ in steps of four and at $140,144,160,164,176,184$. These are 23 of the 33 even orders in the interval. At the other ten the bounds differ by one, starting with $\gamma(Q_{136})\in\{69,70\}$. Neuhaus had already established the values at $134,142,\ldots,198$ in steps of eight. [Sequence deductions](paper/weakley-conjecture-4.md#consequences-for-the-domination-sequence) · [Neuhaus, Appendix C](https://kups.ub.uni-koeln.de/2916/1/diss__stefan_neuhaus.pdf#page=135)
+- **Larger boards.** Neuhaus obtained $\gamma(Q_{214})=108$ and $\gamma(Q_{222})=112$. Adaptations of Kong's placement give $\gamma(Q_{220})=i(Q_{220})=111$ and $i(Q_{222})=112$. At orders $237,238,239,240$ the ordinary values are $119,119,120,121$, respectively, and $i(Q_{238})=120$. [119-queen placement on $Q_{238}$](data/frame/q238_119.json) · [Independent 120-queen placement](data/frame/q238_independent_120.json)
+
+## Certified results through order 74
+
+The three earlier papers give DRAT-certified lower bounds and matching placements on the following boards.
 
 - **$\gamma(Q_{35}) = i(Q_{35}) = 19$** and certified values through $n = 46$ ([first paper](paper/queen-domination.pdf) · [LaTeX](paper/queen-domination.tex) · [Hexagon](https://hexagonmath.org/2611.00830v1) · [OEIS A075458](https://oeis.org/A075458))
 - **$\gamma(Q_{47}) = i(Q_{47}) = 25$** ([second paper](paper/q47-domination.pdf) · [LaTeX](paper/q47-domination.tex) · [Hexagon](https://hexagonmath.org/2611.01246v1))
 - **$\gamma(Q_{51}) = i(Q_{51}) = 27$**, **$\gamma(Q_{59}) = i(Q_{59}) = 31$**, **$\gamma(Q_{63}) = i(Q_{63}) = 33$**, **$\gamma(Q_{67}) = i(Q_{67}) = 35$**, and **$\gamma(Q_{74}) = i(Q_{74}) = 38$**, plus independent proofs of $\gamma(Q_{66}) = 34$, $\gamma(Q_{68}) = 35$, $\gamma(Q_{70}) = 36$ and $\gamma(Q_{72}) = 37$ (first established by S. Dubiel) with $i(Q_{66}) = 34$, $i(Q_{70}) = 36$, $i(Q_{72}) = 37$ ([third paper](paper/q74-domination.pdf) · [LaTeX](paper/q74-domination.tex) · [Hexagon](https://hexagonmath.org/2612.00146v2))
 
-Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions including $\gamma(Q_{71}) = 36$ ([dissertation](https://kups.ub.uni-koeln.de/2916/)), E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), and S. Dubiel's $Q_{66}$, $Q_{68}$, $Q_{70}$ and $Q_{72}$ ([Zenodo](https://doi.org/10.5281/zenodo.24689170), [2](https://doi.org/10.5281/zenodo.24707692), [3](https://doi.org/10.5281/zenodo.24707719), [4](https://doi.org/10.5281/zenodo.24715301)), this determines $\gamma(Q_n)$ for every **$n \le 74$**.
-
-**Queen domination at the half-board bound.** The combined manuscript proves Weakley's conjecture that every dominating set of $n/2$ queens on an even board of order $n>4$ is monochromatic. Among all positive even orders, $\gamma(Q_n)=n/2$ holds exactly at $2,4,6,10,12,18,30,130,238$. The two constructions on $Q_{238}$ give $\gamma(Q_{238})=119$ and $i(Q_{238})=120$. [Paper](paper/queen-domination-half-bound.pdf) · [LaTeX](paper/queen-domination-half-bound.tex) · [Proof notes](paper/weakley-conjecture-4.md) · [Even sequence values through 134 and beyond](paper/weakley-conjecture-4.md#consequences-for-the-domination-sequence)
-
-Build the combined paper from the repository root with `latexmk -cd -pdf paper/queen-domination-half-bound.tex`. Its proof sections are in [paper/half-bound](paper/half-bound).
+Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions including $\gamma(Q_{71}) = 36$ ([dissertation](https://kups.ub.uni-koeln.de/2916/)), E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), and S. Dubiel's $Q_{66}$, $Q_{68}$, $Q_{70}$ and $Q_{72}$ ([Zenodo](https://doi.org/10.5281/zenodo.24689170), [2](https://doi.org/10.5281/zenodo.24707692), [3](https://doi.org/10.5281/zenodo.24707719), [4](https://doi.org/10.5281/zenodo.24715301)), this determines $\gamma(Q_n)$ for every **$n \le 74$**. The first odd order left open by these results is 75.
 
 ![Independent dominating sets for Q67 (35 queens) and Q74 (38 queens)](paper/q67_q74_witnesses.svg)
 
-## Summary of certified results
+### SAT certificates and witnesses
 
 | Board | Result | Upper-bound witness | Canonical roots | Arith. excluded | SAT leaves | Selected CPU | Portable release |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -28,11 +40,24 @@ Build the combined paper from the repository root with `latexmk -cd -pdf paper/q
 | **$Q_{59}$** | $\gamma = i = 31$ | [31-set](data/frame/q59_independent_31.json) (sym. indep.) | 178,255 | 17,104 | 198,678 | 178.81 h | [q59_release](data/frame/q59_release/README.md) (13.8 MB) |
 | **$Q_{51}$** | $\gamma = i = 27$ | [27-set](data/frame/q51_independent_27.json) (sym. indep.) | 107,902 | 0 | 135,652 | 130.80 h | [q51_release](data/frame/q51_release/README.md) (9.8 MB) |
 | **$Q_{47}$** | $\gamma = i = 25$ | [25-set](data/frame/q47_independent_25.json) · [24+1](data/frame/q47_24_one_hole.json) | 91,017 | 199 | 128,145 | ~280 h | [q47_release](data/frame/q47_release/README.md) (+ 3,203 core) |
-| **$Q_{40}\text{–}Q_{46}$** | $\gamma = \frac{n}{2} + 1$ | [q40](data/frame/q40_21.json)–[q46](data/frame/q46_24.json) | 24,871–40,728 | 0 | 1 per root | — | `scripts/verify.py` |
+| **$Q_{40}, Q_{42}, Q_{44}, Q_{46}$** | $\gamma = \frac{n}{2} + 1$ | [q40](data/frame/q40_21.json)–[q46](data/frame/q46_24.json) | 24,871–40,728 | 0 | 1 per root | — | `scripts/verify.py` |
 | **$Q_{35}$** | $\gamma = i = 19$ | [q35_19](data/frame/q35_19.json) · OW 19-set | 128,941 | 0 | 130,111 | 80.7 h | `scripts/verify.py` + `lean/` |
-| **$Q_{26}\text{–}Q_{36}$** (even) | $\gamma = \frac{n}{2} + 1$ | [check_upper.py](code/check_upper.py) · `data/frame/` | — | — | DRAT + 2-stage | — | `scripts/verify.py` (confirmations) |
+| **$Q_{26}, Q_{28}, Q_{32}, Q_{34}, Q_{36}$** | $\gamma = \frac{n}{2} + 1$ | [check_upper.py](code/check_upper.py) · `data/frame/` | — | — | DRAT + 2-stage | — | `scripts/verify.py` (confirmations) |
 
-## Quick start: verify from a clean checkout
+## Reproducing the results
+
+### Half-board manuscript and coordinate checks
+
+From the repository root, check the placements at orders 124, 128 and 240 with Python and build the manuscript with TeX Live and `latexmk`.
+
+```sh
+python3 code/frame/check_even_sequence_witnesses.py
+latexmk -cd -pdf paper/queen-domination-half-bound.tex
+```
+
+The verifier's `--help` lists the options for checking adaptations of external coordinate files. Appendix B of the manuscript gives the commands for the symbolic identities, finite exclusions and certificate replays.
+
+### Dependencies for the earlier SAT certificates
 
 Requires Python 3.11+ (3.12 for `scripts/verify.py`), `zstd`, and a C/C++ toolchain (`latexmk` / TeX Live is additionally required by `scripts/verify.py`'s default first-paper PDF check, and Lean 4 `v4.35.0` for `lean/`). From the repository root, install dependencies and build the pinned CaDiCaL (rel-3.1.0) and `drat-trim` (`2e3b2dc`) binaries:
 
@@ -153,7 +178,7 @@ Running [lean/check_q74.sh](lean/check_q74.sh) builds all 16 modules cleanly fro
 
 ### Top-level layout
 
-- `paper/`: Manuscripts and LaTeX sources (`queen-domination.{pdf,tex}`, `q47-domination.{pdf,tex}`, `q74-domination.{pdf,tex}`).
+- `paper/` contains the four manuscripts and their LaTeX sources. [paper/half-bound](paper/half-bound) contains the proof sections and appendices included by the half-board manuscript.
 - `code/frame/`: Frame-method enumerators, SAT encoders, batch/Modal drivers, closeout auditors, soundness tests, release builders, and standalone replay verifiers (`replay_q{47,51,59,63,66,67,68,70,72,74}_archive.py`). Original $Q_{35}$ `enc.py`/`geom.py` match [revision bc37cb0](https://github.com/jasondavies/queen-domination/tree/bc37cb0a1c0d1f70ba93fe1c6c7eb04d6773e25e/code/frame) and [SHA256SUMS_code_n35run.txt](data/frame/SHA256SUMS_code_n35run.txt); `PROOFS.md` holds the frame proof notes.
 - `code/xcheck35/`: Independent Kissat cross-check for $Q_{35}$.
 - `code/`: Two-stage line-relaxation C/Python pipeline for $Q_{26}/Q_{28}$ (`stage1.c`, `stage1_v.c`, `place.c`, `sat_place.py`, `refcheck.py`, `cert_stage1.py`, `certify_all.py`, `check_upper.py`), plus Modal drivers (`modal_q{47,51,59,63,67}_frame.py`).
@@ -178,6 +203,7 @@ Running [lean/check_q74.sh](lean/check_q74.sh) builds all 16 modules cleanly fro
 
 Author: Jason Davies.
 
+- **Half-board manuscript.** OpenAI Codex assisted with the arguments, placement searches, verification programs and manuscript preparation under the author’s direction.
 - **Q₃₅ paper:** AI systems produced the mathematics, code, Lean formalisation, and manuscript (Claude Opus 5.5, via Claude Code, under the author's direction). The frame/deficit case split was first proposed in an earlier uncertified attempt by Claude Fable 5.2 (Claude for web), then re-derived, proved, and reimplemented here. An independent AI referee wrote the SAT-based checks and stage-1 certificate; ChatGPT Pro performed the external code review noted above. The initial AI literature search missed *Hint and Conquer* and Neuhaus, causing an early version to present $Q_{26}$ and $Q_{28}$ as new; this was corrected.
 - **Q₄₇ and Q₅₁–Q₇₄ papers:** AI systems assisted in drafting, designing and implementing the arithmetic/moment reductions, SAT encoders, verification software, and computational audits under the author's direction (see the implementation paragraphs of [paper/q47-domination.pdf](paper/q47-domination.pdf) and [paper/q74-domination.pdf](paper/q74-domination.pdf)).
 
