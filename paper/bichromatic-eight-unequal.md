@@ -4,7 +4,7 @@
 
 ## A rectangle with two more columns than rows
 
-Let $m\ge3$, $g=2m$, and let $X=-X,R,L$ be coordinate sets of sizes $g+2,g,g$, respectively, on an integer grid. Assume that $L$ serves as both the difference and sum labels covering $X\times R$. Write $A>a$ for the two largest positive elements of $X$. Translate the smallest row to zero and write $W=\max R$. The [wide-frame span lemma](bichromatic-wide-frames.md) gives $W\le A+a$. If $W<A+a$, the rows and labels are centrally symmetric about $W/2$. We describe $W=A+a$.
+Let $m\ge3$ be an integer and put $g=2m$. Let $X=-X,R$ be real coordinate sets of sizes $g+2,g$, and let $L$ be a set of $g$ real labels serving as both difference and sum labels on $X\times R$. Write $A>a$ for the two largest positive elements of $X$. Translate the rows and labels together so that $\min R=0$, and write $W=\max R$. The [wide-frame span lemma](bichromatic-wide-frames.md) gives $W\le A+a$. If $W<A+a$, the rows and labels are centrally symmetric about $W/2$. We describe $W=A+a$.
 
 Write $C=A-a$, $D=A+a$. The vertical span is smaller than $2A$, so the two extreme columns use every diagonal exactly once. The $4g$ boundary targets use every diagonal twice. In particular each diagonal also hits an open horizontal side. The extreme columns place every label in $[-A,a]\cup[A,D+A]$. The corner labels $a,A$ are forced because the alternative diagonals are tangent. For each interior column radius $p<a$, the bottom side needs one of $p,-p$, and the top needs one of $D+p,D-p$. All these hits are distinct. Thus there are two signed choices $U,V$ of the same $m-1$ inner radii, with
 $$

@@ -34,11 +34,11 @@ Indeed a cell using the same $q$ on both axes has difference of parity $\delta$ 
 
 Write $U_j=\sum r^j$, $V_j=\sum\epsilon r^j$. We have $U_0=2h$, $V_0=2$, $U_1=2z$, $V_1=2hz$. The selected axis sums are $2hz+2c,2hz-2c$, so $hz\ne\pm c$ by hypothesis. Apply the [square-grid interpolation equations](bichromatic-centred-even-square.md) to the local grid of side $2h$ and the full grid of side $4h$. At weight $w$ use offsets $1-w,\ldots,-1$ in this order, first on the local grid, then on the full grid. The [exact checker](../code/frame/check_eight_symmetric_rectangle.py) uses the binomial theorem on the displayed sets to generate all power sums. At weight two eliminate $V_2$; at weight three eliminate $V_3,U_2$; at weight four eliminate $V_4,U_4,U_3$; at weight five eliminate $V_5$. In each step use the first equation with a nonzero linear coefficient. The only geometric factors in the pivots are $c,d$, both positive.
 
-Two of the three unused weight-five equations, after cancelling their leading power of $z$ in the normalization $c=1$, give
+In units with $c=1$, the numerator polynomials of two unused weight-five equations have the same leading term in $z$, which cancels on subtraction. Their difference factors into a nonzero factor depending only on $h$, the factors $d$ and $(hz)^2-1$, and a quadratic in $z$. Here $d>0$ and $hz\ne\pm1$ in these units. Thus the quadratic vanishes. Restoring $c$ gives
 $$
  (3h-2)(d^2-4c^2)+2dz=h(6h-1)(2h+1)z^2.                         \tag{1}
 $$
-The two numerator polynomials have the same leading coefficient. Their difference factors with geometric factors $d/c$ and $(hz/c)^2-1$, both nonzero, giving (1). If $z=0$, (1) gives $d=2c$ and hence $A=3B$. This violates $B\ge2h-1/2$ and $A\le4h-1/2$. Assume $z\ne0$.
+If $z=0$, (1) gives $d=2c$ and hence $A=3B$. This violates $B\ge2h-1/2$ and $A\le4h-1/2$. Assume $z\ne0$.
 
 There is a second constraint from the board itself. Each occupied row and column contains precisely one queen. Summing $(y-x)^2+(y+x)^2=2(x^2+y^2)$ over those queens gives
 $$
