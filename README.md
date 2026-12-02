@@ -46,16 +46,26 @@ Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/
 
 ## Reproducing the results
 
-### Half-board manuscript and coordinate checks
+### Half-board manuscript
 
-From the repository root, check the placements at orders 124, 128 and 240 with Python and build the manuscript with TeX Live and `latexmk`.
+From the repository root, use Python 3.11 or later and a C++20 compiler. The default replay checks the repository placements, finite enumerations, interpolation identities and symbolic calculations. [Verification driver](scripts/verify_half_bound.py) · [Pinned Python requirements](requirements-half-bound.txt)
 
 ```sh
-python3 code/frame/check_even_sequence_witnesses.py
-latexmk -cd -pdf paper/queen-domination-half-bound.tex
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-half-bound.txt
+.venv/bin/python scripts/verify_half_bound.py
 ```
 
-The verifier's `--help` lists the options for checking adaptations of external coordinate files. Appendix B of the manuscript gives the commands for the symbolic identities, finite exclusions and certificate replays.
+To regenerate the 527 order-30 and 1,150 supplementary radius-model SAT proofs and check each with DRAT-trim, run
+
+```sh
+sh scripts/get_tools.sh
+.venv/bin/python scripts/verify_half_bound.py --sat --manifest verification/half-bound-sat.json
+```
+
+Each run writes a JSON manifest with the Git revision, environment, checks run or skipped, and finite counts. A SAT replay also records the five aggregate formula digests and proof-byte totals. Pass `--neuhaus-dir` and `--kong-json` to replay the nine independent constructions from the published coordinates. [Neuhaus's coordinate directory](https://github.com/stefanneuhaus/queens-domination-solutions/tree/d0773ff20979af17d78cc2180bf219f96196f278/phd_thesis_appendix) · [Kong's coordinate file](https://github.com/YixiangKong/q221-queen-domination/blob/db39360417574c8ff1b3dc39952a7740a35b408f/data/q221_111_queens.json)
+
+The universal conclusion follows from the geometric and inductive arguments in the paper. Appendix B identifies what each computation checks and lists the individual replay commands. To build the PDF with TeX Live, run `latexmk -cd -pdf paper/queen-domination-half-bound.tex`. [Manuscript source](paper/queen-domination-half-bound.tex)
 
 ### Dependencies for the earlier SAT certificates
 

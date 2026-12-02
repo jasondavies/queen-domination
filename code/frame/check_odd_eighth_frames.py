@@ -9,10 +9,6 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from pysat.card import CardEnc, EncType
-from pysat.formula import CNF, IDPool
-
-
 TOOLS = Path(__file__).resolve().parents[2] / 'tools'
 
 
@@ -48,6 +44,9 @@ def require_weight(cnf, pool, weights, target):
 
 def formula(n, a, b):
     """a,b are the odd doubled column and row radii, with a >= b."""
+    from pysat.card import CardEnc, EncType
+    from pysat.formula import CNF, IDPool
+
     m, h = n//4, n//8
     gap, end = (a-b)//2, (a+b)//2
     indices = range(gap, end)
@@ -114,7 +113,7 @@ def replay(case):
         checked = subprocess.run([TOOLS/'drat-trim', cnf, proof, '-w'], capture_output=True)
         if checked.returncode not in (0, 1) or b's VERIFIED' not in checked.stdout.splitlines():
             raise ValueError(f'DRAT verification failed at {case}')
-    return digest
+        return digest, proof.stat().st_size
 
 
 def residue_gaps(h, equal):
@@ -174,9 +173,14 @@ def main():
             parser.error('expected an order of 8 modulo 16, at least 40')
         radii = range(n//2-1, n, 2)
         cases = [(n, a, b) for a in radii for b in radii if b <= a]
+        digest = sha256()
+        total_proof_bytes = 0
         with ProcessPoolExecutor(args.workers) as executor:
-            digest = sha256(b''.join(executor.map(replay, cases))).hexdigest()
-        print(f'Q{n}: {len(cases)} proofs DRAT verified; aggregate CNF SHA-256 {digest}', flush=True)
+            for cnf_digest, proof_bytes in executor.map(replay, cases):
+                digest.update(cnf_digest)
+                total_proof_bytes += proof_bytes
+        print(f'Q{n}: {len(cases)} proofs DRAT verified; aggregate CNF SHA-256 {digest.hexdigest()}; '
+              f'{total_proof_bytes} proof bytes.', flush=True)
 
 
 if __name__ == '__main__':

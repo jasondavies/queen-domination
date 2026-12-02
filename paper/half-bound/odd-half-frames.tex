@@ -84,6 +84,37 @@ This gives the two identities. The symbolic checker (\file{code/frame/check_odd_
 
 \subsection{The shared mean and the edge of the board}\label{hb:odd-half-frames:the-shared-mean-and-the-edge-of-the-board}
 
+\begin{gridlemma}[Augmented column reflection]\label{lem:augmented-column-reflection}
+Let $m\ge4$ be even. Let $H,Y\subset\mathbb R$ be sets of sizes
+$m+1,m$, respectively, and let $D,S$ be real multisets of size $m$.
+Suppose every $(x,y)\in H\times Y$ has $y-x\in D$ or $y+x\in S$.
+Write $p_j(B)=\sum_{b\in B} b^j$, counting multiplicities, and put
+$h=p_1(H)$. If $p_3(H)=h^3$ and $p_j(D)=p_j(S)$ for $1\le j\le3$,
+then $D=S$ and $Z=-Z$ as multisets, where
+$Z=H\mathbin{\dot\cup}\{-h\}$.
+\end{gridlemma}
+
+\begin{proof}
+The augmentation gives $p_1(Z)=p_3(Z)=0$. Let $F,G$ be the monic
+polynomials with roots $D,S$, respectively. For every $y\in Y$ the polynomial
+\[
+ (x^2-h^2)F(y-x)G(y+x)
+\]
+is divisible by $\prod_{z\in Z}(x-z)$ in $x$. Coverage gives one factor
+for each member of $H$, and $x+h$ gives the additional factor even when
+$-h\in H$.
+
+We adapt the proof of Lemma~\ref{lem:quarter-wide} to this extra factor. For $4\le r\le m$ apply $L_ZL_Y$ to the displayed polynomial multiplied by $x^{p-2}y^{r-p}$ for each even $p$ with $2\le p\le r$. Compare with the reflected input $-Z,Y,G,F$. Inductively the inputs have equal moments below order $r$. The summand from $-h^2$ has weight $r-2$ and cancels identically. Thus writing $j=m+1-p$, $c_j=[z^j](1-z^2)^m$ and $f_j=[z^j](1-z)^{m-r}(1+z)^m$, the remaining equation is
+\[
+{\bf 1}_{r\text{ odd}}\,c_{j+r}p_r(Z)-f_j\big(p_r(D)-p_r(S)\big)=0 .
+\]
+The derivation via power sums remains valid for multiset $Z$, using the leading coefficient of the remainder modulo its monic polynomial.
+
+For even $r$, the indices $m-3,m-1$ are available. The two $f$ coefficients cannot both vanish by the three-term recurrence, so the two label moments agree. For $r=5\le m$, with $T=m/2$, the determinant $f_{m-1}c_{m+2}-f_{m-3}c_{m+4}$ divided by $\binom m{m/2}^2$ is
+\[-\frac{5T^2(2T+1)}{4(T+1)(T+2)(2T-3)(2T-1)}\ne0.\]
+For odd $r\ge7$, at least three successive odd indices are available. The two-step recurrence calculation in Lemma~\ref{lem:quarter-wide}, at the middle of three such indices, shows $f_j$ and $c_{j+r}$ are linearly independent there. Thus the new odd moment of $Z$ vanishes and the label moments agree. The hypotheses give the initial moments through degree three. Newton's identities yield $F=G$. At $r=m+1$ choose $p=2$, so $j+r=2m$. The labels already agree and $c_{2m}\ne0$, giving $p_{m+1}(Z)=0$. All odd moments through its penultimate degree vanish, so $Z=-Z$.
+\end{proof}
+
 Suppose $|h_x|\ne|h_y|$, and transpose to put the shared mean on the column axis, so $a_x=0$. There is exactly one such axis. Its common mean, in the board coordinates $0,\ldots,2k-1$, is one of $k-1,k$. The high empty columns together with one additional coordinate outside the board are symmetric about this mean. The low empty columns are already symmetric. When high empty coordinates are even, the common mean is $k$, column zero is high and empty, and the additional coordinate is $2k$.
 
 \textbf{Proof.} Keep the origin at the minority means. Write $F,G$ for the minority difference and sum root polynomials. In addition to the two fourth-degree expressions above, the same elimination gives
@@ -94,19 +125,9 @@ Thus the majority second label moments agree. The minority second label moments 
 \[p_3(C_H)=h_x^3,\qquad p_3(D_{\rm min})=p_3(S_{\rm min}),\qquad p_3(D_{\rm maj})=p_3(S_{\rm maj}).\]
 The symbolic checker also verifies these substitutions.
 
-Adjoin the coordinate $-h_x$ to the high column set to form a multiset $Z$ of size $m+2$, with first and third power sums zero. Write $Y=R_L$. For every $y\in Y$, the polynomial
-\[(x^2-h_x^2)F(y-x)G(y+x)\]
-is divisible by $\prod_{z\in Z}(x-z)$ in the variable $x$. Indeed $F(y-x)G(y+x)$ already contains one factor for each original high column, and $x+h_x$ accounts for the extra occurrence.
-
-We adapt the \HBref{hb:wide-frames}{wide-rectangle reflection argument} to this extra factor. For $4\le r\le m$ apply $L_ZL_Y$ to the displayed polynomial multiplied by $x^{p-2}y^{r-p}$ for each even $p$ with $2\le p\le r$. Compare with the reflected input $-Z,Y,G,F$. Inductively the inputs have equal moments below order $r$. The summand from $-h_x^2$ has weight $r-2$ and cancels identically. Thus writing $j=m+1-p$, $c_j=[z^j](1-z^2)^m$ and $f_j=[z^j](1-z)^{m-r}(1+z)^m$, the remaining equation is
-\[
-{\bf 1}_{r\text{ odd}}\,c_{j+r}p_r(Z)-f_j\big(p_r(D_{\rm min})-p_r(S_{\rm min})\big)=0 .
-\]
-The derivation via power sums remains valid for multiset $Z$, using the leading coefficient of the remainder modulo its monic polynomial.
-
-For even $r$, the indices $m-3,m-1$ are available. The two $f$ coefficients cannot both vanish by the three-term recurrence, so the two label moments agree. For $r=5\le m$, the determinant $f_{m-1}c_{m+2}-f_{m-3}c_{m+4}$ divided by $\binom m{m/2}^2$ is
-\[-\frac{5T^2(2T+1)}{4(T+1)(T+2)(2T-3)(2T-1)}\ne0.\]
-For odd $r\ge7$, at least three successive odd indices are available. The two-step recurrence calculation in the wide-rectangle lemma, at the middle of three such indices, shows $f_j$ and $c_{j+r}$ are linearly independent there. Thus the new odd moment of $Z$ vanishes and the label moments agree. The initial moments through degree three were established above. Newton's identities yield $F=G$. At $r=m+1$ choose $p=2$, so $j+r=2m$. The labels already agree and $c_{2m}\ne0$, giving $p_{m+1}(Z)=0$. All odd moments through its penultimate degree vanish, so $Z=-Z$.
+Apply Lemma~\ref{lem:augmented-column-reflection} with $H=C_H$, $Y=R_L$,
+$h=h_x$ and the two minority label multisets. The moment identities just
+proved give $F=G$ and $Z=-Z$ for $Z=C_H\mathbin{\dot\cup}\{-h_x\}$.
 
 The row and column coordinates of every minority diagonal target can now be reflected in the column axis since $F=G$. In particular $(C_L\cup(-C_L))\times R_H$ is covered. The grid bound gives $|C_L\cup(-C_L)|\le m$, hence $C_L=-C_L$. Also $h_x\ne0$ since it is $2k$ times the board midpoint $\tau$ in the centred coordinates and that midpoint is a half-integer. As $-h_x\in Z$, symmetry puts $h_x$ among the actual high empty columns. The board has radius $k-1/2$, so
 \[ (2k-1)|\tau|=|h_x-\tau|\le k-1/2 .\]

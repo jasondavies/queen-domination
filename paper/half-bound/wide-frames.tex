@@ -60,19 +60,51 @@ The grid has at least $k$ rows and $k$ columns. For even $j$ with $k+1-r\le j\le
 
 \subsection{Excluding the entire progression}\label{hb:wide-frames:excluding-the-entire-progression}
 
+\begin{gridlemma}[Symmetric wide rectangle]\label{lem:symmetric-wide-descent}
+Let $k=2m\ge2$ be even, let $X=-X$ and $R=-R$ be real coordinate sets
+of sizes $k+2,k$, and let $L=-L$ be a real multiset of size $k$.
+Suppose that every $(x,y)\in X\times R$ has $y-x\in L$ or $y+x\in L$.
+Put $A=\max X$, $B=\max R$. Then $A>B$. With $\delta=A-B$ and
+$P=\{(2j-1)\delta:1\le j\le m\}$, the labels are distinct and
+\[
+ L=P\cup(-P),\qquad
+ R=\{\pm(p-A):p\in P\},\qquad
+ X=\{\pm A\}\cup\{\pm(p-B):p\in P\}.
+\]
+\end{gridlemma}
+
+\begin{proof}
+If $A\le B$, the two extreme rows contain $2(k+2)$ targets. Among at
+most $2k$ distinct diagonals, at most two could meet both rows (only when
+$A=B$). The diagonals together cover at most $2k+2$ targets. Hence $A>B$. No diagonal meets both extreme
+columns, whose $2k$ targets exhaust all $2k$ diagonal occurrences.
+Thus the labels within each family are distinct. The boundary has
+$4k$ targets, and each diagonal meets it at most twice. Every diagonal
+therefore hits one extreme column and one open horizontal side, and
+each boundary target is covered once.
+
+Write $P$ for the positive members of $L$. Since $L=-L$ has even size
+and distinct labels, $|P|=m$. A vertical-side hit gives $p\ge\delta$
+for every $p\in P$. A tangent diagonal has only one boundary hit, so
+$A+B\notin P$ and the upper right corner requires $\delta\in P$.
+Consequently $\delta\le p<A+B$ throughout $P$. The line $y+x=p$ hits
+the right side at $y=p-A$ and the open top at $x=p-B$. Reflecting the
+lines of labels $\pm p$ gives all the stated row and column projections.
+Every side target is accounted for, so each displayed collection has
+its full cardinality.
+
+Now for every $p\in P$ the point $(\delta-B,p-A)$ belongs to the grid. Its absolute diagonal labels are $|p-2\delta|$ and $|p-2B|$. The latter cannot be in $P$. If $p\ge2B$, it is less than $\delta$ by $p<A+B$. If $p<2B$, membership of $2B-p$ would repeat an interior column in the formula for $X$, including the case $p=B$ which would repeat zero. Thus $|p-2\delta|\in P$. For $p>\delta$ this forces $p\ge3\delta$ and $p-2\delta\in P$. Descending from the largest member gives $P=\{\delta,3\delta,\ldots,(2m-1)\delta\}$.
+\end{proof}
+
 We prove the case $m\equiv3\pmod4$ of Theorem~\ref{thm:odd-quarter}.
 
 \begin{proof} At order 12 the monochromaticity of every half-size cover follows from the small-order result recalled immediately before Weakley's Conjecture 4~\cite{Weakley}. Assume now $n=4m$, $m\equiv3\pmod4$, $m\ge7$, and retain the centred coordinates $(t,b)$ and $k=2m$ above. Write $C,R$ for the full empty column and row sets. The high empty column set consists of $m+1$ even coordinates and is invariant under negation. The low set consists of $m-1+e$ odd coordinates, where $0\le e\le2$. The full row set is symmetric and has size $k$.
 
 As the two diagonal families coincide, they also cover $X\times R$, where $X=C\cup(-C)$. The grid bound gives $|X|\le k+2$. The enlarged low class is symmetric and has even size since it has no zero. Its size is therefore $m-1$ or $m+1$. In the first case $e=0$ and $C=X$ has sum zero. All occupied columns occur once and their sum in centred coordinates is zero as well, since $D=S$. The sum of all board columns would be zero, forcing $t=b$, whereas $t$ is integral and $b$ is a half-integer. Thus $|X|=k+2$.
 
-Put $A=\max X$ and $B=\max R$. We have $A>B$. Otherwise the two rows at $\pm B$ would need $2(k+2)$ diagonal incidences, with at most two diagonals meeting both rows, exceeding the capacity $2k+2$. The $4k$ boundary targets now exhaust the $2k$ diagonals, and every target is covered once. Every diagonal hits one of the two extreme columns and one open horizontal side. Indeed no line can hit both extreme columns, and the $2k$ targets on those columns already exhaust all lines. This argument applies to the enlarged grid even when some of its columns are outside the original board.
-
-Write $P$ for the positive members of $L=D=S=-L$. All labels are half-integers, so $|P|=m$. With $\delta=A-B>0$, every label has absolute value at least $\delta$ from its vertical-side hit. At the upper right corner the tangent diagonal has only one boundary target, so the other diagonal must cover it. Hence $\delta\in P$. Every $p\in P$ satisfies $p<A+B$ since equality would again be tangent. The coordinates where the lines of labels $\pm p$ meet the sides yield
-\[X=\{\pm A\}\ \cup\ \{\pm(p-B):p\in P\},\qquad R=\{\pm(p-A):p\in P\}.\]
-For example $y+x=p$ hits the right side at $y=p-A$ and its open horizontal side at $x=p-B$; reflecting the lines gives the remaining signs. Each displayed collection attains its full cardinality.
-
-Now for every $p\in P$ the point $(\delta-B,p-A)$ belongs to the grid. Its absolute diagonal labels are $|p-2\delta|$ and $|p-2B|$. The latter cannot be in $P$. If $p\ge2B$, it is less than $\delta$ by $p<A+B$. If $p<2B$, membership of $2B-p$ would repeat an interior column in the formula for $X$, including the case $p=B$ which would repeat zero. Thus $|p-2\delta|\in P$. For $p>\delta$ this forces $p\ge3\delta$ and $p-2\delta\in P$. Descending from the largest member gives $P=\{\delta,3\delta,\ldots,(2m-1)\delta\}$.
+Apply Lemma~\ref{lem:symmetric-wide-descent} to $X,R$ and their common
+label set $L=-L$. With $A=\max X$, $B=\max R$ and $\delta=A-B>0$,
+the positive labels are precisely $\delta,3\delta,\ldots,(2m-1)\delta$.
 
 Put $d=2\delta$, a positive odd integer since $A$ is integral and $B$ is a half-integer. For a queen at $(u,v)$ in these centred coordinates, both $v-u$ and $v+u$ are odd multiples of $d/2$, so $2v$ is a multiple of $d$. All occupied board rows therefore lie in a single residue class modulo $d$ (as $d$ is odd). There are $k$ distinct occupied rows on a board of order $2k$. If $d\ge3$, such a class has at most $\lceil2k/3\rceil<k$ rows. Hence $d=1$.
 
@@ -84,6 +116,24 @@ Let $m$ be even and suppose a mixed half-size cover of $Q_{4m}$ has an empty col
 
 In fact $|X|=k$ would give $C=X$ and $k$ singly occupied columns. The empty and occupied columns would both have mean $t$, contrary to the board's half-integer midpoint. Suppose instead $|X|=k+1$. In centred columns write $X-t=\{0\}\cup(\pm U)$ with $m$ positive radii. Coverage at zero gives equality of the common label set and the empty row set $R$, retaining the board's row coordinates. The \HBref{hb:odd-quarter-frames}{endpoint argument} applies without a parity assumption on $m$ up to the following conclusions: the board endpoints $0,2k-1$ belong to $R$, there is a unique large radius $u>(2k-1)/2$, $R=H\cup(u+H)$ with $|H|=m$ and $H=(2k-1-u)-H$, and $u=k$. Here the last equality follows because the alternative of one repeated column is excluded by the congruence $(2k+1)t=k(2k-1)+w$ for its board index $w$. In the remaining case the missing hull element has absolute value $k$. The endpoint description $R=\{0,2k-1\}\cup U\cup(2k-1-U)$ now gives $U=(H\setminus\{0\})\cup\{k\}$. As $H=k-1-H$ and $k$ is even, $H$ has the same number of indices of each parity. Replacing zero by $k$ preserves this equality. Thus the two column classes in $\{0\}\cup(\pm U)$ have sizes $m+1,m$, contradicting the class of size $m+2$. The earlier upper bound $|X|\le k+2$ finishes the reduction.
 
-For either row parity consider its lossless diagonal grid with the larger column class. A general span restriction holds on such a grid of size $(g+2)\times g$, for even $g\ge2$. Let $A>a$ be the two largest positive column radii after centring, let $W$ be the row span and $L$ the common label set from the reflection lemma. Then $W\le A+a$, and if $W<A+a$, the row and label sets are both symmetric about the midpoint of the row extrema.
+For either row parity its grid with the larger column class satisfies
+the hypotheses of the following lemma after centring the columns.
 
-To see this, translate the smallest row to zero. The wide grid has $2A>W$ and all its diagonal lines have two boundary hits. The row at zero forces label $A$ since $-A$ would be tangent, and the second hit of the line $y+x=A$ is on the open upper side at $x=A-W$. Hence $|A-W|\le a$. Each label is uniquely matched to a row $y$ by $y+A$ or $y-A$. If $W<A+a$, serving an opposite-column pair at radius $a$ with that label requires a row at distance $A-a$ from $y$, with the direction fixed by the label's sign choice. All $g$ such pairs need coverage, giving a permutation of the row set along edges of length $A-a$. The graph of these edges is a union of paths, so each cycle is a transposition. Writing $H$ for the pair midpoints, the rows are $H\pm(A-a)/2$ and the labels are $H\pm(A+a)/2$. The upper and lower open-side hits must give the same absolute interior column radii. As in the \HBref{hb:odd-quarter-frames}{two-radius argument}, these are the multisets $|H-c+e|$ and $|H-c-e|$ for row midpoint $c$ and $e=(A+a-W)/2>0$. Equating even moments gives central symmetry of $H$, hence of the rows and labels. The case $W=A+a$ remains possible for this local argument.
+\begin{gridlemma}[Span of a wide rectangle]\label{lem:wide-frame-span}
+Let $g\ge2$ be even, let $X=-X,R$ be real coordinate sets of sizes
+$g+2,g$, and let $L$ be a real multiset of size $g$. Suppose every
+$(x,y)\in X\times R$ has $y-x\in L$ or $y+x\in L$. Let $A>a$
+be the two largest positive elements of $X$, and let $W$ and $b$ be
+the span and midpoint of the extrema of $R$. Then $W\le A+a$.
+If $W<A+a$, then $R=2b-R$ and $L=2b-L$ as multisets.
+\end{gridlemma}
+
+\begin{proof}
+Translate the rows and labels together so that the smallest row is zero.
+If $W\ge2A$, there are at most $2g$ distinct diagonals, and at most two
+meet both extreme rows. Together they cover at most $2g+2$ of the
+$2(g+2)$ targets on those rows. Thus $2A>W$. As in the proof of
+Lemma~\ref{lem:symmetric-wide-descent}, the $4g$ boundary targets
+exhaust all possible incidences, so the labels are distinct and every
+diagonal meets one extreme column and one open horizontal side.
+The row at zero forces label $A$ since $-A$ would be tangent, and the second hit of the line $y+x=A$ is on the open upper side at $x=A-W$. Hence $|A-W|\le a$. Each label is uniquely matched to a row $y$ by $y+A$ or $y-A$. If $W<A+a$, serving an opposite-column pair at radius $a$ with that label requires a row at distance $A-a$ from $y$, with the direction fixed by the label's sign choice. All $g$ such pairs need coverage, giving a permutation of the row set along edges of length $A-a$. The graph of these edges is a union of paths, so each cycle is a transposition. Writing $H$ for the pair midpoints, the rows are $H\pm(A-a)/2$ and the labels are $H\pm(A+a)/2$. The upper and lower open-side hits must give the same absolute interior column radii. As in the \HBref{hb:odd-quarter-frames}{two-radius argument}, these are the multisets $|H-c+e|$ and $|H-c-e|$ for the translated row midpoint $c=W/2$ and $e=(A+a-W)/2>0$. Equating even moments gives symmetry of $H$ about $c$, hence of the rows and labels about the same point.\end{proof}

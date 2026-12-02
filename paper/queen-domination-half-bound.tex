@@ -14,7 +14,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\file}[1]{\nolinkurl{#1}}
 \setlength{\emergencystretch}{1em}
-
+\newtheorem{gridlemma}{Lemma}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\HBref}[2]{\hyperref[#1]{#2 (p.~\pageref*{#1})}}
 \setcounter{tocdepth}{1}
@@ -862,6 +862,37 @@ $i$ & \multicolumn{17}{c}{$r_i,\ldots,r_{i+16}$} \\ \hline
 \end{minipage}\par
 
 \section{Computational checks and certificate replay}\label{app:verification}
+\paragraph{Scope of the checks.}
+The coordinate checks test domination square by square and test independence
+by comparing all four families of line labels. The finite exclusions use
+exhaustive enumeration, exact integer and rational arithmetic, and SAT
+refutations checked by DRAT-trim. The symbolic programs verify the stated
+coefficient identities, determinants, factorizations and resultants.
+The mathematical proofs in Sections~\ref{sec:weights}--\ref{sec:all-eight}
+and their appendices show why the enumerations exhaust the finite cases
+and why the reflection and boundary arguments apply at every remaining
+order. The repository's Lean proofs concern earlier finite-board reductions.
+
+\paragraph{Replaying the paper.}
+Use the Git checkout accompanying this manuscript~\cite{software}. From its root, with Python
+3.11 or later, a C++20 compiler, and a virtual environment activated, run
+\begin{verbatim}
+python -m pip install -r requirements-half-bound.txt
+python scripts/verify_half_bound.py
+\end{verbatim}
+The default run checks the repository placements, arithmetic, finite
+enumerations and symbolic identities. To regenerate and verify all
+$1\,677$ SAT refutations as well, run
+\begin{verbatim}
+sh scripts/get_tools.sh
+python scripts/verify_half_bound.py --sat
+\end{verbatim}
+Each invocation writes a JSON manifest to \file{verification/half-bound.json}.
+The \file{--manifest} option selects a separate path for each run.
+The manifest records the revision, dependencies, and outcome of each
+check, including skipped inputs. For the SAT runs it also gives formula
+counts, aggregate CNF digests and checked proof sizes. A failed check
+gives a nonzero exit status. The individual checks are described below.
 \subsection{Placements, profiles and the finite cases}
 The coordinate files for orders 124, 128 and 238 and the order-870 line
 weights are in \file{data/frame} of the repository~\cite{software}.
@@ -894,16 +925,16 @@ For the upper bounds at order 238 the only inputs needed are the two permutation
 Appendix~\ref{app:coordinates}.
 
 \paragraph{Sequence witnesses.}
-From the checkout accompanying this paper, run
+To check these placements separately, run
 \begin{verbatim}
 python3 code/frame/check_even_sequence_witnesses.py
 \end{verbatim}
 This checks the placements at orders 124, 128 and 240.
 To replay the nine independent constructions in
-Table~\ref{tab:sequence-independent}, supply
-\file{--neuhaus-dir} with the
+Table~\ref{tab:sequence-independent}, both the individual checker and
+the paper-wide driver accept \file{--neuhaus-dir} for the
 \href{https://github.com/stefanneuhaus/queens-domination-solutions/tree/d0773ff20979af17d78cc2180bf219f96196f278/phd_thesis_appendix}{directory of Neuhaus's coordinate files}
-and \file{--kong-json} with
+and \file{--kong-json} for
 \href{https://github.com/YixiangKong/q221-queen-domination/blob/db39360417574c8ff1b3dc39952a7740a35b408f/data/q221_111_queens.json}{Kong's 111-queen coordinate file}.
 
 \paragraph{Order 30.} We replayed both checks with four workers, PySAT 1.9.dev24 and
@@ -981,7 +1012,7 @@ Hexagon preprint (2026).
 \href{https://hexagonmath.org/2612.00146v2}{2612.00146v2}.
 \bibitem{software}
 J.~Davies, \emph{Queen domination}, software and computational certificates.
-\href{https://github.com/jasondavies/queen-domination/tree/53b65d3217ed4cc158acd8d90949aeddfd8db219}{Certificate revision \texttt{53b65d3217ed}}.
+\href{https://github.com/jasondavies/queen-domination}{Repository for this manuscript, proof sources and verification programs}.
 \bibitem{Dubiel}
 S.~Dubiel, Reproducibility artifacts for queen domination at order 70,
 \href{https://doi.org/10.5281/zenodo.24707719}{Zenodo record 24707719} (2026).
