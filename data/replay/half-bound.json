@@ -1,7 +1,7 @@
 {
-  "revision": "8490e61ef5accb13de881e5c2e8fb59782a40fff",
+  "revision": "4c4d68d04ccce64d2c243a0e80e565831053ed38",
   "working_tree_dirty": false,
-  "started_utc": "2026-12-02T20:11:59.322092+00:00",
+  "started_utc": "2026-12-02T20:36:24.504977+00:00",
   "environment": {
     "platform": "macOS-27.2.1-arm64-arm-64bit",
     "python": "3.12.13 (main, Apr 14 2026, 14:33:40) [Clang 22.1.3 ]",
@@ -246,14 +246,14 @@
       "output": "Single-repeat, centred-square and shared-mean identities verified.\n",
       "status": "passed"
     },
-    "eight_balanced_residues": {
+    "reflection_coefficients": {
       "commands": [
         [
           "python",
-          "code/frame/check_eight_balanced_residues.py"
+          "code/frame/check_reflection_coefficients.py"
         ]
       ],
-      "output": "Exact even-square coefficient ranks checked through side 32\nMixed-grid polynomial division coefficients checked through h = 35\nOdd-square cubic and quartic coefficients and reflection ranks checked through h = 35\nh = 0 mod 2: 73 labelled signatures; 5 unsigned shapes\nh = 1 mod 2: 24 labelled signatures; 2 unsigned shapes\n",
+      "output": "Reflection determinants and coefficient ratios verified over Q(T).\n",
       "status": "passed"
     },
     "eight_grid_means": {
