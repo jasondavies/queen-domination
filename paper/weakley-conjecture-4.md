@@ -6,7 +6,7 @@
 
 $$2,\quad4,\quad6,\quad10,\quad12,\quad18,\quad30,\quad130,\quad238.$$
 
-At every other even order $\gamma(Q_n)\ge n/2+1$. Through order 120 this inequality is an equality outside the displayed list. The same upper-bound source also gives $\gamma(Q_{122})=62$, $\gamma(Q_{126})=64$, and $\gamma(Q_{132})=67$. Also, for every even $n\le120$ except $2,10$, the independent domination number is $n/2+1$; at $2,10$ it is $n/2$. These conclusions follow by combining the theorem with the [monochromatic classification](queen-domination-half-bound.tex#L98), Weakley’s classification of independent monochromatic half-size sets in [Proposition 19](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12), and the small orders and upper bounds in [Proposition 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=17).
+At every other even order $\gamma(Q_n)\ge n/2+1$. This is sharp at every such order through 134. For every even $n\le120$ except $2,10$, the independent domination number is $n/2+1$. At $2,10$ it is $n/2$, and these are the only even orders at which independent half-size covers exist. [Monochromatic classification](queen-domination-half-bound.tex#L98) · [Weakley, Propositions 19 and 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12) · [Sequence consequences and constructions](#consequences-for-the-domination-sequence)
 
 ## Proof by board order
 
@@ -55,3 +55,30 @@ python3 code/frame/check_aligned_frame_hole.py
 ~~~
 
 The separate [finite radius verifier](../code/frame/check_odd_eighth_frames.py) also gives 1,150 DRAT-verified exclusions at $88,104,120$. These checks use the radius representation and board square sum directly. They provide a finite cross-check of the geometric proof at those orders. The [proof for $n\equiv2\pmod{32}$](bichromatic-remaining-odd-half.md) contains a further replay for the reflected-axis case at 98.
+
+## Consequences for the domination sequence
+
+Let $a(n)=\gamma(Q_n)$. Adding a boundary row and column and placing a queen at their common corner gives $a(m+1)\le a(m)+1$. Thus whenever $m$ is odd, $a(m)=(m+1)/2$ and $m+1$ is outside the nine equality orders, we have $a(m+1)=(m+1)/2+1$. Two corner extensions of the 119-queen cover of $Q_{238}$ also give $a(240)=121$. [A075458](https://oeis.org/A075458) · [The nine equality orders](queen-domination-half-bound.tex#L57)
+
+**Even orders through 134.** Weakley's Proposition 21 supplies the ordinary upper bounds at every even order through 122, and at 126 and 132. The following placements fill 124 and 128. The half-size cover at 130 and Neuhaus's value at 134 complete this range. [Weakley, Proposition 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=17) · [Neuhaus, Appendix C](https://kups.ub.uni-koeln.de/2916/1/diss__stefan_neuhaus.pdf#page=135)
+
+- $a(124)=63$. Embed Neuhaus's 61-queen placement on $Q_{121}$ in $[-60,63]^2$, keeping the thesis's centred $(\text{column},\text{row})$ coordinates. The 132 uncovered squares split into two sets of 66, covered by $(62,-38)$ and $(32,62)$ respectively. [Neuhaus, Appendix B, placement 8](https://kups.ub.uni-koeln.de/2916/1/diss__stefan_neuhaus.pdf#page=128) · [Full placement](../data/frame/q124_63.json)
+- $a(128)=65$. In Östergård and Weakley's $Q_{129}$ placement, delete the row and column with index 64, losing $(62,64)$ and $(64,-36)$. Add $(62,-36)$. Of the 49 remaining holes, 14 lie on $y-x=2$ and 36 lie on $x+y=28$, with $(13,15)$ counted twice. A queen there completes the cover. [Östergård and Weakley, p. 17](https://www2.math.ethz.ch/EMIS/journals/EJC/Volume_8/PDF/v8i1r29.pdf#page=17) · [Full placement](../data/frame/q128_65.json)
+
+**Beyond 134.** Neuhaus gives $a(4k+1)=2k+1$ for $33\le k\le49$ and for $k=53,55$. His optimal odd covers at 143, 163 and 183 yield three further successors. Hence $a(n)=n/2+1$ for $n=134,138,\ldots,198$ in steps of four, and for $n=144,164,184,214,222$. Neuhaus had already obtained $134,142,\ldots,198$ in steps of eight, as well as 214 and 222. For every multiple of four from 136 through 200, two further corner extensions starting from the even board of order $n-2$ give $a(n)\le n/2+2$. The classification gives $a(n)\ge n/2+1$ throughout that range. [Neuhaus, §3.6](https://kups.ub.uni-koeln.de/2916/1/diss__stefan_neuhaus.pdf#page=69) · [Neuhaus's list of exact values](https://kups.ub.uni-koeln.de/2916/1/diss__stefan_neuhaus.pdf#page=135)
+
+**Independent covers.** The following changes to Neuhaus's independent placements give $i(Q_n)=a(n)=n/2+1$ at the indicated orders. Use the zero-based ordered pairs as written in his coordinate files. The retained interval applies to both axes. A direct square-by-square check gives domination in each row of the table, and the lists of column, row, difference and sum labels each have $n/2+1$ distinct entries. [Neuhaus's coordinate files, Appendix B](https://github.com/stefanneuhaus/queens-domination-solutions/tree/d0773ff20979af17d78cc2180bf219f96196f278/phd_thesis_appendix)
+
+| $n$ | Original board (placement number) | New board interval | Remove | Add |
+|---:|---|---|---|---|
+| 140 | 141 (12) | $[1,140]$ | $(0,0)$ | $(1,1)$ |
+| 144 | 145 (14) | $[1,144]$ | — | — |
+| 146 | 145 (14) | $[0,145]$ | $(74,74)$ | $(145,145),(4,144)$ |
+| 160 | 161 (18) | $[1,160]$ | — | — |
+| 162 | 161 (18) | $[0,161]$ | $(94,94)$ | $(161,161),(28,160)$ |
+| 176 | 177 (23) | $[1,176]$ | — | — |
+| 178 | 177 (23) | $[0,177]$ | $(94,94)$ | $(177,177),(12,176)$ |
+
+Kong's independent 111-queen placement on $Q_{221}$ avoids the boundary. Retaining $[-109,110]^2$ gives $i(Q_{220})=a(220)=111$. On $[-110,111]^2$, replace $(4,4)$ by $(92,-84)$ and add $(111,111)$. The resulting 112 queens cover every square and have distinct labels in all four families, so $i(Q_{222})=a(222)=112$. [Kong, Proposition 10.1 and Appendix B](https://arxiv.org/html/2609.01513v2#S10.SS1)
+
+**Both parities.** Finozhenok and Weakley proved that an odd board has $a(n)=(n-1)/2$ exactly at 3 and 11. Together with the even classification this gives $a(n)=\lfloor n/2\rfloor$ exactly at $2,3,4,6,10,11,12,18,30,130,238$. Thus 238 is the largest board of either parity that can be dominated with at most half its order in queens. Korsky's asymptotic lower bound $(1/2+c)n$ for some $c>0$ also implies that each fixed value of the excess $a(2k)-k$ occurs only finitely often. [Finozhenok and Weakley](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p295.pdf) · [Korsky, Theorem 1.1](https://hexagonmath.org/pdf/2612.00069v1#page=1)

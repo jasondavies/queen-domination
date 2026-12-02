@@ -8,7 +8,7 @@ Computer-assisted, DRAT-certified proofs determining the domination and independ
 
 Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/zenodo.24537290)), Östergård and Weakley's odd values ([EJC](https://doi.org/10.37236/1573)), Neuhaus's odd constructions including $\gamma(Q_{71}) = 36$ ([dissertation](https://kups.ub.uni-koeln.de/2916/)), E. Chan's even boards from $Q_{50}$ through $Q_{64}$ ([paper](https://hexagonmath.org/pdf/2611.01169v1)), and S. Dubiel's $Q_{66}$, $Q_{68}$, $Q_{70}$ and $Q_{72}$ ([Zenodo](https://doi.org/10.5281/zenodo.24689170), [2](https://doi.org/10.5281/zenodo.24707692), [3](https://doi.org/10.5281/zenodo.24707719), [4](https://doi.org/10.5281/zenodo.24715301)), this determines $\gamma(Q_n)$ for every **$n \le 74$**.
 
-**Queen domination at the half-board bound.** The combined manuscript proves Weakley's conjecture that every dominating set of $n/2$ queens on an even board of order $n>4$ is monochromatic. Among all positive even orders, $\gamma(Q_n)=n/2$ holds exactly at $2,4,6,10,12,18,30,130,238$. The two constructions on $Q_{238}$ give $\gamma(Q_{238})=119$ and $i(Q_{238})=120$. [Paper](paper/queen-domination-half-bound.pdf) · [LaTeX](paper/queen-domination-half-bound.tex) · [Proof notes](paper/weakley-conjecture-4.md)
+**Queen domination at the half-board bound.** The combined manuscript proves Weakley's conjecture that every dominating set of $n/2$ queens on an even board of order $n>4$ is monochromatic. Among all positive even orders, $\gamma(Q_n)=n/2$ holds exactly at $2,4,6,10,12,18,30,130,238$. The two constructions on $Q_{238}$ give $\gamma(Q_{238})=119$ and $i(Q_{238})=120$. [Paper](paper/queen-domination-half-bound.pdf) · [LaTeX](paper/queen-domination-half-bound.tex) · [Proof notes](paper/weakley-conjecture-4.md) · [Even sequence values through 134 and beyond](paper/weakley-conjecture-4.md#consequences-for-the-domination-sequence)
 
 Build the combined paper from the repository root with `latexmk -cd -pdf paper/queen-domination-half-bound.tex`. Its proof sections are in [paper/half-bound](paper/half-bound).
 
@@ -183,4 +183,4 @@ Author: Jason Davies.
 
 ## License
 
-[Apache License 2.0](LICENSE), except `data/frame/neuhaus/appendix_01_q43_01cover.txt` (CC BY 4.0). CaDiCaL, `drat-trim`, and Kissat are separate tools under the MIT licence; Lean sources use Mathlib (Apache 2.0).
+[Apache License 2.0](LICENSE), except for the [Neuhaus coordinate file](data/frame/neuhaus/appendix_01_q43_01cover.txt) and the [adapted Q124 placement](data/frame/q124_63.json), which are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). CaDiCaL, `drat-trim`, and Kissat are separate tools under the MIT licence; Lean sources use Mathlib (Apache 2.0).
