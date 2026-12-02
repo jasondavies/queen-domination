@@ -35,10 +35,20 @@ def main():
     assert sp.factor(margin-m*(14*m**4-57*m**3-22*m**2+12*m+8)/(6*(m+1)*(m+2))) == 0
 
     # The enlarged high hull with unit spacing instead gives a packing contradiction.
-    N = 2*m-7
-    interval_margin = N*(N**2-1)/6 - m*(m+1)*(2*m+1)/3 - 4*(m**2-(m-2)**2)
-    assert sp.expand(interval_margin.subs(m, z+24)) == (2*z**3+99*z**2+1393*z+3936)/3
-    print('Cubic and quartic coefficient ratios, both square sums, and both margins verified.')
+    q = sp.symbols('q', real=True)
+    N = 2*m+1-q
+    lower = N*(N**2-1)/6
+    upper = m*(m+1)*(2*m+1)/3 + 16*(m-1) - q*m**2/2
+    F = 4*m**3 + (6-9*q)*m**2 + (6*(q-1)**2-100)*m + (1-q)**3 - (1-q) + 96
+    assert sp.expand(6*(lower-upper)-F) == 0
+
+    # On m >= 16 and 0 <= q <= 8, both offsets are nonnegative.
+    t, u = sp.symbols('t u', nonnegative=True)
+    derivative = sp.diff(F, q).subs({m: 16+t, q: 8-u}).expand()
+    assert derivative == -9*t**2-12*t*u-204*t-3*u**2-150*u-1106
+    assert F.subs({m: 16+t, q: 8}).expand() == 4*t**3+126*t**2+1154*t+2352
+    print('Coefficient ratios, square sums, and both margins verified; '
+          'the unit-spacing bound holds for m >= 16 (minimum margin 2352/6).')
 
 
 if __name__ == '__main__':
