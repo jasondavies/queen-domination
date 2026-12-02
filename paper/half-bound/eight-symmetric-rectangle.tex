@@ -17,7 +17,7 @@ a target of an open horizontal side also meets an open vertical side
 at the same absolute coordinate, and conversely. Thus symmetry of each
 axis gives $X=Y$.
 
-Consider $A>B$. Put $\delta=A-B$, $M=A+B$; these are integers of opposite parity. All occurrences must hit the two extreme columns exactly once, so $L=\pm P$ for $2h$ distinct positive labels, $h$ of each parity. The corner requires exactly one of $\delta,M$.
+Consider $A>B$. Put $\delta=A-B$, $M=A+B$; these are integers of opposite parity. All occurrences must hit the two extreme columns exactly once, so $L=\pm P$ for $2h$ distinct positive labels, $h$ of each parity. The corner requires exactly one of $\delta,M$ to belong to $P$.
 
 If $M\in P$, delete the two extreme columns. The two lines of label $\pm M$ in each slope hit only the deleted corners. The remaining symmetric rectangle has dimensions $4h$ by $4h-2$, with $4h-2$ common symmetric labels. Write $a$ for the smaller axis's extreme radius. After transposition, Lemma~\ref{lem:symmetric-wide-descent} gives $B>a$ and identifies the positive remaining labels as the odd multiples of $B-a$ through $(4h-3)(B-a)$. Both $B,a$ are half-integers, so these $2h-1$ labels have a single parity, whereas after removing $M$ at least $h-1$ labels of each parity remain.
 
@@ -51,7 +51,7 @@ Put $Q=(P\setminus\{\delta\})\cup\{M\}$. Then
 \[
  X=\{\pm(q-B):q\in Q\},\qquad Y=\{\pm(q-A):q\in Q\}.
 \]
-The parity group $Q_+$ of $M$ has $h+1$ entries; the other group $Q_-$ has $h-1$. Write $d=M/2$, $c=\delta/2$. The two group means are $d+z,d-z$ for some $z$ with $2z\in\mathbb Z$. Indeed choose the parity class on each axis taking positive signs for $Q_+$ and negative signs for $Q_-$. Within-group variances are identical on both axes. Equality of the two union variances gives $(u+v-2A)^2=(u+v-2B)^2$ for group means $u,v$, so $u+v=M$. Their reduced denominators divide $h+1,h-1$, respectively, and are equal since $u+v$ is integral. For even $h$ these two bounds are coprime. For odd $h$ each bound can first be halved, since summing an even number of integers of like parity gives an even numerator. The resulting bounds are consecutive. Thus $u,v$ are integers.
+The parity group $Q_+$ of $M$ has $h+1$ entries; the other group $Q_-$ has $h-1$. Write $d=M/2$, $c=\delta/2$. Write $u,v$ for the two group means. Choose the parity class on each axis taking positive signs for $Q_+$ and negative signs for $Q_-$. Within-group variances are identical on both axes. Equality of the two union variances gives $(u+v-2A)^2=(u+v-2B)^2$ and hence $u+v=M$. Their reduced denominators divide $h+1,h-1$, respectively, and are equal since $u+v$ is integral. For even $h$ these two bounds are coprime. For odd $h$ each bound can first be halved, since summing an even number of integers of like parity gives an even numerator. The resulting bounds are consecutive. Thus $u,v$ are integers. Writing $u=d+z$, we have $v=d-z$ and $2z=u-v\in\mathbb Z$.
 
 \subsection{Local and full grid moments}\label{hb:eight-symmetric-rectangle:local-and-full-grid-moments}
 

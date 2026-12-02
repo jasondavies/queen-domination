@@ -22,7 +22,7 @@ At weight two the odd offset $-1$ gives $p_2(D)=p_2(S)$, since the axis means va
 \]
 Indeed $f_{30}(-1)/c(2)=k$ and $f_{30}(-2)/c(-2)=-k$. At weight four, the odd offsets yield $p_4(D)=p_4(S)$. Lower even label terms are invariant under exchange of the slopes, and a term of weight three cannot contribute in combination with a zero first moment. At least one of $f_{40}(-1),f_{40}(-3)$ is nonzero by Lemma~\ref{hb:binomial-recurrence}(\ref{bin:sym}).
 
-At weight six use an odd offset $b$. The even label terms through degree four coincide between slopes and yield an even polynomial in the column variable. The remaining terms, multiplied by $18$, give
+At weight six use an odd offset $b$. Since $p_2(D)=p_2(S)$ and $p_4(D)=p_4(S)$, the even label terms through degree four pair under exchange of slopes. They cancel at odd offsets, where $f_{ij}(b)=-f_{ji}(b)$. The remaining terms, multiplied by $18$, give
 \[
  -3 f_{60}(b)(p_6(D)-p_6(S))+K_b(p^2-q^2)=0,
 \]
@@ -39,7 +39,7 @@ Thus $p=q$ or $p=-q$.
 
 Take $p=q$. The column reflection $(X,Y,D,S)\mapsto(-X,Y,S,D)$ agrees with the original input through degree three. At a subsequent degree $v\le g$, induction leaves only the new moments. At the available odd integers $j\in[g+1-v,g-1]$, the reflection equations of Lemma~\ref{lem:quarter-wide} are
 \[
- {\bf1}_{v\ {\rm odd}}\,[t^{j+v}](1-t^2)^g\,p_v(X)
+ \mathbf{1}_{v\ {\rm odd}}\,[t^{j+v}](1-t^2)^g\,p_v(X)
  =[t^j](1-t)^{g-v}(1+t)^g\,(p_v(D)-p_v(S)).
 \]
 For even $v\ge4$ the coefficients on the right cannot both vanish at $g-3,g-1$ by Lemma~\ref{hb:binomial-recurrence}(\ref{bin:sym}). For $v=5$ the two-index determinant in Lemma~\ref{lem:augmented-column-reflection} at the same indices, up to sign and normalization, is
@@ -52,11 +52,17 @@ For odd $v\ge7$ the interval contains an interior odd triple in $[0,2g-v]$ and L
 
 \subsection{One matched coordinate}\label{hb:centred-even-square:one-matched-coordinate}
 
-Suppose $p_1(X)=p_1(D)=p_1(S)=0$, with $p_1(Y)$ arbitrary. Then
+\begin{gridlemma}[Reflection with one matched coordinate]\label{lem:one-matched-coordinate}
+Let $g=2h\ge6$. Let $X,Y$ be sets of $g$ real coordinates and suppose the
+multisets $D,S$ of $g$ labels each cover $X\times Y$ by differences $y-x$
+and sums $y+x$. If $p_1(X)=p_1(D)=p_1(S)=0$, then
 \begin{equation}\label{eq:one-matched-cubics}
 p_3(D)^2=p_3(S)^2.
 \end{equation}
-If $p_3(D)=p_3(S)$, the grid has the column reflection $X=-X$, $D=S$. Indeed the weight-two equation gives $p_2(D)=p_2(S)$ even with this choice of $p_1(Y)$. Comparing the weight-three equations for the grid and its column reflection now gives $p_3(X)=0$. The induction in Lemma~\ref{lem:centred-square} applies since the row set is fixed in every comparison.
+If $p_3(D)=p_3(S)$, the grid has the column reflection $X=-X$, $D=S$.
+\end{gridlemma}
+\begin{proof}
+The weight-two equation gives $p_2(D)=p_2(S)$ even with this choice of $p_1(Y)$. Comparing the weight-three equations for the grid and its column reflection now gives $p_3(X)=0$. The induction in Lemma~\ref{lem:centred-square} applies since the row set is fixed in every comparison.
 
 Here are details of an exact coefficient check for \eqref{eq:one-matched-cubics}. Order the four moments as $X,Y,D,S$ and the $w-1$ rows of the weight-$w$ system by decreasing offset $b=-1,-2,\ldots,1-w$, counting from zero. Solve the following rows for the indicated columns, leaving the other moments at that weight free.
 
@@ -71,11 +77,12 @@ Weight & Rows & Columns \\\midrule
 \bottomrule\end{tabular}
 \end{center}
 
-At each step the selected minor is nonzero for every integer $h\ge3$. The first four minors have numerators proportional respectively to $h,h^2,h^2,h^4(2h+1)^2$. The fifth has numerator proportional to $h^3(2h+1)(2h^2-5h-6)$, whose final factor has discriminant $73$. The unused row 2 of the final system, up to sign, is
+At each step the selected minor is nonzero for every integer $h\ge3$. The first four minors have numerators proportional respectively to $h,h^2,h^2,h^4(2h+1)^2$. The fifth has numerator proportional to $h^3(2h+1)(2h^2-5h-6)$, whose final factor has discriminant $73$. Row 2 of the final system after elimination gives, up to sign,
 \[
  \frac{h\,(p_3(D)^2-p_3(S)^2)}{(2h-1)^2(2h^2-5h-6)}=0.
 \]
 The exact checker (\file{code/frame/check_single_repeat_moments.py}) computes the minors and the residual with all free moments symbolic.
+\end{proof}
 
 Suppose now that one colour covers two parity grids. Translate to that colour's queen means. Assume the first grid has column mean zero and the second has row mean zero. The label sums on both grids vanish. If their cubics agree, the first grid has the column reflection just proved. Otherwise \eqref{eq:one-matched-cubics} gives $p_3(D)=-p_3(S)$. Transpose the second grid to replace $D$ by $-D$ and apply the same result there. Its row class is symmetric and $D=-S$. Both conclusions hold when both label cubics vanish.
 
@@ -131,8 +138,8 @@ at $n=3,11$~\cite{FW,Weakley}.
 
 Let $n=4m=8h$, $h\ge3$. Suppose the two queen colours have the same mean board row $\eta$, also the mean of one empty row class $R_L$, and distinct mean board columns $t_0,t_1$, also the respective means of the two empty column classes. Suppose $(t_0+t_1)/2=b=(4m-1)/2$, and that the other empty row class $R_H$ has a different mean. Number the colours so that colour $i$ covers column class $i$ against $R_H$ and the opposite column class against $R_L$. These are the complementary matched axes at $v=-u$, $u=\pm1$ in the \HBref{hb:eight-means}{parity-mean reductions}. The normalization also covers both signs and the aligned case. For $v=-u$, $u=1$ the shared row sum is $-t$ and $R_L$ is the class with this sum. For $u=-1$ the shared sum is $t$; exchanging the colour and row-class names yields the displayed moment convention. For $t=1$, $v=u=\pm1$, transposition sends the queen sums $(u,-u),(u,u)$ to $(-u,u),(u,u)$, reducing to $v=-u$. If $t=-1$, first reverse the ordinate about the board midpoint, retaining parity class names; this changes $t$ to $1$ and permutes and negates the label families. Equality of the coordinate sum of a queen colour to a single empty column class forces $h$ even: each colour has exactly $h$ odd columns, whereas an empty class of size $2h$ has even sum.
 
-Translate to $(b,\eta)$, scale to column parity sums $1,-1$, and write $2t$ for the high-row sum. In the order $X_0,X_1,R_H,R_L,D_0,S_0,D_1,S_1$ the first moments are
-\[ (1,-1,2t,0,-1,1,1,-1). \]
+Translate to $(b,\eta)$, scale to column parity sums $1,-1$, and write $2\tau$ for the high-row sum. In the order $X_0,X_1,R_H,R_L,D_0,S_0,D_1,S_1$ the first moments are
+\[ (1,-1,2\tau,0,-1,1,1,-1). \]
 The weight-two identities give equal difference and sum second moments $l_i$ in each colour. Write $a_i=p_2(X_i)$. Solving the same eight independent cubic equations used in \eqref{eq:centre-cubic-moments}, the two unused equations give $l_1-l_0=(m-1)(a_0-a_1)$. Now move the column origin for each colour to its own queen mean. In these coordinates its two label pools have mean zero; denote their cubics by $d_i,s_i$. The same cubic solution gives
 \[
  d_0+s_0=d_1+s_1,\qquad
@@ -140,20 +147,45 @@ The weight-two identities give equal difference and sum second moments $l_i$ in 
 \]
 The symbolic checker (\file{code/frame/check_single_repeat_moments.py}) evaluates these expressions with free second moments.
 
-The one-matched-axis lemma gives $d_i^2=s_i^2$. If one colour has the row reflection, then $d_i+s_i=0$ in both colours. Applying the lemma to the transposed low-row grid of each colour gives the common row reflection about $\eta$. Otherwise both colours have the column reflection about their own means, with equal sums and differences in those coordinates.
+Lemma~\ref{lem:one-matched-coordinate} gives $d_i^2=s_i^2$. If one colour has the row reflection, then $d_i+s_i=0$ in both colours. Applying the lemma to the transposed low-row grid of each colour gives the common row reflection about $\eta$. Otherwise both colours have the column reflection about their own means, with equal sums and differences in those coordinates.
 
 \subsubsection{Excluding common row reflection}\label{hb:centred-even-square:excluding-common-row-reflection}
 
 Transpose the board, take $\eta$ as the origin on the reflected axis, and keep raw coordinates on the other axis. Then $\eta$ is an integer, since the low empty class has a single board parity. The full common label multiset covers the grid with the $k=2m$ empty coordinates $C$ on the other axis and the symmetric hull $J$ of the actual empty coordinates on the reflected axis. Its size is $k,k+1$ or $k+2$ by the perimeter bound. Exactly the high class can gain reflected partners. The common label mean is the midpoint $b$, since the total occupied coordinate mean on the other axis is $b$.
 
-A hull of size $k$ would make both the empty and occupied axes have mean $\eta$, contradicting $\eta\ne b$. For a hull of size $k+2$, the two added indices have sum $k(2\eta-(2k-1))$ in coordinates relative to $\eta$. Each absolute value is at most $(2k-1+|2\eta-(2k-1)|)/2$. Thus $|2\eta-(2k-1)|=1$; by a board reflection take $\eta=k-1$. The largest radius $A$ is at most $k-1$, since $A=k$ would require the two additions $-k$ and zero, whereas an even-sized symmetric hull contains no zero. The enlarged parity class has $m+2$ members, the other $m$. Apply Appendix~\ref{hb:eight-unequal:applying-the-identities-on-the-board}
+A hull of size $k$ would make both the empty and occupied axes have mean $\eta$, although $\eta$ is integral and $b$ is a half-integer. For a hull of size $k+2$, the two added indices have sum $k(2\eta-(2k-1))$ in coordinates relative to $\eta$. Each absolute value is at most $(2k-1+|2\eta-(2k-1)|)/2$. Thus $|2\eta-(2k-1)|=1$; by a board reflection take $\eta=k-1$. The largest radius $A$ is at most $k-1$, since $A=k$ would require the two additions $-k$ and zero, whereas an even-sized symmetric hull contains no zero. The enlarged parity class has $m+2$ members, the other $m$. Apply Appendix~\ref{hb:eight-unequal:applying-the-identities-on-the-board}
 with $J$ as its column set and $C$ as its row set. In the original board
 these are the enlarged row set centred at $\eta$ and the empty columns
 in their original coordinates, respectively. The latter axis has single
 occupancy on its complement and mean $b$ on its empty set. On the former
 axis it is the high class that gained two reflected partners. The bound
 $A<k$ just proved takes the place of that appendix's restriction on
-which class can contain a radius $k$. Its symmetric alternatives are excluded by the same boundary descent and board-energy calculation. In the signed-block alternatives $r=1$, $r=m-1$ with odd $C$, and $C=3$ in the final case require $A=k$. All its other exclusions use only the two class sizes, the single occupancy of the other axis, and the upper bound $A\le k$. This excludes the hull of size $k+2$.
+which class can contain a radius $k$. The hull $J$ has integer coordinates relative to $\eta$, with $m+2$
+and $m$ indices in its two parity classes. Each colour's labels cover its
+own parity blocks throughout $J$: adjoining a reflected index preserves
+coverage by that colour because its two label multisets coincide.
+The empty set $C$ on the raw axis and the common label pool both have
+mean $b$. Thus \eqref{eq:hb:eight-unequal:4} holds with $y_0=\min C$.
+
+In the symmetric cases Lemma~\ref{lem:wide-board-exclusion} puts every
+queen on the reflected axis's centre line. For the signed-block cases,
+use the notation of Proposition~\ref{prop:signed-blocks}, including
+$C=A-a$ for the radius difference within the following list.
+\begin{itemize}
+\item The mean identity and \eqref{eq:hb:eight-unequal:3} force $A=k$
+for $r=1$, for $r=m-1$ with $C$ odd, and for $C=3$ in the last
+alternative. Each contradicts $A<k$.
+\item If $d=2mc$, integrality of $A=(2m+1)C/2$ makes $C$ even, giving
+$A>k$. If $d=(r+1)c$ with $r\ge2$, the signed list repeats a radius
+or contains zero. If $r=m-1$ with $C$ even, all columns have one parity.
+Each conclusion is incompatible with $J$.
+\item The remaining $C=2$ case uses the high columns of $J$ and the rows
+odd relative to $y_0$. This block has one colour and its reflected
+targets are covered by that same colour. The lossless-rectangle
+calculation therefore gives step $6-4/m$ between successive labels
+of one parity, impossible for $m\ge4$.
+\end{itemize}
+This excludes the hull of size $k+2$.
 
 If the hull has size $k+1$, it contains zero, so write it as $\{0\}\cup(\pm V)$ with $V>0$ of size $m$. Lemma~\ref{hb:zero-in-hull} gives $L=C=\{0,2k-1\}\cup V\cup(2k-1-V)=H\cup(u+H)$ for a unique $u\in V$ exceeding $(2k-1)/2$, with $|H|=m$ and $H=(2k-1-u)-H$. The one added index $j$ satisfies $j=k(2\eta-(2k-1))$, and $0<|j|<2k-1$. Reflecting the board gives $\eta=k-1$ and $j=-k$. Thus $k$ is the largest radius, so $u=k$ and $H=(k-1)-H\subseteq[0,k-1]$ with $0\in H$. The actual empty coordinates about $\eta$ are $0,k$ and $\pm(H\setminus\{0\})$. Put $I=[0,k-1]\setminus H$. The occupied coordinates on this axis are $\pm I$, and on the other axis $I\cup(k+I)$. In the sum of the two squared label families the half-sum equals the sum of the two occupied-axis square sums. Since $I,H$ have the same size and mean $(k-1)/2$, cancellation gives
 \[

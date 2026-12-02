@@ -14,7 +14,7 @@ If $\delta=3$, the radius $A$ cannot be divisible by three. Otherwise $B$ and al
 
 Let $\delta=1$. The averages of pairs of positive labels, allowing equal labels, include every integer in $[1,m-1]$. Neither $A$ nor $B$ can be such an average, since this would repeat one of the coordinates in the formulas for $L$ or $H^*$. Hence $B\ge m$. Put $p=A-m\ge1$ and $I=[p,p+m]\cap\mathbb Z$. On each axis the full empty set is $I\cup(-I)$ with one index deleted. Indeed, on the positive side the high hull is $p,p+2,\ldots,A$ and the low set is $p+1,p+3,\ldots,A-1$. The two axes may omit different indices.
 
-The minority coordinates are bounded by $m-1$ in absolute value. Consequently its $m$ distinct columns belong to $[-p+1,p-1]$ together with at most the one deleted point. Hence $2p\ge m$.
+The minority coordinates are bounded by $m-1$ in absolute value. Consequently their $m$ distinct columns belong to $[-p+1,p-1]$ together with at most the one deleted point. Hence $2p\ge m$.
 
 Let $K=\{-m,-m+2,\ldots,m\}$ and let $a,b$ count its missing difference and sum labels respectively. There are at most $a$ majority difference occurrences outside $K$, and at most $b$ majority sum occurrences outside $K$. For a missing difference of magnitude $r\le m$, the two squares $I^2,(-I)^2$ supply $2(m+1-r)$ distinct sum labels before the deletions. Removing one column and one row loses at most two. All these sums have magnitude at least $2p+r$. If $r=0$ and $2p=m$, at most two are in $K$, still forcing at least $2m-2>m+1$ majority sums outside $K$. Thus zero cannot be missing. The same argument for a missing sum uses $I\times(-I)$ and $(-I)\times I$, with disjoint positive and negative differences. We obtain
 \[
@@ -39,4 +39,4 @@ For $m\ge16$ and $0\le q\le8$, we have $\partial F_q/\partial q=-9m^2+12(q-1)m-3
 \[
  F_8(m)=4t^3+126t^2+1154t+2352>0.
 \]
-This contradiction excludes the remaining spacing and thus the enlarged high hull.
+The checker \file{code/frame/check_odd_half_symmetry.py} verifies the identity $F_q(m)=6(\mathrm{lower}-\mathrm{upper})$, the derivative sign, and the expansion of $F_8(m)$. This contradiction excludes the remaining spacing and thus the enlarged high hull.

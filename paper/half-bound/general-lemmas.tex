@@ -1,13 +1,13 @@
 \section{General reflection and boundary-descent lemmas}\label{hb:general-lemmas}
 
 This appendix collects the reflection and boundary-descent results used
-across multiple congruence classes in Appendices~\ref{app:odd-details}--\ref{hb:aligned-anti-reflection}.
+across multiple congruence classes in Appendices~\ref{app:odd-details}--\ref{hb:aligned-frame}.
 
 \subsection{Even-sided squares and wide rectangles}\label{hb:sharp-squares:diagonal-coverage-of-an-even-sided-square-grid}
 
 \begin{gridlemma}[Reflection on an even-sided square]\label{lem:quarter-sharp-square}
-Let $g$ be odd. Let $X,Y,D,S$ be finite sets of real numbers of sizes
-$g+1,g+1,g,g$. Suppose every $(x,y)\in X\times Y$ has $y-x\in D$ or
+Let $g$ be positive and odd. Let $X,Y$ be sets of $g+1$ real coordinates
+and $D,S$ multisets of $g$ real diagonal labels each. Suppose every $(x,y)\in X\times Y$ has $y-x\in D$ or
 $y+x\in S$. After translating the axes by their respective means and
 translating the labels accordingly,
 \[
@@ -21,7 +21,7 @@ diagonal sets are arbitrary, so the lemma also applies within a single
 residue class.
 
 \begin{proof}
-Pair the difference and sum labels arbitrarily to obtain $g$ points.
+The perimeter requires $2g$ distinct lines, so every label occurs once in its family. Pair the difference and sum labels arbitrarily to obtain $g$ points.
 Their coordinate means equal the corresponding grid means by
 Lemma~\ref{hb:grid-bound}. After translation all four sets have mean zero.
 For odd $r$ from $3$ through $g$, assume inductively that every lower odd
@@ -87,9 +87,9 @@ $c_j=[z^j](1-z^2)^g$, and $f_j=[z^j](1-z)^{g-r}(1+z)^g$. For every odd
 $j\in[g+1-r,g+1]$, subtracting the two identities and multiplying by
 $r/2$ gives
 \begin{equation}\label{eq:hb:wide-frames:1}
- {\bf1}_{r\text{ odd}}\,c_{j+r}p_r(X)-f_j\big(p_r(D)-p_r(S)\big)=0.
+ \mathbf{1}_{r\text{ odd}}\,c_{j+r}p_r(X)-f_j\big(p_r(D)-p_r(S)\big)=0.
 \end{equation}
-At $r=1$, $p_1(X)=0$ and $f_{g+1}\ne0$, giving $p_1(D)=p_1(S)$. For even
+At $r=1$, $p_1(X)=0$ and $f_{g+1}=(-1)^{g/2}\binom{g-1}{g/2}\ne0$, giving $p_1(D)=p_1(S)$. For even
 $r\ge2$, the odd indices $g-1,g+1$ satisfy $(f_{g-1},f_{g+1})\ne(0,0)$ by
 Lemma~\ref{hb:binomial-recurrence}(\ref{bin:sym}) (with $g-1\in[0,N-1]$),
 giving $p_r(D)=p_r(S)$.
@@ -104,9 +104,9 @@ for $r\ge5$, the interval contains an interior odd triple
 $\{j-2,j,j+2\}\subset[0,N]$ and
 Lemma~\ref{hb:binomial-recurrence}(\ref{bin:indep}) applies. Thus
 $p_r(X)=0$ and $p_r(D)=p_r(S)$ for all $r\le g$, and Newton's identities
-give $D=S$. At $r=g+1$, comparing at $j=g-1$ ($a=2$) leaves only
+give $D=S$. Their label terms therefore cancel at every weight. At $r=g+1$, comparing at $j=g-1$ ($a=2$) leaves only
 $c_{2g}p_{g+1}(X)=0$ with $c_{2g}\ne0$. All odd moments of $X$ through
-$g+1$ vanish, so $X=-X$.
+$g+1$ vanish, so $X=-X$ in the translated frame. Returning to board coordinates gives $X=2t-X$ and $S=D+2t$.
 \end{proof}
 
 \begin{gridlemma}[Augmented column reflection]\label{lem:augmented-column-reflection}
@@ -130,7 +130,7 @@ from $-h^2$ (weight $r-2$) cancels identically. Putting $j=m+1-p$ (odd,
 in $[m+1-r,m-1]$), $c_j=[z^j](1-z^2)^m$, and
 $f_j=[z^j](1-z)^{m-r}(1+z)^m$, the difference gives
 \[
- {\bf1}_{r\text{ odd}}\,c_{j+r}p_r(Z)-f_j\big(p_r(D)-p_r(S)\big)=0.
+ \mathbf{1}_{r\text{ odd}}\,c_{j+r}p_r(Z)-f_j\big(p_r(D)-p_r(S)\big)=0.
 \]
 For even $r$, $(f_{m-3},f_{m-1})\ne(0,0)$ by
 Lemma~\ref{hb:binomial-recurrence}(\ref{bin:sym}), so $p_r(D)=p_r(S)$.
@@ -222,8 +222,8 @@ $P=\{\delta,3\delta,\ldots,(2m-1)\delta\}$.
 Let $k=2m\ge4$ be even, and consider $k$ queens on $Q_{2k}$ occupying $k$
 distinct rows, with empty row set $R$. Suppose that in coordinates
 centred at an integral column origin $t$ and the half-integer board row
-midpoint $b=(2k-1)/2$, the $k$ difference labels and $k$ sum labels form
-one symmetric multiset $L=-L$ covering $X\times R$, where $X=-X\subset\mathbb{Z}$
+midpoint $b=(2k-1)/2$, the queens' difference multiset and their sum multiset both equal
+$L=-L$ and cover $X\times R$, where $X=-X\subset\mathbb{Z}$
 has size $k+2$ and $R=-R$. Then all $k$ queens lie in column $t$ (hence
 no such placement can have fewer than $2k-1$ empty columns).
 \end{gridlemma}
@@ -263,8 +263,9 @@ extreme column and one open horizontal side. Row $0$ forces label $A$
 (since $-A$ is tangent), whose second hit on the open upper side is at
 $x=A-W$, so $|A-W|\le a$. Each label is uniquely matched to a row $y$ as
 $y+A$ or $y-A$. If $W<A+a$, serving an opposite-column pair at radius $a$
-with that label requires a row at distance $A-a$ from $y$, with direction
-fixed by the label's sign choice. Covering all $g$ such pairs gives a
+with label $y+\varepsilon A$, $\varepsilon=\pm1$, requires a row at
+$y+\varepsilon(A-a)$ or $y+\varepsilon(A+a)$. The latter lies outside
+the row interval, whose span is $W$. Covering all $g$ such pairs gives a
 permutation of $R$ along edges of length $A-a$. The graph of these edges
 is a union of paths, so each cycle is a transposition. Writing $H$ for
 the pair midpoints, $R=H\pm(A-a)/2$ and $L=H\pm(A+a)/2$. The upper and

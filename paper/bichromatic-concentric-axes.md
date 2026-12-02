@@ -2,7 +2,7 @@
 
 **Proposition.** Write $n=4m+2\equiv2\pmod{32}$ and $h=m/2$. In the [residue normalization](bichromatic-odd-half-quarters.md), a bichromatic half-size cover cannot have $(d_0,s_0)=(h-1,h+2)$. The other possible pair is $(h+1,h)$.
 
-Orders 2, 34 and 66 are already resolved. Assume $m\ge24$. On each axis let $H$ denote the $m+1$ high empty coordinates and $L$ the $m$ low empty coordinates. The minority has $m$ queens. Its diagonals cover each high-by-low grid. All queens occupy distinct rows and distinct columns. In the proposed pattern the two odd residue squares of side $h$ each use at most $h-1$ differences of residue zero and $h-1$ sums of residue two. The [two-square lemma](q130-concentric.md) gives a common centre. The radii of the two squares differ because their endpoints lie in different classes modulo four. In coordinates about the common centre the two low axis sets coincide and are symmetric. The centre coordinates on the board are odd integers, since they are midpoints of odd endpoints congruent modulo four. Thus the low coordinates are even and the high coordinates odd after translation.
+Orders 2 and 34 are already resolved. Assume $m\ge16$. On each axis let $H$ denote the $m+1$ high empty coordinates and $L$ the $m$ low empty coordinates. The minority has $m$ queens. Its diagonals cover each high-by-low grid. All queens occupy distinct rows and distinct columns. In the proposed pattern the two odd residue squares of side $h$ each use at most $h-1$ differences of residue zero and $h-1$ sums of residue two. The [two-square lemma](q130-concentric.md) gives a common centre. The radii of the two squares differ because their endpoints lie in different classes modulo four. In coordinates about the common centre the two low axis sets coincide and are symmetric. The centre coordinates on the board are odd integers, since they are midpoints of odd endpoints congruent modulo four. Thus the low coordinates are even and the high coordinates odd after translation.
 
 ## Reflection in the shorter axis
 
@@ -26,13 +26,13 @@ H^*=\{\pm A\}\cup\{\pm(p-B):p\in P\}.
 $$
 In particular $\delta=\min P$ is the same on both axes, and so is $H^*$. Each minority coordinate, half the sum or difference of two odd multiples of $\delta$, is divisible by $\delta$. The $m$ distinct minority columns and $n=4m+2$ give $m\le\lceil n/\delta\rceil$. Since $\delta$ is positive and odd, it is 1 or 3.
 
-If $\delta=3$, the radius $A$ cannot be divisible by three. Otherwise $B$ and all $m+1$ high empty columns would also be divisible by three, besides the $m$ distinct minority columns. The high hull splits equally between residues 1 and 2 modulo three, so both residues occur on both high axes after one omission. Write $d_i,s_i$ for the distinct majority labels by residue modulo three. Sum the four perimeter inequalities on the high-by-high grids with axis residues in $\{1,2\}$. Their right sides total $4(m+1)-8=4m-4$, while the left sides total $\sum(d_i+s_i)+d_0+s_0$. This gives $d_0+s_0\ge2m-6$. A majority queen contributes at most once unless both its coordinates are multiples of three. There are at most $\lceil n/3\rceil-m$ such columns available. Thus $2m-6\le1+\lceil(4m+2)/3\rceil$, impossible for $m\ge24$.
+If $\delta=3$, the radius $A$ cannot be divisible by three. Otherwise $B$ and all $m+1$ high empty columns would also be divisible by three, besides the $m$ distinct minority columns. The high hull splits equally between residues 1 and 2 modulo three, so both residues occur on both high axes after one omission. Write $d_i,s_i$ for the distinct majority labels by residue modulo three. Sum the four perimeter inequalities on the high-by-high grids with axis residues in $\{1,2\}$. Their right sides total $4(m+1)-8=4m-4$, while the left sides total $\sum(d_i+s_i)+d_0+s_0$. This gives $d_0+s_0\ge2m-6$. A majority queen contributes at most once unless both its coordinates are multiples of three. There are at most $\lceil n/3\rceil-m$ such columns available. Thus $2m-6\le1+\lceil(4m+2)/3\rceil$, impossible for $m\ge16$.
 
 ## The interval case
 
 Let $\delta=1$. The averages of pairs of positive labels, allowing equal labels, include every integer in $[1,m-1]$. Neither $A$ nor $B$ can be such an average, since this would repeat one of the coordinates in the formulas for $L$ or $H^*$. Hence $B\ge m$. Put $p=A-m\ge1$ and $I=[p,p+m]\cap\mathbb Z$. On each axis the full empty set is $I\cup(-I)$ with one index deleted. Indeed, on the positive side the high hull is $p,p+2,\ldots,A$ and the low set is $p+1,p+3,\ldots,A-1$. The two axes may omit different indices.
 
-The minority coordinates are bounded by $m-1$ in absolute value. Consequently its $m$ distinct columns belong to $[-p+1,p-1]$ together with at most the one deleted point. Hence $2p\ge m$.
+The minority coordinates are bounded by $m-1$ in absolute value. Consequently their $m$ distinct columns belong to $[-p+1,p-1]$ together with at most the one deleted point. Hence $2p\ge m$.
 
 Let $K=\{-m,-m+2,\ldots,m\}$ and let $a,b$ count its missing difference and sum labels respectively. There are at most $a$ majority difference occurrences outside $K$, and at most $b$ majority sum occurrences outside $K$. For a missing difference of magnitude $r\le m$, the two squares $I^2,(-I)^2$ supply $2(m+1-r)$ distinct sum labels before the deletions. Removing one column and one row loses at most two. All these sums have magnitude at least $2p+r$. If $r=0$ and $2p=m$, at most two are in $K$, still forcing at least $2m-2>m+1$ majority sums outside $K$. Thus zero cannot be missing. The same argument for a missing sum uses $I\times(-I)$ and $(-I)\times I$, with disjoint positive and negative differences. We obtain
 $$
@@ -41,8 +41,20 @@ $$
 $$
 If $a>0$, some missing magnitude is at most $m-2\lfloor(a-1)/2\rfloor$. Thus $b\ge2a-4$, which also holds at $a=0$. Likewise $a\ge2b-4$. It follows that $a,b\le4$ and every missing magnitude is at least $m-2$.
 
-At least $N=2m-7$ queens have both labels in $[-m,m]$. In either family, the sum of squares of their labels is at most
-$$T=\sum_{i=-m}^m i^2+4\big(m^2-(m-2)^2\big).$$
-Indeed all odd labels occur once. Each absent even label removes at least $(m-2)^2$ and permits at most one additional occurrence of square at most $m^2$. For any $N$ of these queens the identity $2(x^2+y^2)=(y-x)^2+(y+x)^2$ gives $\sum(x^2+y^2)\le T$. Distinct integer coordinates on both axes give $\sum(x^2+y^2)\ge N(N^2-1)/6$, using the $N$ closest integers to zero on each axis. Writing $t=m-24$, the difference between this lower bound and $T$ is
-$$\tfrac23t^3+33t^2+\tfrac{1393}{3}t+1312>0.$$
-This excludes unit spacing and proves the proposition.
+Let $q_D\le a$ and $q_S\le b$ count the majority queens whose difference or sum label, respectively, lies outside $K$. Let $q$ count the majority queens with at least one label outside $K$. Then $q\le q_D+q_S\le a+b\le8$. Retain all $m$ minority queens and those majority queens whose two labels belong to $K$. These $N=2m+1-q$ queens all have both labels in $[-m,m]$. Among the $m+1-q_D$ majority differences in $K$, all $m+1-a$ present members of $K$ contribute one occurrence each, leaving $a-q_D\ge0$ additional occurrences of square at most $m^2$, while each of the $a$ absent members removes at least $(m-2)^2$. Add the $m$ odd minority differences once each. Discarding from the counted majority differences those belonging to queens whose sum lies outside $K$ can only decrease the square sum. Thus
+$$
+ \sum t^2\le \sum_{i=-m}^m i^2+a\bigl(m^2-(m-2)^2\bigr)-q_Dm^2
+$$
+over these $N$ queens, and the same bound with $b,q_S$ holds for $\sum s^2$. Averaging the two bounds via $2(x^2+y^2)=(y-x)^2+(y+x)^2$ and using $a+b\le8$ and $q_D+q_S\ge q$ yields
+$$
+ \sum(x^2+y^2)\le \sum_{i=-m}^m i^2+16(m-1)-\frac{q}{2}m^2.
+$$
+On the other hand, distinct integer coordinates on both axes give $\sum(x^2+y^2)\ge N(N^2-1)/6$, using the $N$ closest integers to zero on each axis. Six times the difference between the lower and upper bounds is
+$$
+ F_q(m)=4m^3+(6-9q)m^2+\bigl(6(q-1)^2-100\bigr)m+(1-q)^3-(1-q)+96.
+$$
+For $m\ge16$ and $0\le q\le8$, we have $\partial F_q/\partial q=-9m^2+12(q-1)m-3(q-1)^2+1<0$, so $F_q(m)\ge F_8(m)$. Writing $t=m-16\ge0$,
+$$
+ F_8(m)=4t^3+126t^2+1154t+2352>0.
+$$
+The [symbolic checker](../code/frame/check_odd_half_symmetry.py) verifies the identity $F_q(m)=6(\mathrm{lower}-\mathrm{upper})$, the derivative sign, and the expansion of $F_8(m)$. This contradiction excludes the remaining spacing and thus the enlarged high hull.

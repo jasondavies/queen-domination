@@ -33,10 +33,10 @@ In the alternative in which the original rows and columns were identical, we obt
 
 In both cases we now use the physical column and row, measured from $k-1$,
 for every coordinate and diagonal label. The board axes are $[1-k,k]$,
-and both empty coordinate sets are $X=H\cup L=-X$. On this symmetric square retain only distinct paired labels in both families. The targets with labels $(d,s),(d,-s),(-d,s),(-d,-s)$ all occur. Both families retain zero. The sum family loses at least two occurrences since its total is $2k$, and neither family has more than $k$ occurrences. The perimeter then forces exactly $k$ distinct paired differences and $k-2$ distinct paired sums. In particular all the odd labels $L$ are retained. The two discarded sum occurrences $u,v$ total $2k$ and each is at most $2k$, so both are nonnegative and
+and both empty coordinate sets are $X=H\cup L=-X$. On this symmetric square retain only distinct paired labels in both families. The targets with labels $(d,s),(d,-s),(-d,s),(-d,-s)$ all occur. Both families retain zero. The sum family loses at least two occurrences since its total is $2k$, and neither family has more than $k$ occurrences. The perimeter then forces exactly $k$ distinct paired differences and $k-2$ distinct paired sums. In particular all the odd labels $L$ are retained. Remove one occurrence of each retained sum. The two remaining occurrences $u,v$ are even, since the minority uses every odd label of $L$ exactly once. They total $2k$ and each is at most $2k$, so both are nonnegative and
 \[U=u^2+v^2\le4k^2.\]
 
-Write $H_2,L_2$ for the square sums of the corresponding coordinate sets. Write $P,Q$ for the square sums of the retained \emph{even} sums and the even differences, respectively. On the full square there are $k-2,k$ retained labels. On $H\times H$ there are $m-1,m+1$ even labels. All these label sets sum to zero. Apply the \HBref{hb:shifted-axes}{saturated square identity} to the two squares, reflecting one axis to place the smaller label family in the difference role. It gives
+Write $H_2,L_2$ for the square sums of the corresponding coordinate sets. Write $P,Q$ for the square sums of the retained \emph{even} sums and the even differences, respectively. On the full square there are $k-2,k$ retained labels. On $H\times H$ there are $m-1,m+1$ even labels. All these label sets sum to zero. Apply Lemma~\ref{lem:shifted-axes} to the two squares, reflecting one axis to place the smaller label family in the difference role. It gives
 \[
  Q+L_2=\frac4{k+1}(H_2+L_2)+\frac{k}{k-2}(P+L_2),\qquad
  Q=\frac4{m+2}H_2+\frac{m+1}{m-1}P.
@@ -60,6 +60,6 @@ Inserting these bounds into \eqref{eq:odd-two-squares} gives
 U-4k^2\ge
 \frac{m(14m^4-57m^3-22m^2+12m+8)}{6(m+1)(m+2)}>0.
 \]
-For $m\ge8$, $m(14m-57)>22$ makes the numerator positive.
+For the present $m\ge16$, $m(14m-57)>22$ makes the numerator positive.
 This contradicts $U\le4k^2$, completing the proof for all boards of order
 $2$ modulo $8$.

@@ -17,14 +17,14 @@ For odd $a$ the coefficient in question is proportional to $f_a=[t^a](1-t)^{m-j}
 
 The \HBref{odd:profiles}{parity count} gives $m+1$ majority queens and $m$ minority queens, with all occupied rows and all occupied columns distinct. Both axes have the same empty-line profile. Suppose it is $m+2,m-1$, and write $C_H,R_H$ for the larger column and row sets and $C_L,R_L$ for the smaller ones. The majority covers $C_H\times R_H$ diagonally. The minority covers $C_H\times R_L$ and $C_L\times R_H$ diagonally.
 
-The extremes of $C_H\times R_H$ bound a square. Unequal spans would put $2(m+2)$ targets on the longer span's two extreme lines, with each of the $2(m+1)$ majority diagonal occurrences hitting at most one. The square has $4(m+1)$ boundary targets, so every majority diagonal occurrence covers two and every boundary target is covered exactly once. In particular the $m+1$ majority differences and $m+1$ majority sums are each distinct sets, and $m+1$ is odd. Applying Lemma~\ref{lem:quarter-sharp-square} with $g=m+1$ centres the square at its common axis mean and gives $C_H=R_H=-C_H$. The centre coordinates are integers since each extreme pair has one parity.
+The extremes of $C_H\times R_H$ bound a square. Unequal spans would put $2(m+2)$ targets on the longer span's two extreme lines, with each of the $2(m+1)$ majority diagonal occurrences hitting at most one. The square has $4(m+1)$ boundary targets, so every majority diagonal occurrence covers two and every boundary target is covered exactly once. In particular the $m+1$ majority differences and $m+1$ majority sums are each distinct sets, and $m+1$ is odd. Applying Lemma~\ref{lem:quarter-sharp-square} with $g=m+1$ translates each axis to its own mean and gives $C_H=R_H=-C_H$. The centre coordinates are integers since each extreme pair has one parity.
 
 Let $F$ and $G$ be the monic root polynomials of the $m$ minority difference and sum labels, counting multiplicities. Applying Lemma~\ref{lem:reflected-poly-eq} to $C_H\times R_L$ gives $F=G$. Transpose $C_L\times R_H$. Its sum labels are unchanged and its difference labels are negated, so Lemma~\ref{lem:reflected-poly-eq} gives $(-1)^m F(-t)=G(t)$. Both minority label multisets therefore coincide and are invariant under negation. In particular the diagonal coverage of the minority is invariant under reflection of the row coordinate, and covers
 \[C_H\times Y,\qquad Y=R_L\cup(-R_L).\]
 
-In the translated coordinates both colours have mean row coordinate zero. Indeed the \HBref{hb:grid-bound}{grid mean identity} applies with equality to both grids using $R_H$, and the even set $R_H$ has mean zero. The occupied rows occur once each, so their coordinates sum to zero. Writing $k=2m+1$ and $s$ for the first board row, the small empty row set consequently has sum
+In the translated coordinates both colours have mean row coordinate zero. Indeed the \HBref{hb:grid-bound}{grid mean identity} applies with equality to both grids using $R_H$, and $R_H$ has even size and mean zero. The occupied rows occur once each, so their coordinates sum to zero. Writing $k=2m+1$ and $s$ for the first board row, the small empty row set consequently has sum
 \[\sigma=\sum_{r\in R_L}r=\sum_{r=s}^{s+2k-1}r=k(2s+2k-1).\]
-Thus $\sigma$ is odd and $|\sigma|\ge k$. As $R_L$ is a single parity class, its elements are odd.
+Thus $\sigma$ is odd and $|\sigma|\ge k$. Since $|R_L|=m-1$ is odd and its elements have a common parity, all are odd.
 
 Diagonal coverage of $C_H\times Y$ by $m$ queens gives $(m+2)/2+\lceil |Y|/2\rceil\le m+1$. Hence $|Y|\le m$. The set $Y$ is symmetric and consists of nonzero odd integers. Its size is even and at least $|R_L|=m-1$, so $|Y|=m$. The one element omitted from $Y$ to form $R_L$ is $-\sigma$, and both $\pm \sigma$ belong to $Y$. Those two rows are separated by at least $2k=n$, exceeding the column span of $C_H$. Each minority diagonal therefore covers at most one of the $2(m+2)$ targets in these rows. There are at most $2m$ minority diagonals, a contradiction.
 
@@ -62,7 +62,7 @@ To see that the minority queens have zero covariance, delete one element of the 
 
 With the same origins, put $d_i=a_i-h_i$ and $B=h_x^2-h_y^2$. Then
 \[ B(h_x^2-d_x^2)=0,\qquad B a_xa_y=0. \]
-Consequently either $|h_x|=|h_y|$ and $|d_x|=|d_y|$, or $a_i\in\{0,2h_i\}$ on each axis and $a_i=0$ on at least one. On any axis with $a_i=0$, the two colours share the minority coordinate mean. This mean is an integer by their coprime sizes. When the high empty coordinates are even in the original board coordinates, the common mean is odd: in centred coordinates the occupied lines and low empty lines each sum to zero, hence $h_i=k(2s+2k-1)$ is odd for the integral first board index $s$.
+Consequently either $|h_x|=|h_y|$ and $|d_x|=|d_y|$, or $a_i\in\{0,2h_i\}$ on each axis and $a_i=0$ on at least one. On any axis with $a_i=0$, the two colours share the minority coordinate mean. This mean is an integer by their coprime sizes. When the high empty coordinates are even in the original board coordinates, the common mean is odd: in centred coordinates the occupied lines and low empty lines each sum to zero, hence $h_i=k(2s+2k-1)$ is odd for the integral first board index $s$. It sums an odd number of translated high indices, all of the same parity. They are therefore odd, so their common translation from even board indices is odd.
 
 Use~\eqref{hb:moment-equation} at weights $2,3,4$, with
 $T=m/2$ and $g$ diagonal occurrences of each slope on a given grid.
@@ -87,7 +87,22 @@ Full empty grid & $(2m+1)\times(2m+1)$ & $2m+1$ (both colours)\\
 $C_L\times R_L$ & $m\times m$ & $m+1$ (majority)\\\bottomrule
 \end{tabular}
 \end{center}
-We eliminate the new moments to obtain restrictions on the lower ones.
+The table gives the monomial multipliers for the equations used as
+pivots, including the weight-five specialization used below. A dash
+means that no pivot is taken from that grid. The low majority grid
+contributes no pivots.
+\begin{center}\small
+\begin{tabular}{@{}cllll@{}}\toprule
+Weight & $C_H\times R_L$ & $C_L\times R_H$ & $C_H\times R_H$ & Full grid\\\midrule
+2 & $y,x$ & $x$ & $1$ & ---\\
+3 & $y^2,xy$ & $y^2,xy$ & $y,x$ & $y,x$\\
+4 & $y^3,xy^2,x^2y$ & $xy^2,x^3$ & $y^2$ & ---\\
+5 & $y^4,xy^3,x^2y^2,x^3y$ & $y^4,xy^3$ & $y^3,xy^2$ & ---\\\bottomrule
+\end{tabular}
+\end{center}
+At weight two the free moments are those of $R_L,S_{\rm min},D_{\rm maj},S_{\rm maj}$.
+At weight four they are those of $D_{\rm maj},S_{\rm maj}$. The pivots
+determine all eight moments at weights three and five.
 The coefficients of the eight unknowns are independent of all lower moments. In the lower moments substitute $d_y^2=d_x^2-h_x^2+h_y^2$ from the preceding section. Elimination at weights two, three and four uses minor determinants
 \[
 \begin{gathered}
@@ -96,7 +111,7 @@ The coefficients of the eight unknowns are independent of all lower moments. In 
  \frac{T^3(2T+1)^2}{512(T+1)^2(T+2)^2(2T-3)^2(2T-1)^2}.
 \end{gathered}
 \]
-All are nonzero for $T\ge2$. At weight four the $x^2$ equation on $C_H\times R_H$ and the unmultiplied equation on $C_L\times R_L$ give, respectively, the following right sides for zero.
+All are nonzero for $T\ge2$. At weight four the $x^2$ equation on $C_H\times R_H$ and the unmultiplied equation on $C_L\times R_L$ give the following residuals, both of which vanish.
 \[
 -\frac{4(T+1)}{(2T+1)^2}B(h_x^2-d_x^2),\qquad
 \frac{4T(T+1)}{(2T+1)^2}B a_xa_y.
@@ -156,14 +171,14 @@ Both colours' diagonals are now invariant under column reflection. Hence their u
 
 \subsection{Excluding unequal absolute high sums}\label{hb:odd-half-frames:excluding-unequal-absolute-high-sums}
 
-\begin{gridlemma}\label{lem:odd-signs}For $m\ge8$, a bichromatic half-size cover must satisfy $|h_x|=|h_y|$ and $|d_x|=|d_y|$.\end{gridlemma}
+\begin{gridlemma}\label{lem:odd-signs}Let $n=4m+2$ with $4\mid m$ and $m\ge8$. In the surviving $(m+1,m)$ empty-line profile, a bichromatic half-size cover must satisfy $|h_x|=|h_y|$ and $|d_x|=|d_y|$.\end{gridlemma}
 
 \begin{proof} Retain the conclusions obtained under the contrary assumption, and orient the shared axis so its origin is original column $k$. Write $h_x=-k$ and $h_y=kw$ for the odd integer $w$ with $|w|\ge3$. Let $l=l_x=l_y$, and let $b,f$ denote the square sums of one family of minority and majority labels respectively. The two families coincide within each colour. Set $T=m/2$. The $x^3y$ equation on $C_L\times R_H$ at weight five, in the same specialization, is the following product times $2h_y/(T^2(T+2)(2T-1)^2(4T+1))$:
 \[
 \big(m(m-1)h_y^2-(m-1)l-(T+1)b\big)
 \big(2(2T-1)l+(2T^2-2T+2)b-T(2T-1)f\big)=0 .
 \]
-All low empty column coordinates have absolute value at most $k$, so $l\le mk^2$. The minority labels are $y+\varepsilon_y k$ for the low empty rows, with $\varepsilon_y\in\{-1,1\}$. By Cauchy--Schwarz and equality of the low square sums,
+All low empty column coordinates have absolute value at most $k$, so $l\le mk^2$. For each low empty row $y$, the target $(-k,y)$ is in $C_H\times R_L$ and requires the unique label $y+\varepsilon_y k$, with $\varepsilon_y\in\{-1,1\}$. These labels are distinct by the extreme-column count above. The $m$ rows account for the entire minority pool. By Cauchy--Schwarz and equality of the low square sums,
 \[ b\le l+2k\sqrt{ml}+mk^2\le 4mk^2.\]
 Thus $(m-1)l+(T+1)b\le m(3m+3)k^2<9m(m-1)k^2\le m(m-1)h_y^2$. Only the second factor can vanish.
 
@@ -248,5 +263,5 @@ Return to original board indices and write $t_x,t_y$ for the minority means. The
 
 In minority-centred coordinates the full empty grid now has the form $X\times(-X)$, $|X|=k$. It is invariant under $(x,y)\mapsto(-y,-x)$. When a target needs a sum diagonal, its reflected target needs the opposite sum label on account of their common difference. Consequently the grid remains covered after keeping only the distinct sum labels present together with their negatives. Zero must occur among them: otherwise the $k$ points $(x,-x)$ would require $k$ distinct difference labels, all from the single colour of the raw board antidiagonal $x+y=2e$. Each colour has at most $m+1<k$ queens. Thus the retained sum set has odd size. Its size is at most $k-2$, since size $k$ would make the sum of all occurrences zero, whereas it equals $a_x+a_y=2d\ne0$. The square perimeter has $4k-4$ targets, requiring at least $2k-2$ distinct lines. It follows that exactly $k-2$ sum labels were kept and all $k$ difference labels are distinct.
 
-The two discarded sum occurrences total $2d$. Each lies in an interval of radius $2k-1$ about $\varepsilon=2k-1-2e$, since these are board sum labels translated by $t_x+t_y=2e$. Moreover $d=k(2k-1)-2E=k\varepsilon$. The mean of the two discarded occurrences is $d$, so $(k-1)|\varepsilon|\le2k-1$. Since $k>2$ and $\varepsilon$ is odd, $|\varepsilon|=1$. Of the possibilities $e=k-1,k$, only $k-1$ is even.
+After removing one occurrence of each retained sum label, the two remaining occurrences total $2d$. Each lies in an interval of radius $2k-1$ about $\varepsilon=2k-1-2e$, since these are board sum labels translated by $t_x+t_y=2e$. Moreover $d=k(2k-1)-2E=k\varepsilon$. The mean of the two discarded occurrences is $d$, so $(k-1)|\varepsilon|\le2k-1$. Since $k>2$ and $\varepsilon$ is odd, $|\varepsilon|=1$. Of the possibilities $e=k-1,k$, only $k-1$ is even.
 \end{proof}

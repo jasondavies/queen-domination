@@ -66,8 +66,7 @@ it to the residue grids gives reflection of all the empty rows about
 the board midpoint. The completed rectangular grid then has
 $2m+2$ columns and $2m$ rows. Each of the $4m$ diagonal occurrences
 hits its boundary twice. On its two extreme sides the successive
-positive labels differ by twice the smallest positive label. The
-board width forces the full label set to be the $2m$ consecutive
+positive labels differ by twice the smallest positive label. Distinctness of the occupied rows bounds the label spacing and forces the full label set to be the $2m$ consecutive
 half-integers from $-m+1/2$ to $m-1/2$. Each occupied row lies
 between these endpoints, and the $2m$ rows are distinct. Thus the
 occupied rows and both label families have the same square sum.
@@ -77,13 +76,13 @@ and rectangle arguments, including the small case $m=3$, appear in
 Appendices~\ref{hb:sharp-squares} and~\ref{hb:wide-frames}.
 
 For $1<m<17$ with $m\equiv1\pmod4$, the board orders are
-$n=20,36,52$. At each of these orders the known domination number
-exceeds $2m$~\cite{Neuhaus,Chan}. We may therefore assume
-$m\ge17$. In particular this includes order $68$ ($m=17$), giving an
-analytic proof of $\gamma(Q_{68})=35$ alongside Weakley's upper bound
-\cite[Proposition~21]{Weakley}. The completed grid again has $2m+2$ columns. Let $A>a$
-be the outer radii of its two column parities. The extreme-side
-matches exclude equal row and smaller-column spans. In the
+$n=20,36,52$. Their domination numbers are $11$~\cite[Proposition~21]{Weakley},
+$19$~\cite{Hint,Davies46}, and $27$~\cite{Chan}, respectively. We may therefore assume
+$m\ge17$. In particular this includes order $68$ ($m=17$), where the bichromatic exclusion below,
+the monochromatic exclusion of Theorem~\ref{thm:mono}, and Weakley's upper
+bound~\cite[Proposition~21]{Weakley} give $\gamma(Q_{68})=35$. The completed grid again has $2m+2$ columns. Let $A>a$
+be the outer radii of its two column parities. The extreme-side matches and the two row-parity classes force the full
+row span to be $A+a$ and each row-class span to be strictly less than $2a$. In the
 remaining case translate the lowest empty row to zero. Write $T$ for
 the signed centres of the regular row pairs measured from the frame
 midpoint $D/2$, where $D=A+a$. The common labels and the empty rows in
@@ -96,7 +95,7 @@ the translated coordinates are
 \]
 where the $m-1$ members of $T$ have distinct nonzero magnitudes
 below $a$. The second-moment identities give
-$m\mid(A-a)^2$ with $0<A-a<m$. Choose a prime $p$ for which
+$m\mid(A-a)^2$ with $0<A-a<m$. This is impossible for squarefree $m$, in particular for $m=17$. Otherwise choose a prime $p$ for which
 $v_p(A-a)<v_p(m)$. The grids in residues modulo $p$ force a
 progression in each nonzero residue and hence
 $A+a=3m$, $A-a=p$, $m=p^2$. The two available diagonal residues
