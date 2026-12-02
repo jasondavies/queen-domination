@@ -8,7 +8,7 @@
 \usepackage[hidelinks,bookmarksnumbered]{hyperref}
 \usepackage{bookmark}
 \usepackage{fancyhdr}
-\hypersetup{pdftitle={Dominating even n × n chessboards with n/2 queens},pdfauthor={Jason Davies}}
+\hypersetup{pdftitle={Dominating n × n chessboards with n/2 queens},pdfauthor={Jason Davies}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -23,17 +23,17 @@
 \raggedbottom
 \setlength{\headheight}{14pt}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small Dominating even $n \times n$ chessboards with $n/2$ queens}
+\fancyhead[L]{\small Dominating $n \times n$ chessboards with $n/2$ queens}
 \fancyhead[R]{\small J. Davies}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.2pt}
-\title{Dominating even $n \times n$ chessboards with $n/2$ queens}
+\title{Dominating $n \times n$ chessboards with $n/2$ queens}
 \author{Jason Davies}
 \date{2 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine which even square chessboards can be dominated by half as many
+We determine which square chessboards of even order can be dominated by half as many
 queens as there are rows. The board orders are precisely
 $2,4,6,10,12,18,30,130,238$. We prove Weakley's conjecture that, for
 even $n>4$, every dominating set of $n/2$ queens on the $n\times n$
@@ -46,7 +46,7 @@ We obtain the domination number at every even order through 134.
 \end{abstract}
 
 \section{Introduction}\label{sec:overview}
-Which even chessboards can be dominated by $n/2$ queens?
+For which even orders $n$ can $n/2$ queens dominate an $n\times n$ chessboard?
 Write $Q_n$ for the graph whose vertices are the squares of an $n\times n$
 board, with an edge between squares sharing a row, column or diagonal.
 Its domination number $\gamma(Q_n)$ is the least number of queens that
