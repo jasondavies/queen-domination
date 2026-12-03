@@ -5,7 +5,8 @@
 
   Every even placement occupies all `n/2` even columns and all `n/2` even rows
   plus one odd-odd queen `(ox, oy)`, and its diagonal labels contain four
-  contiguous mod-4 progressions whose complement misses no odd-odd square.
+  contiguous mod-4 progressions. Every odd-odd square with x ≠ ox and y ≠ oy
+  has its difference or sum in the corresponding progression.
   Together with `cover238_indep` (`Cover238.lean`), the nine published
   Neuhaus/Kong adaptations (`140, 144, 146, 160, 162, 176, 178, 220, 222`),
   and Weakley's bounds through `120`, this verifies `i(Q_n) ≤ n/2 + 1`

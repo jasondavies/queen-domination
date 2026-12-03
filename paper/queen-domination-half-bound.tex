@@ -107,7 +107,7 @@ Write $i(Q_n)$ for the minimum size of a dominating set of pairwise nonattacking
 By Theorem~\ref{thm:weakley} and Weakley's classification of independent monochromatic covers, $i(Q_n)=n/2$ at exactly two even orders, $2$ and $10$ (at order four, $i(Q_4)=3$), and $i(Q_n)\ge n/2+1$ at every other even order~\cite[Proposition~19]{Weakley}.
 Weakley's Proposition~21 gives matching independent upper bounds through $n=120$~\cite{Weakley}.
 Section~\ref{sec:sequence} combines nine adaptations of published placements of Neuhaus and Kong with $50$ repository independent placements and the order-238 cover $D_{120}$ to attain $i(Q_n)=n/2+1$ at every even order through $240$ outside $\{2,10\}$.
-Since $\gamma(Q_n)\le i(Q_n)$, this simultaneously gives $\gamma(Q_n)=n/2+1$ at every even $n\le240$ outside the nine equality orders of Theorem~\ref{thm:classification} (for example, $\gamma(Q_{80})=i(Q_{80})=41$, while $\gamma(Q_{130})=65$ and $i(Q_{130})=66$).
+Outside the nine equality orders, Theorem~\ref{thm:classification} gives $\gamma(Q_n)\ge n/2+1$. The matching upper bound through $240$ follows from $\gamma(Q_n)\le i(Q_n)$ (for example, $\gamma(Q_{80})=i(Q_{80})=41$, while $\gamma(Q_{130})=65$ and $i(Q_{130})=66$).
 Four of the accompanying reflected-pair constructions also have removable corner queens giving optimal odd-order covers at $201,225,229,233$.
 
 Together with Weakley's monochromatic exclusions and upper bounds~\cite{Weakley},
@@ -123,8 +123,8 @@ placement of 38 queens then gives $\gamma(Q_{74})=i(Q_{74})=38$.
 
 \begin{corollary}\label{cor:finite}
 \begin{enumerate}\setlength{\itemsep}{0pt}
-\item For every even $n\le240$ outside the nine orders in Theorem~\ref{thm:classification}, $\gamma(Q_n)=n/2+1$. In particular, $\gamma(Q_{240})=121$.
-\item For every even $n\le240$ outside $\{2,10\}$, $i(Q_n)=n/2+1$. In particular, $\gamma(Q_n)=i(Q_n)=n/2+1$ at $n=78,86,94$, and independence costs one extra queen precisely at $4,6,12,18,30,130,238$ in this range ($i(Q_{130})=66$, $i(Q_{238})=120$).
+\item For every positive even $n\le240$ outside the nine orders in Theorem~\ref{thm:classification}, $\gamma(Q_n)=n/2+1$. In particular, $\gamma(Q_{240})=121$.
+\item For every positive even $n\le240$ outside $\{2,10\}$, $i(Q_n)=n/2+1$. In particular, $\gamma(Q_n)=i(Q_n)=n/2+1$ at $n=78,86,94$, and independence costs one extra queen precisely at $4,6,12,18,30,130,238$ in this range ($i(Q_{130})=66$, $i(Q_{238})=120$).
 \item At the odd orders $201,225,229,233,237,239$, we have $\gamma(Q_n)=(n+1)/2$, giving $101$, $113$, $115$, $117$, $119$ and $120$, respectively.
 \end{enumerate}
 \end{corollary}
@@ -1559,54 +1559,19 @@ A single queen dominates $Q_2$ and two suffice on $Q_4$.
 \section{Consequences for the domination sequence}\label{sec:sequence}
 
 Write $a(n)=\gamma(Q_n)$, the sequence
-\href{https://oeis.org/A075458}{A075458}. If a placement dominates $Q_m$,
-adjoining a row and a column and putting a queen at their common corner
-gives
-\[
- a(m+1)\le a(m)+1.
-\]
-In particular, suppose $m$ is odd and $a(m)=(m+1)/2$. If $m+1$ lies
-outside the nine orders in Theorem~\ref{thm:classification}, that theorem
-gives the matching lower bound, so $a(m+1)=(m+1)/2+1$.
-
-\paragraph{Every even order through 134.}
-The orders attaining $a(n)=n/2$ in this range are 2, 4, 6, 10, 12, 18, 30 and 130.
-At every other even order in this range, $a(n)=n/2+1$. Weakley's Proposition~21
-\cite{Weakley} supplies the upper bounds through 122 and at 126 and 132.
-Neuhaus gives $a(134)=68$~\cite[Appendix~C]{Neuhaus}. It remains to
-give the placements at 124 and 128. Throughout this section $(x,y)$
-denotes the column followed by the row.
-
-On $Q_{124}$, take Neuhaus's 61-queen placement on $Q_{121}$
-\cite[Appendix~B, placement~8]{Neuhaus} and retain its centred coordinates
-on the larger board $[-60,63]^2$. Of the 132 uncovered squares, 66 are
-attacked by $(62,-38)$ and the other 66 by $(32,62)$. Adding those two
-queens gives $a(124)=63$.
-
-On $Q_{128}$, start with the 65-queen placement on $Q_{129}$ from
-\cite[p.~17]{OW}. Delete the boundary lines $x=64$ and $y=64$, removing
-$(62,64)$ and $(64,-36)$, and place a queen at $(62,-36)$. There remain
-49 uncovered squares. Of these, 14 lie on $y-x=2$ and 36 on $x+y=28$,
-with their intersection $(13,15)$ counted twice. A queen at the
-intersection gives $a(128)=65$. The complete placements in zero-based
-coordinates are \file{data/frame/q124_63.json} and
-\file{data/frame/q128_65.json}.
-
-\paragraph{Larger even orders.}
-Neuhaus gives $a(4k+1)=2k+1$ for $33\le k\le49$ and for $k=53,55$.
-He also gives $a(m)=(m+1)/2$ for $m=143,163,183$
-\cite[\S3.6 and Appendix~C]{Neuhaus}. The corner extension therefore
-gives $a(n)=n/2+1$ for
-\[
- n=134,138,\ldots,198 \quad\text{(step four)},\qquad
- n=144,164,184,214,222 .
-\]
-Neuhaus had already determined the terms $134,142,\ldots,198$ in steps
-of eight, as well as 214 and 222. Two corner extensions of the 119-queen
-placement on $Q_{238}$ similarly give $a(240)\le121$, and
-Theorem~\ref{thm:classification} gives equality.
+\href{https://oeis.org/A075458}{A075458}. Throughout this section $(x,y)$ denotes the column followed by the row.
 
 \paragraph{Independent placements through 240.}
+Weakley's Proposition~21 supplies the independent upper bounds through $120$~\cite{Weakley}.
+For the $60$ even orders from $122$ to $240$, Table~\ref{tab:sequence-independent}
+supplies nine placements, $D_{120}$ supplies one at $238$, and the repository
+supplies the other $50$. Each uses $n/2+1$ queens. Theorem~\ref{thm:weakley}
+and Weakley's Proposition~19 give the matching independent lower bound outside
+$\{2,10\}$, with $i(Q_4)=3$ handled separately. Outside the nine ordinary
+equality orders, Theorem~\ref{thm:classification} and $a(n)\le i(Q_n)$ now
+give $a(n)=n/2+1$ as well. These are the first two assertions of
+Corollary~\ref{cor:finite}.
+
 Table~\ref{tab:sequence-independent} gives nine orders at which
 $i(Q_n)=a(n)=n/2+1$. Start with the indicated independent placement in
 Neuhaus's Appendix~B or Kong's Appendix~B~\cite{Neuhaus,Kong} and make
@@ -1670,14 +1635,56 @@ example, on $Q_{194}$ the odd queen lies at $(93,101)$ and $88$ of the $97$
 even queens form $44$ half-turn pairs about $(97,97)$).
 In every case the four label sets $X,Y,D,S$ each have $n/2+1$ distinct
 elements (certifying independence), and the diagonal labels contain four
-contiguous progressions modulo four whose complement misses no odd-coordinate
-square (also checked square by square and in Lean).
-Combining these $50$ placements with Weakley's independent upper bounds through
-$120$~\cite[Proposition~21]{Weakley}, Table~\ref{tab:sequence-independent},
-$D_{120}$ on $Q_{238}$, Theorem~\ref{thm:weakley}, and Weakley's
-Proposition~19~\cite{Weakley} gives $i(Q_n)=n/2+1$ for every even $n\le240$
-outside $\{2,10\}$, and hence (with Theorem~\ref{thm:classification})
-$a(n)=n/2+1$ for every even $n\le240$ outside the nine equality orders.
+contiguous progressions modulo four. Every odd--odd square outside the
+additional queen's row and column has its difference or sum in the
+corresponding progression. The additional queen covers its own row and column.
+
+\paragraph{Ordinary covers by corner extension.}
+If a placement dominates $Q_m$,
+adjoining a row and a column and putting a queen at their common corner
+gives
+\[
+ a(m+1)\le a(m)+1.
+\]
+In particular, suppose $m$ is odd and $a(m)=(m+1)/2$. If $m+1$ lies
+outside the nine orders in Theorem~\ref{thm:classification}, that theorem
+gives the matching lower bound, so $a(m+1)=(m+1)/2+1$.
+
+\paragraph{Every even order through 134.}
+The orders attaining $a(n)=n/2$ in this range are 2, 4, 6, 10, 12, 18, 30 and 130.
+At every other even order in this range, $a(n)=n/2+1$. Weakley's Proposition~21
+\cite{Weakley} supplies the upper bounds through 122 and at 126 and 132.
+Neuhaus gives $a(134)=68$~\cite[Appendix~C]{Neuhaus}. We
+give the placements at 124 and 128 below.
+
+On $Q_{124}$, take Neuhaus's 61-queen placement on $Q_{121}$
+\cite[Appendix~B, placement~8]{Neuhaus} and retain its centred coordinates
+on the larger board $[-60,63]^2$. Of the 132 uncovered squares, 66 are
+attacked by $(62,-38)$ and the other 66 by $(32,62)$. Adding those two
+queens gives $a(124)=63$.
+
+On $Q_{128}$, start with the 65-queen placement on $Q_{129}$ from
+\cite[p.~17]{OW}. Delete the boundary lines $x=64$ and $y=64$, removing
+$(62,64)$ and $(64,-36)$, and place a queen at $(62,-36)$. There remain
+49 uncovered squares. Of these, 14 lie on $y-x=2$ and 36 on $x+y=28$,
+with their intersection $(13,15)$ counted twice. A queen at the
+intersection gives $a(128)=65$. The complete placements in zero-based
+coordinates are \file{data/frame/q124_63.json} and
+\file{data/frame/q128_65.json}.
+
+\paragraph{Larger even orders.}
+Neuhaus gives $a(4k+1)=2k+1$ for $33\le k\le49$ and for $k=53,55$.
+He also gives $a(m)=(m+1)/2$ for $m=143,163,183$
+\cite[\S3.6 and Appendix~C]{Neuhaus}. The corner extension therefore
+gives $a(n)=n/2+1$ for
+\[
+ n=134,138,\ldots,198 \quad\text{(step four)},\qquad
+ n=144,164,184,214,222 .
+\]
+Neuhaus had already determined the terms $134,142,\ldots,198$ in steps
+of eight, as well as 214 and 222. Two corner extensions of the 119-queen
+placement on $Q_{238}$ similarly give $a(240)\le121$, and
+Theorem~\ref{thm:classification} gives equality.
 
 The repository also includes $26$ reflected-pair ordinary placements of size
 $n/2+1$ in \file{data/frame/q<n>_<n/2+1>.json} covering the ten orders
@@ -1915,9 +1922,13 @@ identities of Lemma~\ref{lem:quarter-profiles}.
 Lean checks all nine monochromatic half-size placements, the independent
 placement at order~238, the two neighbouring covers at 237 and 239, all $50$
 repository independent placements for even orders in $[122,240]$, and the four
-odd-order optimal covers at $201,225,229,233$, as well as verifying that the
-upper-bound cases of Corollary~\ref{cor:finite} cover every even order through
-$240$ without gaps (\texttt{indep\_upper\_240}).
+odd-order optimal covers at $201,225,229,233$.
+The theorem \texttt{indep\_upper\_240} takes Weakley's independent upper
+bounds through $120$ (\texttt{hW120}) and the nine Neuhaus/Kong adaptations
+in Table~\ref{tab:sequence-independent} (\texttt{hNK}) as hypotheses.
+The Python replay checks the nine adaptations from their published coordinates.
+With these inputs, Lean assembles the independent upper bound at every positive
+even order through $240$ outside $\{2,10\}$.
 For Section~\ref{sec:weights} it enumerates the 57 profiles through
 $n=400\,000$, proves the 49 line-weight exclusions, checks the order-870
 certificate and derives independence for the order-38 profile.
@@ -3955,7 +3966,7 @@ Hexagon preprint (2026).
 \href{https://hexagonmath.org/2612.00146v2}{2612.00146v2}.
 \bibitem{software}
 J.~Davies, \emph{Queen domination}, verification programs, computational certificates and Lean formalization, Git revision
-\href{https://github.com/jasondavies/queen-domination/tree/a744a04d7fb398ab3e4c9c2c59b80c0146bef9ba}{\texttt{a744a04d7fb3}}.
+\href{https://github.com/jasondavies/queen-domination/tree/e1aa5ad39fc283c7c79831f3abd8a9b41f1de22d}{\texttt{e1aa5ad39fc2}}.
 \bibitem{Dubiel}
 S.~Dubiel, Reproducibility artifacts for queen domination at orders
 66, 68, 70 and 72, Zenodo (2026).
