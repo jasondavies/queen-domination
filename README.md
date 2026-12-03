@@ -10,7 +10,7 @@ $$
 
 Weakley gave placements at the first eight orders. The paper supplies a 119-queen placement at order 238. Together with the odd-board theorem of Finozhenok and Weakley, the classification makes 238 the largest board order of either parity at which at most $n/2$ queens suffice.
 
-[Read the paper (PDF)](paper/queen-domination-half-bound.pdf) · [LaTeX source](paper/queen-domination-half-bound.tex) · [Proof notes](paper/weakley-conjecture-4.md) · [Replay the computations](#replay-the-half-board-computations) · [Earlier papers and certificates](#earlier-papers-and-certificates)
+[Read the paper (PDF)](paper/queen-domination-half-bound.pdf) · [Hexagon](https://hexagonmath.org/2612.00256v1) · [LaTeX source](paper/queen-domination-half-bound.tex) · [Proof notes](paper/weakley-conjecture-4.md) · [Replay the computations](#replay-the-half-board-computations) · [Earlier papers and certificates](#earlier-papers-and-certificates)
 
 ![Two 238 × 238 board diagrams showing the 119-queen and independent 120-queen placements.](paper/q238_witnesses.svg)
 
@@ -200,7 +200,7 @@ Running [lean/check_q74.sh](lean/check_q74.sh) builds all 16 modules cleanly fro
 
 ### Top-level layout
 
-- `paper/` contains the four manuscripts and their LaTeX sources. [paper/half-bound](paper/half-bound) contains the proof sections and appendices included by the half-board manuscript.
+- `paper/` contains the four manuscripts and their LaTeX sources.
 - `code/frame/`: Frame-method enumerators, SAT encoders, batch/Modal drivers, closeout auditors, soundness tests, release builders, and standalone replay verifiers (`replay_q{47,51,59,63,66,67,68,70,72,74}_archive.py`). Original $Q_{35}$ `enc.py`/`geom.py` match [revision bc37cb0](https://github.com/jasondavies/queen-domination/tree/bc37cb0a1c0d1f70ba93fe1c6c7eb04d6773e25e/code/frame) and [SHA256SUMS_code_n35run.txt](data/frame/SHA256SUMS_code_n35run.txt); `PROOFS.md` holds the frame proof notes.
 - `code/xcheck35/`: Independent Kissat cross-check for $Q_{35}$.
 - `code/`: Two-stage line-relaxation C/Python pipeline for $Q_{26}/Q_{28}$ (`stage1.c`, `stage1_v.c`, `place.c`, `sat_place.py`, `refcheck.py`, `cert_stage1.py`, `certify_all.py`, `check_upper.py`), plus Modal drivers (`modal_q{47,51,59,63,67}_frame.py`).

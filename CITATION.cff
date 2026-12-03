@@ -1,8 +1,10 @@
 cff-version: 1.2.0
 message: >-
-  Cite the Q47 follow-up for the 47 by 47 result, or the first paper for the
-  results through n = 46. For computational checks, also cite this software
-  and identify the verifier revision used.
+  Cite the paper for the result you use: the half-board paper for Weakley's
+  Conjecture 4 and the orders where n/2 queens suffice, the Q74 paper for
+  orders 51 to 74, the Q47 paper for the 47 by 47 result, or the first paper
+  for the results through n = 46. For computational checks, also cite this
+  software and identify the verifier revision used.
 type: software
 title: "Queen domination: frame methods and certificates"
 authors:
@@ -10,14 +12,31 @@ authors:
     given-names: Jason
 license: Apache-2.0
 repository-code: "https://github.com/jasondavies/queen-domination"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Davies
+      given-names: Jason
+  title: "Dominating n × n chessboards with n/2 queens"
+  year: 2026
+  url: "https://hexagonmath.org/2612.00256v1"
+  notes: "Hexagon 2612.00256v1. The verification and Lean sources cited in this paper are at commit a744a04d7fb398ab3e4c9c2c59b80c0146bef9ba."
 references:
+  - type: unpublished
+    authors:
+      - family-names: Davies
+        given-names: Jason
+    title: "Certified queen domination numbers up to n = 74"
+    year: 2026
+    url: "https://hexagonmath.org/2612.00146v2"
+    notes: "The verification sources cited in this paper are at commit d66b611776a4d04da8950a108749f78c0886c1dd."
   - type: unpublished
     authors:
       - family-names: Davies
         given-names: Jason
     title: "γ(Q₄₇) = 25 and bounds for queen domination on odd boards"
     year: 2026
-    url: "https://github.com/jasondavies/queen-domination/blob/main/paper/q47-domination.pdf"
+    url: "https://hexagonmath.org/2611.01246v1"
     notes: "The public replay driver cited in this paper is at commit 1ea84dfec92c2ed1584d2ca59550768a7dd34bd2."
   - type: unpublished
     authors:
