@@ -6,7 +6,7 @@
 
 $$2,\quad4,\quad6,\quad10,\quad12,\quad18,\quad30,\quad130,\quad238.$$
 
-At every other even order $\gamma(Q_n)\ge n/2+1$. The submitted paper gives equality at every such order through 134. The [post-submission placements](#post-submission-placements) extend the consecutive range through 198. For every even $n\le120$ except $2,10$, the independent domination number is $n/2+1$. At $2,10$ it is $n/2$, and these are the only even orders at which independent half-size covers exist. [Monochromatic classification](queen-domination-half-bound.tex#L98) · [Weakley, Propositions 19 and 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12) · [Sequence consequences and constructions](#consequences-for-the-domination-sequence)
+At every other even order $\gamma(Q_n)\ge n/2+1$. The submitted paper gives equality at every such order through 134. The [post-submission placements](#post-submission-placements) extend the consecutive range through 240. For every even $n\le120$ except $2,10$, the independent domination number is $n/2+1$. At $2,10$ it is $n/2$, and these are the only even orders at which independent half-size covers exist. [Monochromatic classification](queen-domination-half-bound.tex#L98) · [Weakley, Propositions 19 and 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12) · [Sequence consequences and constructions](#consequences-for-the-domination-sequence)
 
 ## Proof by board order
 
@@ -110,3 +110,32 @@ $$
 $$
 
 When $h=n/2$, an odd-column, odd-row square has $d+s=y-h$ odd. Either way of choosing opposite parities in its table row gives a lower bound of $h+1$ for $|d|+|s|$, while the right-hand side is at most $h-1$. At 192 the corner queen covers the last row and column. The remaining odd coordinates range from 1 to 189, so the right-hand side is at most 94. Here $d+s$ is even, and the two same-parity bounds are $20+76=96$ and $75+21=96$. This proves domination in every row of the table. A separate direct verifier checks every square against the saved queens. [Coordinate verifier](../code/frame/check_even_sequence_witnesses.py)
+
+### Even orders from 200 through 240
+
+The sixteen placements below attain the lower bound $a(n)\ge n/2+1$ supplied by the classification at these orders. Together with the values at 214, 220, 222, 238 and 240, they complete the consecutive run of exact values. Thus, for even $n\le240$, the nine equality orders have $a(n)=n/2$ and every other order has $a(n)=n/2+1$.
+
+| $n$ | Queens (coordinates) | Centre $(h,h)$, value of $h$ | Reflected pairs | First missing difference magnitudes (even, odd) | First missing sum magnitudes (even, odd) |
+|---:|---:|---:|---:|---:|---:|
+| 200 | [101](../data/frame/q200_101.json) | 99 | 50 | 20, 79 | 80, 21 |
+| 202 | [102](../data/frame/q202_102.json) | 100 | 50 | 20, 79 | 22, 81 |
+| 204 | [103](../data/frame/q204_103.json) | 101 | 51 | 22, 79 | 80, 23 |
+| 206 | [104](../data/frame/q206_104.json) | 102 | 50 | 20, 81 | 22, 83 |
+| 208 | [105](../data/frame/q208_105.json) | 104 | 51 | 24, 83 | 22, 81 |
+| 210 | [106](../data/frame/q210_106.json) | 104 | 49 | 22, 83 | 22, 83 |
+| 212 | [107](../data/frame/q212_107.json) | 105 | 53 | 22, 83 | 84, 23 |
+| 216 | [109](../data/frame/q216_109.json) | 108 | 53 | 24, 87 | 22, 85 |
+| 218 | [110](../data/frame/q218_110.json) | 108 | 51 | 86, 23 | 86, 23 |
+| 224 | [113](../data/frame/q224_113.json) | 112 | 55 | 88, 25 | 88, 25 |
+| 226 | [114](../data/frame/q226_114.json) | 112 | 53 | 90, 25 | 88, 23 |
+| 228 | [115](../data/frame/q228_115.json) | 114 | 56 | 26, 91 | 24, 89 |
+| 230 | [116](../data/frame/q230_116.json) | 114 | 57 | 90, 23 | 92, 25 |
+| 232 | [117](../data/frame/q232_117.json) | 115 | 58 | 24, 91 | 92, 25 |
+| 234 | [118](../data/frame/q234_118.json) | 116 | 58 | 24, 91 | 26, 93 |
+| 236 | [119](../data/frame/q236_119.json) | 117 | 59 | 26, 93 | 92, 25 |
+
+Each coordinate file specifies the queens outside the reflected pairs. The construction again matches absolute difference and sum labels. At 210, 218 and 226, seven queens inside the first $n-1$ rows and columns supply the labels left over from pairing, and a queen at $(n-1,n-1)$ covers the last row and column.
+
+For a direct proof of coverage, the coordinates in each linked file occupy every even row and column. If $h=n/2-1$, they also include $(n-1,n-1)$. Thus each remaining target $(x,y)$ has both coordinates odd and satisfies $\max(|x-h|,|y-h|)\le h-1$. Compute the occupied diagonal labels $d=(y-x)/2$ and $s=(x+y-2h)/2$ from the queens. As in the preceding table, the entries are the first magnitudes of each parity missing at least one sign. At a target, $d+s=y-h$, so the two labels have opposite parity for even $h$ and the same parity for odd $h$. In each row of the table both allowed sums of missing magnitudes are at least $h+1$. A missed target would therefore have $|d|+|s|\ge h+1$, contradicting the coordinate bound and the identity $|d|+|s|=\max(|x-h|,|y-h|)$. The coordinate verifier also tests ordinary queen attacks on every square. [Direct verifier](../code/frame/check_even_sequence_witnesses.py)
+
+Four of these certificates also give exact odd-order values. At 202, 226, 230 and 234, removing the corner queen and its row and column leaves a cover, as verified directly. The odd-board lower bound then gives $a(201)=101$, $a(225)=113$, $a(229)=115$ and $a(233)=117$. [Finozhenok and Weakley](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p295.pdf)

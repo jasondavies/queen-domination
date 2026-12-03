@@ -1,7 +1,7 @@
 """Replay the coordinate constructions for even queen domination sequence values.
 
-The default run checks the repository witnesses at 124, 128, 240 and the ten
-post-submission placements from 136 through 196.
+The default run checks the repository witnesses at 124, 128 and 240, the
+post-submission placements from 136 through 236, and four odd predecessors.
 For the independent witnesses, supply the following published inputs:
 
   --neuhaus-dir   phd_thesis_appendix/ from stefanneuhaus/queens-domination-solutions
@@ -67,9 +67,15 @@ def check_local():
     if difference | diagonal_sum != missing:
         raise ValueError("A Q128 hole lies outside the two specified diagonals")
 
-    for n in (136, 148, 152, 156, 168, 172, 180, 188, 192, 196):
+    for n in (136, 148, 152, 156, 168, 172, 180, 188, 192, 196,
+              200, 202, 204, 206, 208, 210, 212, 216, 218, 224,
+              226, 228, 230, 232, 234, 236):
         size = n // 2 + 1
-        check_board(n, read_placement(n, size), size)
+        queens = read_placement(n, size)
+        check_board(n, queens, size)
+        if n in (202, 226, 230, 234):
+            queens.remove((n - 1, n - 1))
+            check_board(n - 1, queens, size - 1)
 
     q238 = read_placement(238, 119)
     check_board(240, [*q238, (238, 238), (239, 239)], 121)
