@@ -6,7 +6,7 @@
 
 $$2,\quad4,\quad6,\quad10,\quad12,\quad18,\quad30,\quad130,\quad238.$$
 
-At every other even order $\gamma(Q_n)\ge n/2+1$. This is sharp at every such order through 134. For every even $n\le120$ except $2,10$, the independent domination number is $n/2+1$. At $2,10$ it is $n/2$, and these are the only even orders at which independent half-size covers exist. [Monochromatic classification](queen-domination-half-bound.tex#L98) · [Weakley, Propositions 19 and 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12) · [Sequence consequences and constructions](#consequences-for-the-domination-sequence)
+At every other even order $\gamma(Q_n)\ge n/2+1$. The submitted paper gives equality at every such order through 134. The [post-submission placements](#post-submission-placements) extend the consecutive range through 198. For every even $n\le120$ except $2,10$, the independent domination number is $n/2+1$. At $2,10$ it is $n/2$, and these are the only even orders at which independent half-size covers exist. [Monochromatic classification](queen-domination-half-bound.tex#L98) · [Weakley, Propositions 19 and 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12) · [Sequence consequences and constructions](#consequences-for-the-domination-sequence)
 
 ## Proof by board order
 
@@ -82,3 +82,31 @@ Let $a(n)=\gamma(Q_n)$. Adding a boundary row and column and placing a queen at 
 Kong's independent 111-queen placement on $Q_{221}$ avoids the boundary. Retaining $[-109,110]^2$ gives $i(Q_{220})=a(220)=111$. On $[-110,111]^2$, replace $(4,4)$ by $(92,-84)$ and add $(111,111)$. The resulting 112 queens cover every square and have distinct labels in all four families, so $i(Q_{222})=a(222)=112$. [Kong, Proposition 10.1 and Appendix B](https://arxiv.org/html/2609.01513v2#S10.SS1)
 
 **Both parities.** Finozhenok and Weakley proved that an odd board has $a(n)=(n-1)/2$ exactly at 3 and 11. Together with the even classification this gives $a(n)=\lfloor n/2\rfloor$ exactly at $2,3,4,6,10,11,12,18,30,130,238$. Thus 238 is the largest board of either parity that can be dominated with at most half its order in queens. Korsky's asymptotic lower bound $(1/2+c)n$ for some $c>0$ also implies that each fixed value of the excess $a(2k)-k$ occurs only finitely often. [Finozhenok and Weakley](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p295.pdf) · [Korsky, Theorem 1.1](https://hexagonmath.org/pdf/2612.00069v1#page=1)
+
+### Post-submission placements
+
+The submitted paper leaves ten even orders between 134 and 198 with two possible values. The placements below give $n/2+1$ queens at each. The classification rules out $n/2$ at all ten, so $a(n)=n/2+1$ for every even $134\le n\le198$.
+
+| $n$ | Queens (coordinates) | $t$ | First missing difference magnitudes (even, odd) | First missing sum magnitudes (even, odd) |
+|---:|---:|---:|---:|---:|
+| 136 | [69](../data/frame/q136_69.json) | 3 | 16, 55 | 14, 53 |
+| 148 | [75](../data/frame/q148_75.json) | −12 | 18, 59 | 16, 57 |
+| 152 | [77](../data/frame/q152_77.json) | −34 | 18, 61 | 16, 59 |
+| 156 | [79](../data/frame/q156_79.json) | −33 | 18, 61 | 18, 61 |
+| 168 | [85](../data/frame/q168_85.json) | −11 | 20, 67 | 18, 65 |
+| 172 | [87](../data/frame/q172_87.json) | −37 | 20, 69 | 18, 67 |
+| 180 | [91](../data/frame/q180_91.json) | −30 | 22, 71 | 20, 69 |
+| 188 | [95](../data/frame/q188_95.json) | −36 | 22, 75 | 20, 73 |
+| 192 | [97](../data/frame/q192_97.json) | — | 20, 75 | 76, 21 |
+| 196 | [99](../data/frame/q196_99.json) | 14 | 22, 79 | 20, 77 |
+
+**Construction.** Use zero-based column and row coordinates. Except at 192, set $h=n/2$. The placement consists of $n/4-1$ pairs reflected through $(h,h)$ and three queens at $(0,h+2t)$, $(h,h)$ and $(h+2t,0)$. At 192 set $h=95$. There are 48 pairs reflected through $(95,95)$ and one queen at $(191,191)$.
+
+The search matched absolute diagonal labels. Write $d=(y-x)/2$ and $s=(x+y-2h)/2$. A reflected pair with $|d|=u$ and $|s|=v$ uses coordinate magnitudes $u+v$ and $|u-v|$ about $h$. The required magnitudes for the pairs are $2,4,\ldots,h-2$ in the three-queen construction and $1,3,\ldots,95$ at order 192. Choose a matching of the difference and sum labels in which each required coordinate magnitude occurs twice across the matched pairs. Represent each pair by an edge between its two magnitudes. Every vertex then has degree two. Orient each cycle so that each magnitude serves once as a column magnitude and once as a row magnitude. Choosing the coordinate signs to realize $u,v$ gives the two reflected queen positions for each edge.
+
+**Coverage.** The coordinates occupy every even column and every even row. It suffices to check odd-column, odd-row squares. The table gives, for each parity, the least nonnegative magnitude for which at least one sign is absent from the queen labels. For a square missed by both diagonal families, $|d|$ and $|s|$ must each be at least the corresponding entry. At the same time,
+$$
+ |d|+|s|=\max(|x-h|,|y-h|).
+$$
+
+When $h=n/2$, an odd-column, odd-row square has $d+s=y-h$ odd. Either way of choosing opposite parities in its table row gives a lower bound of $h+1$ for $|d|+|s|$, while the right-hand side is at most $h-1$. At 192 the corner queen covers the last row and column. The remaining odd coordinates range from 1 to 189, so the right-hand side is at most 94. Here $d+s$ is even, and the two same-parity bounds are $20+76=96$ and $75+21=96$. This proves domination in every row of the table. A separate direct verifier checks every square against the saved queens. [Coordinate verifier](../code/frame/check_even_sequence_witnesses.py)
