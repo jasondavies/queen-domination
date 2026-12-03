@@ -1,8 +1,8 @@
 """Replay the coordinate constructions for even queen domination sequence values.
 
 The default run checks the repository witnesses at 124, 128 and 240, the
-post-submission placements from 136 through 236, and four odd predecessors.
-For the independent witnesses, supply the following published inputs:
+post-submission ordinary and independent placements, and four odd predecessors.
+To also replay the independent constructions from published placements, supply:
 
   --neuhaus-dir   phd_thesis_appendix/ from stefanneuhaus/queens-domination-solutions
                   at d0773ff20979af17d78cc2180bf219f96196f278
@@ -22,8 +22,11 @@ from check_q238_witness import check_board
 DATA = Path(__file__).resolve().parents[2] / "data/frame"
 
 
-def read_placement(n, size):
-    data = json.loads((DATA / f"q{n}_{size}.json").read_text())
+def read_placement(n, size, *, independent=False):
+    prefix = "independent_" if independent else ""
+    data = json.loads((DATA / f"q{n}_{prefix}{size}.json").read_text())
+    if independent and data["independent"] is not True:
+        raise ValueError(f"Unexpected independence metadata for Q{n}")
     if (data["n"], data["size"]) != (n, size):
         raise ValueError(f"Unexpected Q{n} witness metadata")
     return [tuple(p) for p in data["set_col_row"]]
@@ -90,6 +93,15 @@ def check_independent(n, first, queens):
     print(f"Q{n}: all four line families have {len(shifted)} distinct labels.")
 
 
+def check_post_submission_independent():
+    # The submitted paper supplies these ten independent upper bounds separately.
+    published = {140, 144, 146, 160, 162, 176, 178, 220, 222, 238}
+    for n in range(122, 241, 2):
+        if n not in published:
+            queens = read_placement(n, n // 2 + 1, independent=True)
+            check_independent(n, 0, queens)
+
+
 def neuhaus_placement(directory, number):
     path, = directory.glob(f"appendix_{number:02d}_q*.txt")
     contents = path.read_text()
@@ -139,6 +151,7 @@ def main():
     parser.add_argument("--kong-json", type=Path, help="Kong's published Q221 coordinate JSON")
     args = parser.parse_args()
     check_local()
+    check_post_submission_independent()
     if args.neuhaus_dir:
         check_neuhaus(args.neuhaus_dir)
     if args.kong_json:
