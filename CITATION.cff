@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: >-
   Cite the paper for the result you use: the half-board paper for Weakley's
-  Conjecture 4 and the orders where n/2 queens suffice, the Q74 paper for
+  Conjecture 4, the orders where n/2 queens suffice and the even values
+  through n = 240, the Q74 paper for
   orders 51 to 74, the Q47 paper for the 47 by 47 result, or the first paper
   for the results through n = 46. For computational checks, also cite this
   software and identify the verifier revision used.
@@ -19,8 +20,8 @@ preferred-citation:
       given-names: Jason
   title: "Dominating n × n chessboards with n/2 queens"
   year: 2026
-  url: "https://hexagonmath.org/2612.00256v1"
-  notes: "Hexagon 2612.00256v1. The verification and Lean sources cited in this paper are at commit a744a04d7fb398ab3e4c9c2c59b80c0146bef9ba."
+  url: "https://hexagonmath.org/2612.00256"
+  notes: "Hexagon 2612.00256 (version 2). The verification certificates and Lean sources cited in this version are at commit e1aa5ad39fc283c7c79831f3abd8a9b41f1de22d."
 references:
   - type: unpublished
     authors:

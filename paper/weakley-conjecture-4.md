@@ -6,7 +6,7 @@
 
 $$2,\quad4,\quad6,\quad10,\quad12,\quad18,\quad30,\quad130,\quad238.$$
 
-At every other even order $\gamma(Q_n)\ge n/2+1$. [Hexagon v1](https://hexagonmath.org/2612.00256v1) gives equality at every such order through 134. The [post-submission placements](#post-submission-placements) extend the consecutive range through 240. The [independent placements below](#independent-domination-through-240) likewise give $i(Q_n)=n/2+1$ at every even order through 240 except $2,10$. At $2,10$ it is $n/2$, and these are the only even orders at which independent half-size covers exist. [Monochromatic classification](queen-domination-half-bound.tex#L98) · [Weakley, Propositions 19 and 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12) · [Sequence consequences and constructions](#consequences-for-the-domination-sequence)
+At every other even order $\gamma(Q_n)\ge n/2+1$. Earlier constructions give equality at every such order through 134, and the [new placements](#new-placements-from-134-through-198) below extend the consecutive range through 240. The [independent placements below](#independent-domination-through-240) likewise give $i(Q_n)=n/2+1$ at every even order through 240 except $2,10$. At $2,10$ it is $n/2$, and these are the only even orders at which independent half-size covers exist. [Monochromatic classification](queen-domination-half-bound.tex#L98) · [Weakley, Propositions 19 and 21](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i2p50/pdf#page=12) · [Sequence consequences and constructions](#consequences-for-the-domination-sequence)
 
 ## Proof by board order
 
@@ -83,9 +83,9 @@ Kong's independent 111-queen placement on $Q_{221}$ avoids the boundary. Retaini
 
 **Both parities.** Finozhenok and Weakley proved that an odd board has $a(n)=(n-1)/2$ exactly at 3 and 11. Together with the even classification this gives $a(n)=\lfloor n/2\rfloor$ exactly at $2,3,4,6,10,11,12,18,30,130,238$. Thus 238 is the largest board of either parity that can be dominated with at most half its order in queens. Korsky's asymptotic lower bound $(1/2+c)n$ for some $c>0$ also implies that each fixed value of the excess $a(2k)-k$ occurs only finitely often. [Finozhenok and Weakley](https://ajc.maths.uq.edu.au/pdf/37/ajc_v37_p295.pdf) · [Korsky, Theorem 1.1](https://hexagonmath.org/pdf/2612.00069v1#page=1)
 
-### Post-submission placements
+### New placements from 134 through 198
 
-[Hexagon v1](https://hexagonmath.org/2612.00256v1) leaves ten even orders between 134 and 198 with two possible values. The placements below give $n/2+1$ queens at each. The classification rules out $n/2$ at all ten, so $a(n)=n/2+1$ for every even $134\le n\le198$.
+Earlier constructions leave ten even orders between 134 and 198 with two possible values. The placements below give $n/2+1$ queens at each. The classification rules out $n/2$ at all ten, so $a(n)=n/2+1$ for every even $134\le n\le198$.
 
 | $n$ | Queens (coordinates) | $t$ | First missing difference magnitudes (even, odd) | First missing sum magnitudes (even, odd) |
 |---:|---:|---:|---:|---:|
@@ -146,7 +146,7 @@ For even $n\le240$, the independent domination number is $n/2$ at $2$ and $10$ a
 
 **Lower bound.** Every independent cover is a cover, so the classical half-board lower bound applies. For $n>4$, the paper proves that every half-size cover is monochromatic. Weakley's Proposition 19 restricts independent monochromatic half-size covers to $2$ and $10$. With $i(Q_4)=3$, this gives $i(Q_n)\ge n/2+1$ at every other even order. [Updated repository manuscript, introduction and Corollary 4](queen-domination-half-bound.pdf#page=2)
 
-**Upper bound.** [Hexagon v1](https://hexagonmath.org/2612.00256v1) determines the independent values through 120 and supplies ten more upper bounds at $140,144,146,160,162,176,178,220,222,238$. The fifty post-submission placements below cover every remaining even order through 240 with $n/2+1$ independent queens. Each link gives zero-based column and row coordinates.
+**Upper bound.** Weakley's upper bounds determine the independent values through 120, and adaptations of published placements together with the order-238 placement give ten more upper bounds at $140,144,146,160,162,176,178,220,222,238$. The fifty new placements below cover every remaining even order through 240 with $n/2+1$ independent queens. Each link gives zero-based column and row coordinates.
 
 | Even orders | Independent placements by board order |
 |---|---|
