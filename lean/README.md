@@ -403,4 +403,5 @@ An optional `[[lean_lib]] name = "HalfBound"` entry is also registered in `lakef
 | `HalfBound/OddTen.lean` | Full exclusion of bichromatic half-size covers for `n ≡ 10 (mod 16)` (Section 6) |
 | `HalfBound/QuarterProfiles.lean` | Empty-line profiles, diagonal distinctness, common column mean, and row moments for `n = 4m`, `m` odd (Lemma `lem:quarter-profiles`, Section 7) |
 | `HalfBound/EvenSquareVariance.lean` | General fraction-free even-square variance identity (Lemma `lem:even-square-variance`, Section 8) |
-| `HalfBound/Skeleton.lean` | Case skeleton assembling Theorem 3 (`mono_classification`, with zero `Internal` assumptions), Theorem 2 (`weakley_conjecture_4`), and Theorem 1 (`classification`), plus `#print axioms` audit |
+| `HalfBound/SequenceWitnesses.lean` | Independent `(n/2 + 1)`-queen covers for all 50 repository even orders in `[122, 240]`, plus optimal odd covers for `Q_201`, `Q_225`, `Q_229`, `Q_233` (Section 9) |
+| `HalfBound/Skeleton.lean` | Case skeleton assembling Theorem 3 (`mono_classification`, with zero `Internal` assumptions), Theorem 2 (`weakley_conjecture_4`), Theorem 1 (`classification`), and `indep_upper_240` (Corollary 4 coverage through `n = 240`), plus `#print axioms` audit |

@@ -13,6 +13,8 @@
     * section results already proved in Lean:
         - `HalfBound.cover{6,10,12,18,30,130}` (SmallCovers.lean)
         - `HalfBound.cover238`          (Section `sec:construction`, Cover238.lean)
+        - `HalfBound.SequenceWitnesses.indep_covers_50` & `cover{201,225,229,233}_odd`
+                                        (Section `sec:sequence`, SequenceWitnesses.lean)
         - `HalfBound.MonoFinite.mono_finite_elim`
                                         (Section `sec:weights`, MonoWeight.lean,
                                          Q870Dual.lean, MonoFinite.lean)
@@ -55,6 +57,7 @@ import HalfBound.Q30Deficit
 import HalfBound.MonoFinite
 import HalfBound.EvenSquareVariance
 import HalfBound.QuarterProfiles
+import HalfBound.SequenceWitnesses
 
 namespace HalfBound
 
@@ -410,6 +413,39 @@ theorem classification (E : External) (I : Internal) :
     obtain ⟨D, -⟩ := (mono_classification E n hev hpos).mpr hmem
     exact ⟨D⟩
 
+/-- **Independent upper-bound coverage through `n = 240`** (Corollary `cor:finite`):
+the 50 repository independent placements (`SequenceWitnesses.indep_covers_50`),
+`cover238_indep`, the 9 published Neuhaus/Kong adaptations, and Weakley's bounds
+through `120` exhaust every even `n ≤ 240` outside `{2, 10}` with zero gaps. -/
+theorem indep_upper_240
+    (hW120 : ∀ n, n % 2 = 0 → 0 < n → n ≤ 120 → n ≠ 2 → n ≠ 10 →
+      ∃ D : DomSet n (n / 2 + 1), Independent D)
+    (hNK : ∀ n ∈ [140, 144, 146, 160, 162, 176, 178, 220, 222],
+      ∃ D : DomSet n (n / 2 + 1), Independent D) :
+    ∀ n, n % 2 = 0 → 0 < n → n ≤ 240 → n ≠ 2 → n ≠ 10 →
+      ∃ D : DomSet n (n / 2 + 1), Independent D := by
+  intro n hev hpos h240 hne2 hne10
+  by_cases h120 : n ≤ 120
+  · exact hW120 n hev hpos h120 hne2 hne10
+  by_cases h238 : n = 238
+  · subst h238; exact ⟨cover238_indep, cover238_indep_independent⟩
+  by_cases hnk : n ∈ [140, 144, 146, 160, 162, 176, 178, 220, 222]
+  · exact hNK n hnk
+  have h50 : n ∈ SequenceWitnesses.indep50Orders := by
+    have hall : (List.range 60).all (fun j =>
+        let m := 122 + 2 * j
+        m == 238 ||
+        [140, 144, 146, 160, 162, 176, 178, 220, 222].any (· == m) ||
+        SequenceWitnesses.indep50Orders.any (· == m)) = true := by decide
+    have hmem := List.all_eq_true.mp hall ((n - 122) / 2) (List.mem_range.mpr (by omega))
+    have hmeq : 122 + 2 * ((n - 122) / 2) = n := by omega
+    simp only [hmeq, Bool.or_eq_true, beq_iff_eq, List.any_eq_true] at hmem
+    rcases hmem with (h1 | ⟨x, hx, hxe⟩) | ⟨x, hx, hxe⟩
+    · exact absurd h1 h238
+    · exact absurd (hxe ▸ hx) hnk
+    · exact hxe ▸ hx
+  exact SequenceWitnesses.indep_covers_50 n h50
+
 end HalfBound
 
 #print axioms HalfBound.GridMean.grid_mean
@@ -446,6 +482,12 @@ end HalfBound
 #print axioms HalfBound.MonoFinite.mono_finite_elim
 #print axioms HalfBound.EvenSquareVariance.even_square_variance
 #print axioms HalfBound.QuarterProfiles.quarter_profiles
+#print axioms HalfBound.SequenceWitnesses.indep_covers_50
+#print axioms HalfBound.SequenceWitnesses.cover201_odd
+#print axioms HalfBound.SequenceWitnesses.cover225_odd
+#print axioms HalfBound.SequenceWitnesses.cover229_odd
+#print axioms HalfBound.SequenceWitnesses.cover233_odd
+#print axioms HalfBound.indep_upper_240
 #print axioms HalfBound.not_allHalfCoversMono_4
 #print axioms HalfBound.orthodox_half_mono
 #print axioms HalfBound.mono_classification

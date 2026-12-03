@@ -35,7 +35,7 @@ compile_mod QueenDom GridNullstellensatz
 for mod in GridMean Board SmallCovers UnequalSplit OddTen Cover238 \
            Binomial Moments Boundary Q30Deficit \
            MonoWeight Q870Dual MonoFinite \
-           EvenSquareVariance QuarterProfiles Skeleton; do
+           EvenSquareVariance QuarterProfiles SequenceWitnesses Skeleton; do
   compile_mod HalfBound "$mod"
 done
 
@@ -57,4 +57,4 @@ echo ""
 echo "=== Verified theorems & axioms ==="
 grep "depends on axioms:" "$LOG"
 echo ""
-echo "PASS: 18 pure Lean 4 core modules compiled with 0 warnings, 0 sorryAx, 0 native_decide."
+echo "PASS: 19 pure Lean 4 core modules compiled with 0 warnings, 0 sorryAx, 0 native_decide."
