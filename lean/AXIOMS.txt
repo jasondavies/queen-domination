@@ -1,4 +1,4 @@
-Axiom report: output of `lake env lean Axioms.lean` (Lean 4.35.0, Mathlib v4.35.0), 2026-11-21.
+Axiom report: output of `lake env lean Axioms.lean` (Lean 4.37.0, Mathlib v4.37.0), 2026-12-17.
 Expected and found: every theorem depends only on a subset of [propext, Classical.choice, Quot.sound].
 The last line is the mechanical check of all 343 piece theorems piece32_*, piece35_* (kernel computations).
 
@@ -58,9 +58,9 @@ The last line is the mechanical check of all 343 piece theorems piece32_*, piece
 'QueenDom.admissible_of_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.case_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.no_dominating_of_cases_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QueenDom.mem_enumCases' depends on axioms: [propext, Quot.sound]
+'QueenDom.mem_enumCases' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.enumCases_eq_pieces' depends on axioms: [propext, Quot.sound]
-'QueenDom.enumCases_eq_table' depends on axioms: [propext, Quot.sound]
+'QueenDom.enumCases_eq_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.lt_gamma_of_cases_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.case_split_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.main_even' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -69,7 +69,7 @@ The last line is the mechanical check of all 343 piece theorems piece32_*, piece
 'QueenDom.main_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.odd_lt_gamma_of_cases_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.gamma_eq_of_lt_of_dominating' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QueenDom.mem_of_enumCases_eq' depends on axioms: [propext, Quot.sound]
+'QueenDom.mem_of_enumCases_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.case_split_of_enumCases_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.cover_of_enumCases_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.card_lt_of_enumCases_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -81,12 +81,12 @@ The last line is the mechanical check of all 343 piece theorems piece32_*, piece
 'QueenDom.lemmaR' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.lt_gamma_of_cases_unsat_symBreak' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.lt_gamma_of_cases_unsat_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QueenDom.cases32_length' depends on axioms: [propext]
+'QueenDom.cases32_length' depends on axioms: [propext, Classical.choice]
 'QueenDom.enumFrames_32_16_length' does not depend on any axioms
 'QueenDom.enumFrames_32_16_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.card_frames_cases32' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QueenDom.enumCases_32_16' depends on axioms: [propext, Quot.sound]
-'QueenDom.mem_cases32' depends on axioms: [propext, Quot.sound]
+'QueenDom.enumCases_32_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenDom.mem_cases32' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.cases32_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.case_split_32' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.seventeen_le_card_of_cases32_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -95,14 +95,14 @@ The last line is the mechanical check of all 343 piece theorems piece32_*, piece
 'QueenDom.gamma_32_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.gamma_32_eq_17_of_cases32_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.marginPairs_18' does not depend on any axioms
-'QueenDom.piece35_0_0' depends on axioms: [propext]
-'QueenDom.enumCases_35_18_table' depends on axioms: [propext, Quot.sound]
-'QueenDom.cases35_length' depends on axioms: [propext]
+'QueenDom.piece35_0_0' depends on axioms: [propext, Classical.choice]
+'QueenDom.enumCases_35_18_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenDom.cases35_length' depends on axioms: [propext, Classical.choice]
 'QueenDom.enumFrames_35_18_length' does not depend on any axioms
 'QueenDom.enumFrames_35_18_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.card_frames_cases35' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QueenDom.enumCases_35_18' depends on axioms: [propext, Quot.sound]
-'QueenDom.mem_cases35' depends on axioms: [propext, Quot.sound]
+'QueenDom.enumCases_35_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenDom.mem_cases35' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.cases35_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.case_split_35' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QueenDom.nineteen_le_card_of_cases35_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]

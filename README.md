@@ -83,7 +83,7 @@ Combined with Đukić's $\gamma(Q_{48}) = 25$ ([Zenodo](https://doi.org/10.5281/
 
 ### Dependencies for the earlier SAT certificates
 
-Requires Python 3.11+ (3.12 for `scripts/verify.py`), `zstd`, and a C/C++ toolchain (`latexmk` / TeX Live is additionally required by `scripts/verify.py`'s default first-paper PDF check, and Lean 4 `v4.35.0` for `lean/`). From the repository root, install dependencies and build the pinned CaDiCaL (rel-3.1.0) and `drat-trim` (`2e3b2dc`) binaries:
+Requires Python 3.11+ (3.12 for `scripts/verify.py`), `zstd`, and a C/C++ toolchain (`latexmk` / TeX Live is additionally required by `scripts/verify.py`'s default first-paper PDF check, and Lean 4 `v4.37.0` for `lean/`). From the repository root, install dependencies and build the pinned CaDiCaL (rel-3.1.0) and `drat-trim` (`2e3b2dc`) binaries:
 
 ```sh
 python3 -m venv .venv
@@ -171,7 +171,7 @@ All boards use the **frame method**: split any hypothetical dominating set by th
 
 #### Pure Lean 4 core formalisation of all $Q_{47}\text{–}Q_{74}$ pre-SAT pruning layers (`lean/check_q74.sh`)
 
-Every mathematical pruning layer applied before SAT across $Q_{47}\text{–}Q_{74}$ is formally verified in **pure Lean 4 core (`v4.35.0`, zero Mathlib, zero `sorry`, zero `native_decide`)**, with every theorem depending solely on `[propext, Classical.choice, Quot.sound]`:
+Every mathematical pruning layer applied before SAT across $Q_{47}\text{–}Q_{74}$ is formally verified in **pure Lean 4 core (`v4.37.0`, zero Mathlib, zero `sorry`, zero `native_decide`)**, with every theorem depending solely on `[propext, Classical.choice, Quot.sound]`:
 
 1. **Corner-capacity census bounds** ([CensusTight.lean](lean/QueenDom/CensusTight.lean)): proves soundness of both `excludedTightOdd` (`odd_census.excluded_tight`) and `excludedTightEven` (`even_census.excluded_even`).
 2. **Colour splits, square profiles, arithmetic exclusions & diagonal repeats** ([GridNullstellensatz.lean](lean/QueenDom/GridNullstellensatz.lean), [ColourAndDiagRep.lean](lean/QueenDom/ColourAndDiagRep.lean)): proves the Combinatorial Nullstellensatz diagonal-covering lemma (`grid_diag_cover_le`, `grid_diag_cover_eq_even`), nonorthodox colour-split bounds (`nonorthodox_color_split`, `forces_equal_colors_opt_sound`), forced corner waste (`corner_waste_min_sound`), colour-split square profile (`square_profile_color_sound`), odd and even arithmetic colour-perimeter exclusions (`isColourArithExcludedOdd_sound`, `isEvenArithExcluded_sound`), and both diagonal-repeat bounds (`line_count_le_one_plus_deficit`, `repeated_lines_le_deficit`).

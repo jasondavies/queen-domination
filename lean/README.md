@@ -24,8 +24,8 @@ No `sorry`, no `admit`, no new axioms, no `native_decide`.
     lake build          # builds the library QueenDom and the axiom report Axioms.lean
     lake env lean Axioms.lean    # prints the axiom report (AXIOMS.txt)
 
-Toolchain `leanprover/lean4:v4.35.0` (installed by elan from `lean-toolchain`), Mathlib `v4.35.0`
-(commit 56a005855e, pinned in `lake-manifest.json`).  `python3 scripts/verify.py --lean` in the repository
+Toolchain `leanprover/lean4:v4.37.0` (installed by elan from `lean-toolchain`), Mathlib `v4.37.0`
+(commit b19a33db33, pinned in `lake-manifest.json`).  `python3 scripts/verify.py --lean` in the repository
 root runs these steps and checks the axiom report.
 Clean build of this project (Mathlib prebuilt): about 9 minutes wall on a loaded machine (12 min CPU),
 see "Build time" below.  The slow files are the generated kernel computations `QueenDom/Cases35Pieces.lean` and `QueenDom/Cases32Pieces.lean`.

@@ -383,6 +383,18 @@ private theorem chooseNat_even_step (s : Nat) (hs : 1 ≤ s) :
 
 /-! ## Lemma `hb:square-moments`, part (1): odd square grid -/
 
+/-- The ring identity behind the last step of `square_moments_odd`, over abstract integers
+(`C, D, E` the three central binomials, `σ = (-1)^s`, `P` the Vandermonde product). -/
+private theorem square_moments_odd_alg (t C D E m1 m2 σ P a b U V SX SY SF SS W : Int)
+    (hch1 : E * m1 = C * m2) (hch2 : C = 2 * D) (hsval : m2 + 1 = 2 * m1)
+    (hTg : 2 * t = E * σ * ((a ^ 2 + SX - (b ^ 2 + SY)) * P))
+    (hmul : 2 * m1 * 0 = 2 * m1 *
+      (t + -2 * U * (C * σ * (a * P)) + 2 * V * (C * σ * (b * P)) + (SF - SS) * (C * σ * P) +
+        2 * (U ^ 2 - SF) * (D * σ * P) + -4 * W * 0 + 2 * (V ^ 2 - SS) * -(D * σ * P))) :
+    C * (σ * P) * ((m2 + 1) * (U - a) ^ 2 + m2 * SX - a ^ 2 -
+      ((m2 + 1) * (V - b) ^ 2 + m2 * SY - b ^ 2)) = 0 := by
+  grind
+
 /-- **Low-degree odd square-grid identity** (Lemma `hb:square-moments`, part 1):
 if `g ≥ 1` is odd and `g` points `Q` cover `X × Y` (`|X| = |Y| = g`) diagonally, then
 `(g + 1)(U - a)² + g · Σ(x²) - a² = (g + 1)(V - b)² + g · Σ(y²) - b²`. -/
@@ -582,9 +594,7 @@ theorem square_moments_odd (X Y : List Int) (Q : List (Int × Int))
       have hgval : g = ((2 * s + 1 : Nat) : Int) := by simp only [g, s, hXl]
       have hsval : g + 1 = 2 * ((s + 1 : Nat) : Int) := by omega
       rw [hgval] at hsval ⊢
-      clear hpX_mem hpX_lt hpX_top hpX_next hpX_sq hpY_mem hpY_lt hpY_top hpY_next hpY_sq
-        hT10 hT01 hT00 hT20 hT11 hT02 hzero hcov hX_nd hY_nd hX_ne hY_ne hVX hVY hVne hchpos hthird
-      grind
+      exact square_moments_odd_alg _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hch1 hch2 hsval hTg hmul
     rcases Int.mul_eq_zero.mp hfact with h | h
     · exact absurd h (Int.mul_ne_zero hchpos hVne)
     · omega
